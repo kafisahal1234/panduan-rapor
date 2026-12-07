@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Latihan Presentasi Rapor | Panduan PPT Rapor Santri</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Literata:opsz,wght@7..72,400;7..72,500;7..72,600&display=swap">
+<style>
+/* Plan: palet deck santri - ungu tua, kuning, koral, mint. Tiap bagian punya warnanya sendiri.
+   Naskah duduk di kartu putih supaya terbaca, hiasan lingkaran dan titik di latar supaya hidup. */
+:root{--pg:#FFF6E9;--pg2:#FDF1DE;--ink:#17263F;--mut:#7C7363;--ln:#E9DAC0;--ln2:#D4BF9C;
+--cd:#FFFFFF;--cdx:#17263F;--ylw:#EF8B1C;--cor:#D5503A;--tea:#0F8A66;--lav:#17263F;--sel:#FFE9C9;
+--on:#17263F;--sh:0 4px 0 var(--ln2);--c:var(--ylw);
+--ff:"Plus Jakarta Sans",ui-sans-serif,system-ui,sans-serif;--fh:"Baloo 2","Plus Jakarta Sans",sans-serif}
+html[data-t="d"]{--pg:#101B2C;--pg2:#18263C;--ink:#F3E9DA;--mut:#9AA7B8;--ln:#2C3E5C;--ln2:#41567A;
+--cd:#1E2E47;--cdx:#F3E9DA;--ylw:#FFA43C;--cor:#F0775E;--tea:#35C79B;--lav:#CFD9E6;--sel:#3A2A14;--sh:0 4px 0 var(--ln)}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--pg);color:var(--ink);font:400 16px/1.55 var(--ff);
+-webkit-text-size-adjust:100%;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+h1,h2{font-family:var(--fh);font-weight:800;margin:0;line-height:1.16;letter-spacing:-.01em}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+.eb{font:700 10px/1 "Plus Jakarta Sans",sans-serif;letter-spacing:.15em;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#bar{position:fixed;top:0;left:0;right:0;z-index:30;background:var(--pg);border-bottom:1px solid var(--ln)}
+#bar .in{max-width:620px;margin:0 auto;display:flex;align-items:center;gap:12px;height:54px;padding:0 14px}
+#bar .ttl{flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font:600 13px/1.2 var(--ff);color:var(--mut)}
+.ic{width:36px;height:36px;display:flex;align-items:center;justify-content:center;border-radius:12px;flex:none;
+color:var(--ink);background:var(--pg2);border:1px solid var(--ln)}
+
+.ic:active{opacity:.7}
+.ic.back{text-decoration:none}
+#bar .ttl b{color:var(--ylw)}
+.ic svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#clk{font:700 12.5px/1 var(--ff);font-variant-numeric:tabular-nums;color:#fff;background:var(--ylw);
+border-radius:999px;padding:9px 13px;flex:none}
+#clk.run{background:var(--tea)}
+</style>
+<header id="bar"><div class="in">
+  <button class="ic" id="bMenu" aria-label="Daftar isi"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <a class="ic back" href="../#beranda" title="Kembali ke Panduan PPT Rapor" aria-label="Kembali ke panduan"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg></a><span class="ttl" id="barTtl">Naskah Presentasi Rapor</span>
+  <button id="clk" aria-label="Pengatur waktu">0:00</button>
+  <button class="ic" id="bTheme" aria-label="Terang atau gelap"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4v16"/></svg></button>
+</div></header>
+
+<style>
+main{max-width:620px;margin:0 auto;padding:54px 16px 100px;position:relative}
+.scr{display:none}.scr.on{display:block;animation:fi .22s ease-out}
+@keyframes fi{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.blob{position:absolute;border-radius:50%;pointer-events:none;z-index:0}
+.dots{position:absolute;z-index:0;color:var(--ylw);font:700 13px/1.5 monospace;letter-spacing:5px;opacity:.5;pointer-events:none}
+/* cover */
+#mulai{position:relative;padding-top:20px}
+.cv{position:relative;z-index:1}
+.chip{display:inline-block;white-space:nowrap;background:var(--ylw);color:var(--on);border-radius:999px;padding:7px 14px;font:700 10px/1 var(--ff);letter-spacing:.14em;text-transform:uppercase}
+.cv h1{font-size:40px;margin:16px 0 0;max-width:13ch}
+.cv h1 em{font-style:normal;color:var(--ylw)}
+.cv .lede{color:var(--mut);font-size:15.5px;line-height:1.6;margin:16px 0 0;max-width:33ch}
+.hints{display:grid;gap:10px;margin:26px 0 0;padding:0;list-style:none}
+.hints li{display:grid;grid-template-columns:30px 1fr;gap:12px;align-items:flex-start;background:var(--pg2);
+border-radius:14px;padding:14px;font-size:14px;color:var(--mut);line-height:1.5}
+.hints li{background:var(--pg2);border:1px solid var(--ln)}
+.hints b{width:30px;height:30px;border-radius:10px;display:flex;align-items:center;justify-content:center;
+font:800 13px var(--ff);color:var(--on)}
+.hints li:nth-child(1) b{background:var(--ylw)}.hints li:nth-child(2) b{background:var(--tea)}.hints li:nth-child(3) b{background:var(--cor);color:#fff}
+.go{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;margin-top:22px;
+background:var(--ylw);color:var(--on);border-radius:16px;padding:17px 18px 17px 22px;font:800 16px var(--ff)}
+.go{box-shadow:var(--sh)}
+.go:active{transform:translateY(2px);box-shadow:0 2px 0 var(--ln2)}
+.go span.a{width:30px;height:30px;border-radius:50%;background:rgba(42,27,77,.16);display:flex;align-items:center;justify-content:center;font-size:15px}
+.go.alt{background:var(--tea)}
+.lk{display:block;width:100%;margin-top:12px;text-align:center;font:600 14px var(--ff);color:var(--mut);padding:10px}
+.ring{display:flex;align-items:center;gap:15px;margin-top:22px;padding:16px;background:var(--pg2);border-radius:16px}
+.ring{background:var(--pg2);border:1px solid var(--ln)}
+.ring svg{width:50px;height:50px;flex:none;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:5}
+.ring .bg{stroke:var(--ln)}.ring .fg{stroke:var(--ylw);stroke-linecap:round;transition:stroke-dasharray .4s}
+.ring .tx b{display:block;font:700 14.5px var(--ff)}.ring .tx b span{color:var(--ylw)}
+.ring .tx i{font-style:normal;font-size:12.5px;color:var(--mut)}
+</style>
+<main>
+
+<section class="scr on" id="mulai">
+  <div class="blob" style="width:150px;height:150px;background:var(--lav);opacity:.26;right:-70px;top:-54px"></div>
+  <div class="blob" style="width:54px;height:54px;background:var(--cor);opacity:.5;right:92px;top:-18px"></div>
+  <div class="dots" style="right:2px;top:96px">× × ×<br>× × ×</div>
+  <div class="cv">
+    <span class="chip">Kampung Qur'an Al Muawanah</span>
+    <h1>Naskah <em>Presentasi</em> Rapor</h1>
+    <p class="lede">Sepuluh slide yang akan kamu sampaikan di hadapan Ayah dan Bunda. Isi bagian kosongnya, lalu latih sampai lancar.</p>
+    <ul class="hints">
+      <li><b>1</b><span>Ketuk tulisan bergaris kuning untuk mengisi datamu. Tersimpan di HP ini saja.</span></li>
+      <li><b>2</b><span>Geser layar ke kiri, atau ketuk panah di bawah, untuk pindah slide.</span></li>
+      <li><b>3</b><span>Nyalakan pengatur waktu di atas. Ketuk dua kali untuk mengulang dari nol.</span></li>
+    </ul>
+    <div class="lvl"><div class="hd"><span class="nm" id="lvNm">Level</span><span class="pc" id="lvPc">0%</span></div>
+      <div class="tr"><i id="lvTr"></i></div><div class="sub" id="lvSub"></div></div>
+    <button class="go" data-go="s1">Mulai dari slide 1 <span class="a">&rarr;</span></button>
+    <button class="go alt" data-go="kilat">Main latihan kilat <span class="a">&rarr;</span></button>
+    <button class="lk" data-go="contoh">Lihat contoh slide jadi</button>
+    <button class="lk" data-go="lencana">Lencana kamu</button>
+    <button class="lk" data-go="ceklis">Checklist sebelum hari H</button>
+  </div>
+</section>
+
+<div id="slides"></div>
+
+</main>
+
+<style>
+/* slide */
+.sl{position:relative;z-index:1;padding-top:16px}
+.part{display:inline-block;background:var(--c);color:var(--on);border-radius:999px;padding:6px 13px;
+font:700 9.5px/1 var(--ff);letter-spacing:.14em;text-transform:uppercase}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.top .dur{font:700 11px var(--ff);color:var(--mut);flex:none}
+.sl h2{font-size:25px;margin:12px 0 0;letter-spacing:-.028em}
+.cd{background:var(--cd);color:var(--cdx);border-radius:18px;padding:18px;margin-top:16px;border:1px solid var(--ln);box-shadow:var(--sh)}
+.cd .eb{color:var(--c);filter:saturate(1.3) brightness(.78)}
+
+.say{font-family:Literata,Georgia,serif;font-size:19.5px;line-height:1.68;margin:9px 0 0;letter-spacing:-.004em}
+.sec{background:transparent;border:1px dashed var(--ln);box-shadow:none;color:var(--ink)}
+.sec .say{font-size:15.5px;line-height:1.62;color:var(--mut)}
+.sec .eb{color:var(--mut);filter:none}
+.isi{display:inline;padding:0 2px;border-radius:3px;background:var(--sel);color:#8A5A00;font-weight:600;
+box-shadow:inset 0 -2px 0 var(--ylw);outline:none;cursor:text}
+.sec .isi{background:transparent;box-shadow:inset 0 -2px 0 var(--ylw);color:var(--ylw)}
+.isi:focus{background:var(--ylw);color:var(--on)}
+.isi:empty::before{content:attr(data-ph);opacity:.72;font-weight:400;font-style:italic}
+.add{margin-top:12px;display:grid;grid-template-columns:22px 1fr;gap:9px;font-size:13.5px;line-height:1.55;
+color:var(--mut);background:var(--pg2);border-radius:14px;padding:13px}
+.add{background:var(--pg2);border:1px solid var(--ln)}
+.add::before{content:"+";width:22px;height:22px;border-radius:7px;background:var(--c);color:var(--on);
+font-weight:800;display:flex;align-items:center;justify-content:center;font-size:14px}
+.tg{margin-top:14px;display:inline-flex;align-items:center;gap:8px;background:var(--pg2);border-radius:999px;
+padding:10px 16px;font:700 12.5px var(--ff);color:var(--mut)}
+.tg{background:var(--pg2);border:1px solid var(--ln)}
+.tg i{font-style:normal;color:var(--on);background:var(--c);border-radius:5px;padding:2px 5px;font-size:9.5px;letter-spacing:.08em}
+.hid{display:none}
+.mom{margin-top:16px;background:var(--cor);color:#fff;border-radius:18px;padding:18px}
+.mom .eb{color:#FFE1E3}
+.mom p{margin:9px 0 0;font-size:14.5px;line-height:1.62}
+.ayat{font-size:20px;line-height:2.1;text-align:center;margin:16px 0 0}
+.terj{font-size:12.5px;line-height:1.55;text-align:center;margin:8px 0 0;opacity:.85}
+.brg{margin-top:16px;background:var(--pg2);border-radius:18px;padding:16px;font-size:14px;line-height:1.55}
+.brg{background:var(--pg2);border:1px solid var(--ln)}
+.brg .eb{display:block;margin-bottom:8px;color:var(--c)}
+.brg q{quotes:none}
+.brg em{display:block;color:var(--mut);margin-top:6px;font-size:13px}
+table.t9{width:100%;border-collapse:collapse;margin-top:14px;font-size:12.5px}
+table.t9 th{text-align:left;padding:8px 7px;background:var(--pg2);color:var(--mut);font:700 9.5px var(--ff);
+letter-spacing:.1em;text-transform:uppercase}
+table.t9 th{background:var(--pg2);border-bottom:2px solid var(--ln2);color:var(--mut)}
+table.t9 th:first-child{border-radius:9px 0 0 9px}table.t9 th:last-child{border-radius:0 9px 9px 0}
+table.t9 td{padding:10px 7px;border-bottom:1px solid var(--ln);vertical-align:top;line-height:1.45}
+table.t9 td:first-child{font-weight:700;color:var(--c)}
+.mk{margin-top:18px;width:100%;display:flex;align-items:center;justify-content:center;gap:9px;
+background:var(--pg2);border-radius:14px;padding:14px;font:700 13.5px var(--ff);color:var(--mut)}
+.mk{background:var(--pg2);border:1px solid var(--ln)}
+.mk.on{background:var(--tea);color:var(--on)}
+.mk .d{width:19px;height:19px;border-radius:50%;border:2px solid currentColor;display:flex;align-items:center;justify-content:center;font-size:10px}
+.mk.on .d{background:var(--on);color:var(--tea);border-color:var(--on)}
+/* galeri contoh */
+.gal{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;
+margin:14px -16px 0;padding:0 16px 10px;scrollbar-width:none}
+.gal::-webkit-scrollbar{display:none}
+.gal figure{flex:0 0 86%;min-width:0;scroll-snap-align:center;margin:0}
+.gal img{width:100%;display:block;border-radius:14px;border:1px solid var(--ln);background:#fff}
+.gal figcaption{margin-top:9px;font-size:12.5px;color:var(--mut);line-height:1.45}
+.gal figcaption b{color:var(--ink);display:block;font-size:13px;margin-bottom:2px}
+.galnav{display:flex;align-items:center;gap:10px;margin-top:4px}
+.galnav button{width:36px;height:36px;border-radius:50%;background:var(--pg2);display:flex;align-items:center;justify-content:center}
+.galnav button{background:var(--pg2);border:1px solid var(--ln)}
+.galnav svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.galnav span{font:600 12px var(--ff);color:var(--mut)}
+.tip{display:grid;grid-template-columns:28px 1fr;gap:12px;margin-top:14px;font-size:14.5px;line-height:1.5;
+background:var(--pg2);border-radius:14px;padding:14px}
+.tip{background:var(--pg2);border:1px solid var(--ln)}
+.tip b{width:28px;height:28px;border-radius:9px;display:flex;align-items:center;justify-content:center;
+font:800 12px var(--ff);color:var(--on);background:var(--ylw)}
+.tip span{color:var(--mut)}.tip span strong{color:var(--ink)}
+.qa{background:var(--pg2);border-radius:16px;padding:16px;margin-top:11px}
+.qa{background:var(--pg2);border:1px solid var(--ln)}
+.qa h3{margin:0;font:700 14.5px var(--ff);display:flex;gap:10px;align-items:flex-start}
+.qa h3::before{content:"?";flex:none;width:21px;height:21px;border-radius:7px;background:var(--tea);
+color:var(--on);font-size:12px;display:flex;align-items:center;justify-content:center}
+.qa p{margin:12px 0 0;font-family:Literata,serif;font-size:15.5px;line-height:1.6}
+.qa em{display:block;margin-top:7px;font-size:13px;color:var(--mut);font-family:inherit}
+.chk{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;padding:14px;margin-top:9px;
+background:var(--pg2);border-radius:14px;font-size:14.5px;line-height:1.45}
+.chk{background:var(--pg2);border:1px solid var(--ln)}
+.chk .bx{flex:none;width:20px;height:20px;border:2px solid var(--mut);border-radius:7px;margin-top:1px;
+display:flex;align-items:center;justify-content:center;font-size:11px}
+.stat{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.stat div{border-radius:16px;padding:16px;color:var(--on)}
+.stat div:nth-child(1){background:var(--ylw)}.stat div:nth-child(2){background:var(--tea)}
+.stat div:nth-child(3){background:var(--lav);color:#fff}.stat div:nth-child(4){background:var(--cor);color:#fff}
+.stat b{display:block;font-size:27px;font-weight:800;line-height:1.1}
+.stat span{font:700 9.5px var(--ff);letter-spacing:.12em;opacity:.8}
+</style>
+
+<style>
+body.fx #bar,body.fx #nav .rd,body.fx #ticks,body.fx .top,body.fx .sl h2,body.fx .add,body.fx .tg,
+body.fx .mom,body.fx .brg,body.fx .t9,body.fx .mk,body.fx .sec,body.fx .eb{display:none!important}
+body.fx main{padding:22px 16px 86px}
+body.fx .cd{padding:22px 20px}
+body.fx .say{font-size:27px;line-height:1.58;margin:0}
+body.fx #nav{display:none}
+#fxOut{display:none;position:fixed;bottom:0;left:0;right:0;z-index:31;padding:14px 16px calc(14px + env(safe-area-inset-bottom));
+background:var(--pg);border-top:1px solid var(--ln);text-align:center;font:700 13px var(--ff);color:var(--mut)}
+body.fx #fxOut{display:block}
+#nav{position:fixed;bottom:0;left:0;right:0;z-index:30;background:var(--pg);border-top:1px solid var(--ln);
+padding-bottom:env(safe-area-inset-bottom)}
+#nav .in{max-width:620px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:11px 16px}
+.rd{width:46px;height:46px;border-radius:16px;background:var(--pg2);display:flex;align-items:center;
+justify-content:center;flex:none;color:var(--ink)}
+.rd{background:var(--pg2);border:1px solid var(--ln)}
+.rd svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.rd:disabled{opacity:.3}
+#next{background:var(--ylw);color:var(--on);border:0;box-shadow:var(--sh)}
+#ticks{flex:1;display:flex;gap:4px;align-items:center;justify-content:center}
+#ticks button{height:28px;flex:1;max-width:24px;display:flex;align-items:center;justify-content:center}
+#ticks i{display:block;width:100%;height:4px;border-radius:2px;background:var(--ln)}
+#ticks button.done i{background:var(--tea)}
+#ticks button.cur i{background:var(--ylw);height:7px}
+#drap{position:fixed;inset:0;z-index:40;display:none}#drap.on{display:block}
+#drap .vl{position:absolute;inset:0;background:rgba(20,10,45,.6)}
+#drap .pn{position:absolute;top:0;bottom:0;left:0;width:86%;max-width:330px;background:var(--pg);
+overflow-y:auto;padding:20px 16px calc(28px + env(safe-area-inset-bottom))}
+#drap .eb{display:block;margin:22px 0 8px;color:var(--mut)}#drap .eb:first-child{margin-top:0}
+#drap a{display:grid;grid-template-columns:26px 1fr;gap:10px;align-items:center;padding:11px 12px;margin-bottom:5px;
+border-radius:12px;color:var(--ink);text-decoration:none;font:600 14.5px var(--ff);line-height:1.3;background:var(--pg2)}
+#drap a{background:var(--pg2);border:1px solid var(--ln)}
+#drap a s{text-decoration:none;font:800 11px var(--ff);color:var(--mut);text-align:center}
+#drap a.cur{background:var(--ylw);color:var(--on)}#drap a.cur s{color:var(--on)}
+</style>
+<div id="fxOut"><button data-fx="0" style="width:100%">Keluar dari mode fokus</button></div>
+<nav id="nav" hidden><div class="in">
+  <button class="rd" id="prev" aria-label="Sebelumnya"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <div id="ticks"></div><span class="kb"><kbd>&larr;</kbd><kbd>&rarr;</kbd> panah keyboard</span>
+  <button class="rd" id="next" aria-label="Berikutnya"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+</div></nav>
+<div id="drap"><div class="vl"></div><div class="pn" id="drin"></div></div>
+
+<style>
+/* layar lebar: menu menetap kiri, naskah tengah, catatan kanan */
+.two{display:block}
+@media(min-width:1000px){
+ #bMenu{display:none}
+ #drap{display:block!important;position:fixed;inset:0 auto 0 0;width:286px;z-index:20}
+ #drap .vl{display:none}
+ #drap .pn{width:286px;max-width:none;border-right:1px solid var(--ln);padding:74px 16px 40px}
+ #bar .in{max-width:none;padding-left:302px;height:60px}
+ main{max-width:none;padding:84px 44px 118px 330px}
+ #nav .in{max-width:none;padding-left:330px}
+ .sl{max-width:1120px}
+ .sl h2{font-size:33px}
+ .two{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:26px;align-items:start}
+ .mainc .cd{margin-top:14px}.sidec>*:first-child{margin-top:14px}
+ .say{font-size:21.5px;line-height:1.7}
+ .sec .say{font-size:16.5px}
+ body.fx .say{font-size:38px;line-height:1.5}
+ body.fx .sl{max-width:860px;margin:0 auto}
+ .cv{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:34px;align-items:start;max-width:1040px}
+ .cv .chip,.cv h1,.cv .lede{grid-column:1}
+ .cv .chip{justify-self:start}
+ #mulai .blob,#mulai .dots{display:none}
+ .cv h1{font-size:52px;max-width:none}
+ .cv .lede{font-size:17px;max-width:40ch}
+ .cv .hints{grid-column:2;grid-row:1 / span 4;margin-top:0}
+ .cv .lvl,.cv .ring,.cv .go,.cv .lk{grid-column:1}
+ .gal figure{flex:0 0 42%}
+ .qa{max-width:880px}
+ .stat{grid-template-columns:repeat(4,1fr);max-width:900px}
+ .tip{max-width:880px}
+ .chk{max-width:880px}
+ .kb{display:inline-flex}
+}
+.kb{display:none;align-items:center;gap:6px;font:600 11.5px var(--ff);color:var(--mut);margin-left:6px}
+.kb kbd{background:var(--pg2);border-radius:6px;padding:3px 7px;font:700 11px var(--ff)}
+.kb kbd{background:var(--pg2);border:1px solid var(--ln)}
+/* level, lencana, kilat */
+.lvl{margin-top:20px;background:var(--pg2);border-radius:18px;padding:16px}
+.lvl{background:var(--pg2);border:1px solid var(--ln)}
+.lvl .hd{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.lvl .nm{font:800 17px var(--ff)}
+.lvl .nm em{font-style:normal;color:var(--ylw)}
+.lvl .pc{font:800 13px var(--ff);color:var(--tea)}
+.lvl .tr{height:10px;background:var(--ln);border-radius:6px;margin-top:11px;overflow:hidden}
+.lvl .tr i{display:block;height:100%;width:0;border-radius:6px;
+background:linear-gradient(90deg,var(--tea),var(--ylw));transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.lvl .sub{font:500 12.5px var(--ff);color:var(--mut);margin-top:9px}
+.bdg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:14px}
+.bdg div{background:var(--pg2);border-radius:14px;padding:13px;opacity:.42}
+.bdg div{background:var(--pg2);border:1px solid var(--ln)}
+.bdg div.got{opacity:1;background:var(--pg2);box-shadow:inset 0 0 0 2px var(--ylw)}
+.bdg b{display:block;font:800 13.5px var(--ff);margin-top:7px}
+.bdg span{font:500 11.5px/1.4 var(--ff);color:var(--mut)}
+.bdg .ico{width:30px;height:30px;border-radius:10px;display:flex;align-items:center;justify-content:center;
+font-size:15px;background:var(--ylw);color:var(--on)}
+.kilat{background:var(--pg2);border-radius:18px;padding:22px;margin-top:16px;text-align:center}
+.kilat{background:var(--pg2);border:1px solid var(--ln)}
+.kilat .no{font:800 46px var(--ff);color:var(--ylw);line-height:1}
+.kilat h3{margin:8px 0 0;font:800 20px var(--ff)}
+.kilat .ask{color:var(--mut);font-size:14px;margin-top:10px}
+.kilat .rev{text-align:left;margin-top:16px}
+.kr{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap;justify-content:center}
+.kr button{border-radius:999px;padding:12px 20px;font:700 13.5px var(--ff);background:var(--ylw);color:var(--on);box-shadow:var(--sh)}
+.kr button.g{background:var(--tea);color:var(--on)}
+.kr button.o{background:transparent;box-shadow:inset 0 0 0 1.5px var(--ln);color:var(--mut)}
+#toast{position:fixed;left:50%;bottom:92px;transform:translate(-50%,16px);z-index:50;background:var(--tea);
+color:var(--on);font:800 14px var(--ff);padding:13px 20px;border-radius:999px;opacity:0;pointer-events:none;
+transition:opacity .25s,transform .25s;max-width:92vw;text-align:center}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+#conf{position:fixed;inset:0;z-index:60;pointer-events:none;overflow:hidden}
+#conf i{position:absolute;width:9px;height:14px;border-radius:2px;animation:cf 1.5s linear forwards}
+@keyframes cf{to{transform:translateY(105vh) rotate(720deg);opacity:0}}
+@media (prefers-reduced-motion:reduce){#conf{display:none}}
+</style>
+<div id="toast"></div><div id="conf"></div>
+
+<script>
+(function(){
+"use strict";
+var B=function(k,ph){return "{{"+k+"|"+ph+"}}";};
+var P={r:["Bagian 1 · Rapor","var(--ylw)"],j:["Bagian 2 · Perjalanan","var(--tea)"],
+ f:["Bagian 3 · Refleksi","var(--cor)"],t:["Bagian 4 · Target","var(--lav)"],o:["Pembuka","var(--ylw)"]};
+
+var SL=[
+{n:1,p:"o",t:"Pembuka dan salam",d:"30 detik",sec:30,asli:true,
+ en:"Mom &amp; dad, today i would like to present what i have learnt for this semester. The title of my presentation is ("+B("judul","judul presentasimu")+"). Its aim is to show my progress, challanges, and future plan.",
+ id:"Ayah dan Bunda, hari ini saya ingin mempresentasikan apa yang telah saya pelajari semester ini. Judul presentasi saya adalah ("+B("judul","judul presentasimu")+"). Tujuannya menunjukkan kemajuan, tantangan, dan rencana saya ke depan.",
+ add:"Buka dengan salam, &ldquo;Assalamu&rsquo;alaikum warahmatullahi wabarakatuh.&rdquo;",
+ br:["Mari saya mulai dari hasil belajar saya.","Let me start with my learning results."]},
+{n:2,p:"r",t:"Ringkasan rapor",d:"1 menit",sec:60,asli:true,
+ en:"I got "+B("nf","nilai")+" for Fiqih, "+B("ni","nilai")+" for IT, "+B("ne","nilai")+" for english, and "+B("nk","nilai")+" for pendidikan karakter. Alhamdulillah most of them is good, but i must improve for "+B("mapel","mata pelajaran")+".",
+ id:"Saya mendapat "+B("nf","nilai")+" untuk Fiqih, "+B("ni","nilai")+" untuk IT, "+B("ne","nilai")+" untuk Bahasa Inggris, dan "+B("nk","nilai")+" untuk Pendidikan Karakter. Alhamdulillah sebagian besar sudah baik, tetapi saya harus memperbaiki "+B("mapel","mata pelajaran")+".",
+ add:"The reason is "+B("sebab","penyebabnya")+". &mdash; Penyebabnya "+B("sebab","penyebabnya")+".",
+ br:["Di balik semua pelajaran itu, ada perjalanan yang paling berharga bagi saya: bersama Al-Qur&rsquo;an.","Behind all those subjects, there is the most precious journey for me: the journey with the Qur&rsquo;an."]},
+{n:3,p:"j",t:"Perjalanan bersama Al-Qur'an",d:"1,5 menit",sec:90,asli:true,
+ en:"I have made progress for tahfidz, now i have memorized "+B("juz","berapa")+" juz from 2 juz at the beginning semester. Actually, i can do more but i felt lazy for some times.",
+ id:"Saya sudah membuat kemajuan dalam tahfidz. Sekarang saya sudah menghafal "+B("juz","berapa")+" juz, dari 2 juz di awal semester. Sebenarnya saya bisa lebih banyak, tetapi kadang saya merasa malas.",
+ add:"Next semester, I will be more diligent. &mdash; Semester depan saya akan lebih rajin.",
+ mom:"Berhenti sejenak sebelum mengakui &ldquo;malas&rdquo;. Kejujuran itulah yang paling menyentuh orang tua, bukan angka hafalannya. Bila ingin, tambahkan perumpamaan: hafalan seperti pohon, setoran baru adalah menanam dan murajaah adalah menyiram.",
+ ay:["وَلَقَدْ يَسَّرْنَا الْقُرْآنَ لِلذِّكْرِ فَهَلْ مِن مُّدَّكِرٍ","&ldquo;Dan sungguh, telah Kami mudahkan Al-Qur&rsquo;an untuk peringatan, maka adakah orang yang mau mengambil pelajaran?&rdquo; &mdash; QS. Al-Qamar: 17"],
+ br:["Hafalan hanya kuat jika ibadah kita terjaga. Bagaimana ibadah saya?","Memorization stays strong when worship stays strong. So, how is my worship?"]},
+{n:4,p:"j",t:"Ibadah dan perubahan karakter",d:"1 menit",sec:60,asli:true,
+ en:"Alhamdulillah, i always do my prayer in mosque but i still mised sunah prayer. It is followed by the change of my character, i felt more discipline and responsible.",
+ id:"Alhamdulillah, saya selalu salat di masjid, tetapi saya masih meninggalkan salat sunah. Hal itu diikuti perubahan karakter saya, saya merasa lebih disiplin dan bertanggung jawab.",
+ add:"Next semester, I want to do sunnah prayers more. &mdash; Semester depan saya ingin lebih rajin salat sunah.",
+ br:["Perubahan karakter itu ingin saya ceritakan lebih jauh.","I would like to tell more about this change of my character."]},
+{n:5,p:"j",t:"Adab, karakter, dan kemandirian",d:"1,5 menit",sec:90,
+ id:"Tadi saya sebut bahwa karakter saya mulai berubah. Dulu saya sering "+B("dulu","kebiasaan dulu")+". Sekarang saya mulai "+B("kini","kebiasaan sekarang")+". Saya merasa lebih disiplin dan lebih bertanggung jawab. Namun saya masih perlu memperbaiki sikap saya ketika "+B("sikap","situasinya")+".",
+ en:"As I said before, my character is starting to change. Before, I often "+B("duluE","old habit")+". Now I am starting to "+B("kiniE","new habit")+". I feel more disciplined and more responsible. But I still need to improve when "+B("sikapE","situation")+".",
+ mom:"Ceritakan satu kejadian nyata dalam tiga kalimat: dulu, titik balik, sekarang. Cerita pendek lebih menyentuh daripada daftar sifat baik, dan inilah bagian yang paling diingat orang tua.",
+ br:["Karakter saya tumbuh bersama kemampuan saya.","My character grows together with my skills."]},
+{n:6,p:"j",t:"Keterampilan, English, IT, dan proyek",d:"1 menit",sec:60,
+ id:"Proyek yang paling saya banggakan adalah "+B("proyek","nama proyek")+". Tugas saya adalah "+B("peran","peranmu")+". Kesulitannya "+B("sulit","kesulitannya")+", dan saya mengatasinya dengan "+B("solusi","caramu")+". Di Bahasa Inggris, saya sekarang sudah bisa "+B("skill","kemampuanmu")+". Saya ingin terus belajar supaya bisa membuat karya yang bermanfaat.",
+ en:"The project I am proud of is "+B("proyek","nama proyek")+". My role was "+B("peranE","my role")+". The difficulty was "+B("sulitE","difficulty")+", and I solved it by "+B("solusiE","solution")+". In English, I can now "+B("skillE","skill")+". I want to keep learning so I can make useful work.",
+ br:["Dari semua pengalaman itu, saya belajar mengenal diri sendiri.","From all these experiences, I have learned to know myself."]},
+{n:7,p:"f",t:"Refleksi diri: kekuatan dan tantangan",d:"1,5 menit",sec:90,
+ id:"Saya menyadari kekuatan saya adalah "+B("k1","kekuatan 1")+", "+B("k2","kekuatan 2")+", dan "+B("k3","kekuatan 3")+". Tantangan saya adalah "+B("t1","tantangan 1")+" dan "+B("t2","tantangan 2")+". Satu kebiasaan yang menghambat saya adalah "+B("hambat","kebiasaannya")+". Tantangan itu bukan tembok, tetapi tanjakan, dan tanjakan membuat kaki semakin kuat. Saya belajar bahwa perubahan membutuhkan kedisiplinan, bukan hanya niat.",
+ en:"I realize my strengths are "+B("k1E","strength 1")+", "+B("k2E","strength 2")+", and "+B("k3E","strength 3")+". My biggest challenges are "+B("t1E","challenge 1")+" and "+B("t2E","challenge 2")+". One habit that holds me back is "+B("hambatE","habit")+". I learned that change needs discipline, not only good intentions.",
+ br:["Di tengah tantangan, ada banyak hal yang saya syukuri.","Even with many challenges, I have many things to be grateful for."]},
+{n:8,p:"f",t:"Prestasi, momen bermakna, dan rasa syukur",d:"1 menit",sec:60,
+ id:"Pencapaian yang paling berarti bagi saya bukan hanya "+B("prestasi","prestasimu")+", tetapi juga "+B("capaian","capaian pribadi")+". Momen yang paling membekas di pondok adalah "+B("momen","momennya")+". Terima kasih, Ayah dan Bunda, atas doa yang tidak pernah putus. Terima kasih juga kepada Ustaz "+B("ustaz","nama ustaz")+" yang sabar membimbing saya.",
+ en:"The most meaningful achievement for me is not only "+B("prestasiE","achievement")+", but also "+B("capaianE","personal progress")+". The moment I remember most at the pondok is "+B("momenE","moment")+". Thank you, Mom and Dad, for your endless prayers. Thank you also to my teachers, especially Ustadz "+B("ustaz","nama ustaz")+", for guiding me patiently.",
+ mom:"Ucapkan terima kasih sambil menatap Ayah dan Bunda, bukan menatap layar. Berhenti sejenak setelah kalimat terima kasih. Bila suasananya pas, mendekat dan mencium tangan mereka.",
+ ay:["وَبِالْوَالِدَيْنِ إِحْسَانًا","&ldquo;dan berbuat baiklah kepada kedua orang tua&rdquo; &mdash; QS. Al-Isra&rsquo;: 23"],
+ br:["Dengan rasa syukur ini, saya ingin melangkah lebih baik.","With this gratitude, I want to move forward."]},
+{n:9,p:"t",t:"Target dan rencana semester depan",d:"1,5 menit",sec:90,
+ id:"Semester depan saya menargetkan "+B("target","targetmu")+". Saya tidak mau melompat, saya mau naik tangga satu anak tangga setiap hari. Untuk mencapainya saya akan "+B("langkah","langkah harian")+". Setiap pekan saya akan mengevaluasi diri bersama "+B("teman","siapa")+". Jika mengalami kesulitan, saya akan meminta bantuan kepada "+B("bantu","siapa")+".",
+ en:"Next semester, my target is "+B("targetE","target")+". To reach it, I will "+B("langkahE","daily action")+". I will check my progress every week with "+B("teman","siapa")+". If I have difficulty, I will ask "+B("bantu","siapa")+" for help.",
+ tab:[["Bidang","Sekarang","Target","Langkah nyata"],
+  ["Al-Qur'an",B("t9a","isi"),B("t9b","isi"),"Murajaah harian dan tasmi'"],
+  ["Akademik",B("t9c","isi"),B("t9d","isi"),"Belajar terjadwal, latihan soal"],
+  ["Ibadah",B("t9e","isi"),B("t9f","isi"),"Mutabaah harian"],
+  ["Adab",B("t9g","isi"),B("t9h","isi"),"Evaluasi diri, minta masukan"],
+  ["IT, English",B("t9i","isi"),B("t9j","isi"),"Latihan, selesaikan proyek"]],
+ br:["Semua target ini hanya berjalan dengan komitmen saya dan doa Ayah dan Bunda.","These targets only work with my commitment and your prayers, Mom and Dad."]},
+{n:10,p:"t",t:"Komitmen dan dialog bersama orang tua",d:"1 menit, lalu dialog",sec:60,
+ id:"Ayah dan Bunda, saya ingin menjadi anak yang lebih baik dalam "+B("baik","bidangnya")+". Dukungan yang saya harapkan adalah "+B("dukung","dukungannya")+". Saya berkomitmen menjalankan target yang sudah saya sampaikan. Mohon doa dan bimbingan Ayah dan Bunda. Bagaimana tanggapan dan masukan Ayah dan Bunda untuk saya? Terima kasih. Wassalamu&rsquo;alaikum warahmatullahi wabarakatuh.",
+ en:"Mom and Dad, I want to become better in "+B("baikE","area")+". The support I need from you is "+B("dukungE","support")+". I commit to doing the targets I have shared. Please pray for me and guide me. May I hear your thoughts and advice? Thank you. Wassalamu&rsquo;alaikum warahmatullahi wabarakatuh."}
+];
+
+var GAL={a:{nm:"Gaya berwarna",sub:"Deck Dava Edo Saputra, kelas 9B. Ungu tua, kuning, koral, dan mint. Cocok kalau kamu ingin tampil ceria dan banyak kartu kecil.",
+ cap:["Sampul: foto diri, nama, kelas, dan satu kalimat prinsip hidup.",
+  "Ringkasan rapor: rata-rata dibuat besar, nilai per mapel jadi batang, tiga kartu catatan di bawah.",
+  "Perjalanan Al-Qur'an: hafalan awal dan sekarang dibanding dengan panah, tantangan di kanan.",
+  "Perkembangan ibadah: dua kolom, yang paling berkembang dan yang masih perlu diperbaiki.",
+  "Adab dan karakter: kartu dulu dan sekarang, lalu tanggung jawab diri.",
+  "Keterampilan dan karya: foto karya di kiri, empat kartu kemampuan di kanan.",
+  "Kekuatan dan tantangan: tiga kartu warna berbeda, tiap kartu isi tiga poin.",
+  "Prestasi dan rasa syukur: foto momen, daftar syukur, dan ucapan terima kasih.",
+  "Target dan rencana: tabel empat kolom, tiap baris satu bidang.",
+  "Komitmen dan dialog: janji santri di kiri, harapan kepada orang tua di kanan."]},
+ b:{nm:"Gaya tenang",sub:"Deck Growth Journal. Navy, krem, dan emas. Cocok kalau kamu ingin terlihat rapi, resmi, dan tidak ramai.",
+ cap:["Sampul navy dengan kartu identitas dan kutipan prinsip hidup.",
+  "Ringkasan rapor: satu angka besar, tiga pelajaran terbaik, kehadiran dan tugas.",
+  "Perjalanan Al-Qur'an: tiga kartu hafalan awal, tambahan, dan total.",
+  "Perkembangan ibadah: tiga kartu putih berisi salat, tilawah, dan habituasi sunah.",
+  "Adab dan karakter: tiga kartu kiri, satu kotak cerita perubahan di kanan.",
+  "Keterampilan dan proyek: tempat foto karya, lalu kartu peran dan pelajaran.",
+  "Refleksi diri: kekuatan di kiri hijau, tantangan di kanan kuning.",
+  "Prestasi dan rasa syukur: kartu capaian dan kutipan terima kasih.",
+  "Target dan rencana: tabel lima baris bidang.",
+  "Komitmen dan dialog: dua kartu komitmen dan harapan, lalu sesi dialog."]}};
+
+var TIPS=[["Jangan membaca slide","Kalimat lengkap ada di mulutmu, bukan di layar."],
+["Tatap Ayah dan Bunda","Lihat layar hanya untuk pindah slide, lalu kembali menatap mereka."],
+["Bicara pelan, jeda sering","Tarik napas sebelum slide 1, diam dua detik setelah kalimat penting."],
+["Jujur lebih memukau daripada sempurna","Akui kekurangan satu kalimat, lalu sebut langkah perbaikannya."],
+["Satu cerita nyata lebih kuat dari sepuluh sifat","Siapkan satu kejadian untuk slide 5, satu karya untuk slide 6."]];
+var QA=[["Apa hal tersulit semester ini?","Yang tersulit adalah &hellip;. Saya belajar bahwa saya perlu &hellip;.","The hardest thing was &hellip;. I learned that I need to &hellip;."],
+["Kenapa nilai itu belum naik?","Karena saya &hellip;. Sekarang saya mulai &hellip;.","Because I &hellip;. Now I am starting to &hellip;."],
+["Apa yang bisa Ayah dan Bunda bantu?","Mohon ingatkan saya murajaah saat liburan, dan doakan saya.","Please remind me to do murajaah during holidays, and please pray for me."],
+["Apa yang paling kamu banggakan?","Saya bangga karena &hellip;, meski belum sempurna.","I am proud that &hellip;, even though it is not perfect yet."],
+["Kalau Ayah dan Bunda memberi masukan","Terima kasih atas masukannya, Ayah dan Bunda, saya akan berusaha.","Thank you for your advice, Mom and Dad. I will try my best."]];
+var CHK=["Jurnal refleksi 8 pertanyaan sudah diisi dengan kalimat sendiri",
+"Semua bagian bergaris kuning sudah diisi data asli, tanpa angka karangan",
+"Sudah memilih gaya desain slide, berwarna atau tenang",
+"Cerita dulu dan sekarang untuk slide 5 sudah dilatih",
+"Karya untuk slide 6 siap ditunjukkan langsung",
+"Latihan penuh 3 kali dengan pengatur waktu, target 11 sampai 12 menit",
+"Latihan di depan teman atau musyrif, lalu minta satu masukan",
+"Seragam rapi, laptop atau proyektor sudah dicoba satu hari sebelumnya"];
+
+var KEY="naskah-rapor-v3",S={isi:{},chk:{},ok:{},t:"l",en:false,runs:0,days:[],best:0,kil:0};
+try{var r=localStorage.getItem(KEY);if(r){var o=JSON.parse(r);if(o&&typeof o==="object"){
+ S.isi=o.isi||{};S.chk=o.chk||{};S.ok=o.ok||{};S.t=o.t||"l";S.en=!!o.en;
+ S.runs=o.runs||0;S.days=o.days||[];S.best=o.best||0;S.kil=o.kil||0;}}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+document.documentElement.setAttribute("data-t",S.t);
+
+function blanks(s){return s.replace(/\{\{(\w+)\|([^}]*)\}\}/g,function(m,k,ph){
+ return '<span class="isi" contenteditable="true" spellcheck="false" data-k="'+k+'" data-ph="'+ph+'">'+(S.isi[k]||"")+'</span>';});}
+var KEYS=(function(){var ks={};SL.forEach(function(s){
+ [s.id,s.en,s.add].concat(s.tab?[].concat.apply([],s.tab):[]).forEach(function(t){
+  if(!t)return;var m,re=/\{\{(\w+)\|/g;while((m=re.exec(t)))ks[m[1]]=1;});});return Object.keys(ks);})();
+
+function card(s){
+ var pt=P[s.p];
+ var h='<article class="sl" style="--c:'+pt[1]+'">'+
+ '<div class="top"><span class="part">'+pt[0]+'</span><span class="dur" data-tm="'+s.n+'">'+s.d+'</span></div>'+
+ '<h2>'+s.n+'. '+s.t+'</h2>';
+ h+='<div class="two"><div class="mainc">';
+ if(s.asli){
+  h+='<div class="cd"><span class="eb">Kalimatmu sendiri</span><p class="say">'+blanks(s.en)+'</p></div>';
+  h+='<div class="cd sec"><span class="eb">Artinya</span><p class="say">'+blanks(s.id)+'</p></div>';
+ }else{
+  h+='<div class="cd"><span class="eb">Yang kamu ucapkan</span><p class="say">'+blanks(s.id)+'</p></div>';
+  h+='<button class="tg" data-en="'+s.n+'"><i>EN</i><span>Tampilkan English script</span></button>';
+  h+='<div class="enb hid" data-enb="'+s.n+'"><div class="cd sec"><span class="eb">English script</span><p class="say">'+blanks(s.en)+'</p></div></div>';
+ }
+ if(s.tab){h+='<table class="t9"><tr>';s.tab[0].forEach(function(c){h+='<th>'+c+'</th>';});h+='</tr>';
+  s.tab.slice(1).forEach(function(row){h+='<tr>';row.forEach(function(c){h+='<td>'+blanks(c)+'</td>';});h+='</tr>';});h+='</table>';}
+ h+='</div><aside class="sidec">';
+ if(s.add)h+='<p class="add"><span>'+blanks(s.add)+'</span></p>';
+ if(s.mom){h+='<div class="mom"><span class="eb">Momen berkesan</span><p>'+s.mom+'</p>';
+  if(s.ay)h+='<div class="ayat" dir="rtl" lang="ar">'+s.ay[0]+'</div><p class="terj">'+s.ay[1]+'</p>';h+='</div>';}
+ if(s.br)h+='<div class="brg"><span class="eb">Kalimat pindah ke slide '+(s.n+1)+'</span><q>'+s.br[0]+'</q><em>'+s.br[1]+'</em></div>';
+ h+='<button class="mk" data-ok="'+s.n+'"><span class="d"></span><span class="w"></span></button>';
+ return h+'</aside></div></article>';}
+
+var H="";
+SL.forEach(function(s){H+='<section class="scr" id="s'+s.n+'">'+card(s)+'</section>';});
+
+H+='<section class="scr" id="contoh"><article class="sl" style="--c:var(--tea)">'+
+'<div class="top"><span class="part">Contoh jadi</span></div><h2>Dua gaya slide</h2>'+
+'<p class="add" style="margin-top:14px"><span>Geser galerinya untuk melihat sepuluh slide. Tirulah tata letaknya, isinya tetap data kamu sendiri.</span></p>';
+["a","b"].forEach(function(g){var G=GAL[g];
+ H+='<h2 style="font-size:19px;margin-top:26px">'+G.nm+'</h2>'+
+ '<p style="color:var(--mut);font-size:13.5px;line-height:1.55;margin:7px 0 0">'+G.sub+'</p>'+
+ '<div class="gal" id="gal'+g+'">';
+ for(var i=1;i<=10;i++){var nn=("0"+i).slice(-2);
+  H+='<figure><img loading="lazy" src="img/'+g+nn+'.jpg" alt="Contoh slide '+i+'"><figcaption><b>Slide '+i+'</b>'+G.cap[i-1]+'</figcaption></figure>';}
+ H+='</div><div class="galnav"><button data-g="'+g+'" data-dir="-1" aria-label="Geser kiri"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>'+
+ '<button data-g="'+g+'" data-dir="1" aria-label="Geser kanan"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>'+
+ '<span>Geser untuk slide berikutnya</span></div>';});
+H+='</article></section>';
+
+H+='<section class="scr" id="kilat"><article class="sl" style="--c:var(--cor)">'+
+'<div class="top"><span class="part">Permainan</span></div><h2>Latihan kilat</h2>'+
+'<p style="color:var(--mut);font-size:14.5px;line-height:1.55;margin:12px 0 0;max-width:52ch">Satu slide diambil acak. Coba ucapkan dari ingatan, baru buka naskahnya untuk mengecek. Cara tercepat supaya hafal tanpa membaca.</p>'+
+'<div class="kilat" id="kbox"></div></article></section>';
+
+H+='<section class="scr" id="lencana"><article class="sl" style="--c:var(--lav)">'+
+'<div class="top"><span class="part">Pencapaian</span></div><h2>Lencana kamu</h2>'+
+'<p style="color:var(--mut);font-size:14.5px;margin:12px 0 0">Kumpulkan tujuh lencana sebelum hari presentasi.</p>'+
+'<div class="bdg" id="bdg"></div></article></section>';
+
+H+='<section class="scr" id="selesai"><article class="sl" style="--c:var(--ylw)">'+
+'<div class="top"><span class="part">Selesai</span></div><h2>Latihan selesai</h2>'+
+'<div class="stat"><div><b id="stTime">0:00</b><span>WAKTU TADI</span></div><div><b id="stOk">0/10</b><span>SLIDE LANCAR</span></div>'+
+'<div><b id="stIsi">0/0</b><span>ISIAN TERISI</span></div><div><b id="stChk">0/8</b><span>CHECKLIST</span></div></div>'+
+'<p class="add" style="margin-top:16px"><span>Target waktu seluruh presentasi 11 sampai 12 menit, belum termasuk dialog dengan Ayah dan Bunda.</span></p>'+
+'<button class="go" data-go="s1" style="margin-top:18px">Ulangi dari slide 1 <span class="a">&rarr;</span></button>'+
+'<button class="lk" data-go="ceklis">Buka checklist</button></article></section>';
+
+H+='<section class="scr" id="tips"><article class="sl" style="--c:var(--ylw)">'+
+'<div class="top"><span class="part">Sebelum naik</span></div><h2>Tips tampil percaya diri</h2>'+
+'<p style="color:var(--mut);font-size:14.5px;line-height:1.55;margin:12px 0 0">Orang tua tidak menilai kefasihan. Mereka menilai kejujuran dan kesungguhan.</p>';
+TIPS.forEach(function(t,i){H+='<div class="tip"><b>'+(i+1)+'</b><span><strong>'+t[0]+'.</strong> '+t[1]+'</span></div>';});
+H+='<p class="add" style="margin-top:16px"><span>Slide 1 sampai 4 memakai tulisan English kamu apa adanya. Slide 5 sampai 10 boleh Indonesia saja, atau English kalau sudah percaya diri.</span></p>'+
+'<p class="add"><span>Seragam rapi, berdiri tegak, tangan tidak di saku, senyum saat salam dan saat berterima kasih.</span></p></article></section>';
+
+H+='<section class="scr" id="tanya"><article class="sl" style="--c:var(--tea)">'+
+'<div class="top"><span class="part">Sesi dialog</span></div><h2>Jika orang tua bertanya</h2>'+
+'<p style="color:var(--mut);font-size:14px;margin:12px 0 0">Ketuk pertanyaannya untuk melihat contoh jawaban.</p><div id="qa"></div></article></section>';
+
+H+='<section class="scr" id="ceklis"><article class="sl" style="--c:var(--cor)">'+
+'<div class="top"><span class="part">Persiapan</span></div><h2>Checklist sebelum hari H</h2><div id="cl"></div>'+
+'<p style="margin-top:22px;font-family:Literata,serif;font-size:14.5px;line-height:1.6;color:var(--mut);text-align:center">Bukan sekadar membawa rapor, tetapi membawa kesadaran: siapa aku, apa yang harus kuperbaiki, dan ke mana aku bertumbuh.</p></article></section>';
+document.getElementById("slides").innerHTML=H;
+
+var qa=document.getElementById("qa");
+QA.forEach(function(q){var d=document.createElement("div");d.className="qa";
+ d.innerHTML='<h3>'+q[0]+'</h3><div class="hid"><p>'+q[1]+'</p><em>'+q[2]+'</em></div>';
+ d.onclick=function(){d.lastChild.classList.toggle("hid");};qa.appendChild(d);});
+var cl=document.getElementById("cl");
+CHK.forEach(function(c,i){var b=document.createElement("button");b.className="chk";
+ b.innerHTML='<span class="bx"></span><span class="w">'+c+'</span>';
+ function d(){var on=!!S.chk[i],x=b.firstChild,w=b.lastChild;
+  x.style.background=on?"var(--tea)":"transparent";x.style.borderColor=on?"var(--tea)":"var(--mut)";
+  x.style.color="var(--on)";x.textContent=on?"✓":"";w.style.opacity=on?".5":"1";}
+ b.onclick=function(){S.chk[i]=!S.chk[i];save();d();stats();};d();cl.appendChild(b);});
+
+var ORDER=["mulai"];SL.forEach(function(s){ORDER.push("s"+s.n);});
+ORDER.push("selesai","kilat","lencana","contoh","tips","tanya","ceklis");
+var NAMES={mulai:"Mulai",selesai:"Latihan selesai",kilat:"Latihan kilat",lencana:"Lencana kamu",contoh:"Contoh slide jadi",tips:"Tips tampil percaya diri",
+ tanya:"Jika orang tua bertanya",ceklis:"Checklist sebelum hari H"};
+SL.forEach(function(s){NAMES["s"+s.n]=s.n+". "+s.t;});
+var SN={};SL.forEach(function(s){SN["s"+s.n]=s;});
+
+var ticks=document.getElementById("ticks");
+SL.forEach(function(s){var b=document.createElement("button");b.innerHTML="<i></i>";
+ b.setAttribute("aria-label","Slide "+s.n);b.onclick=function(){show("s"+s.n);};ticks.appendChild(b);});
+
+var cur="mulai",spent={},enterAt=0,t0=0,acc=0,run=false;
+var clk=document.getElementById("clk"),drap=document.getElementById("drap"),drin=document.getElementById("drin");
+function fmt(ms){var s=Math.floor(ms/1000);return Math.floor(s/60)+":"+("0"+(s%60)).slice(-2);}
+function paintTicks(){var n=parseInt(cur.slice(1),10);
+ for(var j=0;j<ticks.children.length;j++)ticks.children[j].className=(j+1===n?"cur":(S.ok[j+1]?"done":""));}
+function markOk(){var n=parseInt(cur.slice(1),10);if(isNaN(n))return;
+ var b=document.querySelector('[data-ok="'+n+'"]');if(!b)return;var on=!!S.ok[n];
+ b.classList.toggle("on",on);b.querySelector(".d").textContent=on?"✓":"";
+ b.querySelector(".w").textContent=on?"Sudah lancar":"Tandai slide ini sudah lancar";}
+function stats(){var ok=0,isi=0,ch=0,e;if(typeof paintLevel==="function"){}
+ SL.forEach(function(s){if(S.ok[s.n])ok++;});
+ KEYS.forEach(function(k){if((S.isi[k]||"").trim())isi++;});
+ CHK.forEach(function(_,i){if(S.chk[i])ch++;});
+ if((e=document.getElementById("stOk")))e.textContent=ok+"/10";
+ if((e=document.getElementById("stIsi")))e.textContent=isi+"/"+KEYS.length;
+ if((e=document.getElementById("stChk")))e.textContent=ch+"/"+CHK.length;
+ if((e=document.getElementById("stTime")))e.textContent=fmt(acc+(run?Date.now()-t0:0));
+ if((e=document.getElementById("rgTx")))e.textContent=ok;
+ if((e=document.getElementById("rgFg"))){var c=2*Math.PI*21;e.style.strokeDasharray=(c*ok/10)+" "+c;}
+ if((e=document.getElementById("rgSub")))e.textContent=isi+" dari "+KEYS.length+" isian sudah terisi";
+ paintLevel();}
+function show(id,push){
+ if(ORDER.indexOf(id)<0)id="mulai";
+ if(cur.charAt(0)==="s"&&enterAt)spent[cur]=(spent[cur]||0)+(Date.now()-enterAt);
+ var el=document.getElementById(cur);if(el)el.classList.remove("on");
+ cur=id;document.getElementById(cur).classList.add("on");enterAt=Date.now();
+ var i=ORDER.indexOf(cur),n=parseInt(cur.slice(1),10);
+ document.getElementById("barTtl").textContent=NAMES[cur];
+ document.getElementById("nav").hidden=(cur==="mulai");
+ document.getElementById("prev").disabled=i<=0;
+ document.getElementById("next").disabled=i>=ORDER.length-1;
+ paintTicks();
+ if(SN[cur]&&!SN[cur].asli){var tg=document.querySelector('[data-en="'+n+'"]'),bx=document.querySelector('[data-enb="'+n+'"]');
+  if(tg&&bx){bx.classList.toggle("hid",!S.en);tg.lastElementChild.textContent=S.en?"Sembunyikan English script":"Tampilkan English script";}}
+ if(cur==="selesai"){var tt=Math.floor((acc+(run?Date.now()-t0:0))/1000);
+  if(tt>30){S.runs++;markDay();if(!S.best||tt<S.best)S.best=tt;save();confetti(44);say("Satu putaran selesai, "+fmt(tt*1000));}}
+ if(cur==="kilat")kilatDraw();
+ markOk();stats();window.scrollTo(0,0);
+ if(push!==false&&location.hash!=="#"+cur){try{location.hash=cur;}catch(e){}}
+ drawer();}
+function step(d){var i=ORDER.indexOf(cur)+d;if(i>=0&&i<ORDER.length)show(ORDER[i]);}
+document.getElementById("prev").onclick=function(){step(-1);};
+document.getElementById("next").onclick=function(){step(1);};
+
+document.addEventListener("click",function(e){
+ var g=e.target.closest("[data-go]");if(g){show(g.getAttribute("data-go"));return;}
+ if(e.target.closest("[data-fx]")){document.body.classList.remove("fx");return;}
+ var gn=e.target.closest("[data-dir]");if(gn){var box=document.getElementById("gal"+gn.getAttribute("data-g"));
+  box.scrollBy({left:gn.getAttribute("data-dir")*box.clientWidth*0.88,behavior:"smooth"});return;}
+ var t=e.target.closest("[data-en]");if(t){S.en=!S.en;save();
+  var n=t.getAttribute("data-en"),bx=document.querySelector('[data-enb="'+n+'"]');
+  bx.classList.toggle("hid",!S.en);t.lastElementChild.textContent=S.en?"Sembunyikan English script":"Tampilkan English script";return;}
+ var k=e.target.closest("[data-ok]");if(k){var m=k.getAttribute("data-ok");S.ok[m]=!S.ok[m];
+  if(S.ok[m]){confetti();say(CHEER[Math.floor(Math.random()*CHEER.length)]);markDay();}
+  save();markOk();paintTicks();stats();paintLevel();}});
+document.addEventListener("keydown",function(e){
+ if(document.activeElement&&document.activeElement.isContentEditable)return;
+ if(cur==="contoh"&&document.activeElement&&document.activeElement.closest&&document.activeElement.closest(".gal"))return;
+ if(e.key==="ArrowRight")step(1);if(e.key==="ArrowLeft")step(-1);
+ if(e.key==="Escape")document.body.classList.remove("fx");});
+var tx=0,ty=0,inGal=false;
+document.addEventListener("touchstart",function(e){tx=e.changedTouches[0].clientX;ty=e.changedTouches[0].clientY;
+ inGal=!!(e.target.closest&&e.target.closest(".gal"));},{passive:true});
+document.addEventListener("touchend",function(e){
+ if(inGal)return;
+ if(document.activeElement&&document.activeElement.isContentEditable)return;
+ var dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;
+ if(Math.abs(dx)>62&&Math.abs(dx)>Math.abs(dy)*1.8)step(dx<0?1:-1);},{passive:true});
+
+document.addEventListener("input",function(e){var el=e.target;
+ if(!el.classList||!el.classList.contains("isi"))return;
+ S.isi[el.getAttribute("data-k")]=el.textContent.trim();save();});
+document.addEventListener("blur",function(e){var el=e.target;
+ if(!el.classList||!el.classList.contains("isi"))return;
+ var k=el.getAttribute("data-k"),v=S.isi[k]||"";
+ document.querySelectorAll('.isi[data-k="'+k+'"]').forEach(function(o){if(o!==el&&o.textContent!==v)o.textContent=v;});
+ stats();},true);
+
+function drawer(){var h='<span class="eb">Naskah</span>';
+ ORDER.forEach(function(id){
+  if(id==="selesai")h+='<span class="eb">Tambahan</span>';
+  var n=parseInt(id.slice(1),10),no=(id.charAt(0)==="s"&&!isNaN(n))?n:"•";
+  h+='<a href="#'+id+'" class="'+(id===cur?"cur":"")+'"><s>'+no+'</s><span>'+NAMES[id]+((!isNaN(n)&&S.ok[n])?" ✓":"")+'</span></a>';});
+ h+='<span class="eb">Tampilan</span><a href="#'+cur+'" id="fxGo"><s>&rarr;</s><span>Mode fokus, tulisan besar</span></a>';
+ drin.innerHTML=h;
+ document.getElementById("fxGo").onclick=function(){
+  if(!SN[cur])show("s1");document.body.classList.add("fx");drap.classList.remove("on");};}
+document.getElementById("bMenu").onclick=function(){drap.classList.add("on");drawer();};
+drap.onclick=function(e){if(e.target.closest("a")||e.target.classList.contains("vl"))drap.classList.remove("on");};
+document.getElementById("bTheme").onclick=function(){S.t=S.t==="l"?"d":"l";
+ document.documentElement.setAttribute("data-t",S.t);save();};
+
+function tick(){if(run)clk.textContent=fmt(acc+(Date.now()-t0));
+ var s=SN[cur];
+ if(s&&run){var el=document.querySelector('[data-tm="'+s.n+'"]');
+  if(el){var used=Math.floor(((spent[cur]||0)+(Date.now()-enterAt))/1000);
+   el.textContent=fmt(used*1000)+" / "+s.d;el.style.color=used>s.sec?"var(--cor)":"var(--mut)";}}
+ if(cur==="selesai")stats();}
+setInterval(tick,500);
+clk.onclick=function(){if(run){acc+=Date.now()-t0;run=false;clk.classList.remove("run");}
+ else{t0=Date.now();run=true;clk.classList.add("run");}tick();};
+clk.ondblclick=function(){run=false;acc=0;spent={};clk.classList.remove("run");clk.textContent="0:00";};
+
+var cv=document.querySelector("#mulai .cv"),ring=document.createElement("div");ring.className="ring";
+ring.innerHTML='<svg viewBox="0 0 50 50"><circle class="bg" cx="25" cy="25" r="21"></circle>'+
+'<circle class="fg" id="rgFg" cx="25" cy="25" r="21" stroke-dasharray="0 999"></circle></svg>'+
+'<div class="tx"><b><span id="rgTx">0</span> dari 10 slide sudah lancar</b><i id="rgSub"></i></div>';
+cv.insertBefore(ring,cv.querySelector(".go"));
+
+
+/* ---- permainan: level, lencana, konfeti, latihan kilat ---- */
+var CHEER=["Mantap!","Bagus, lanjut!","Keren, satu lagi!","Hebat, teruskan!","Alhamdulillah, lancar!","Sip, makin siap!"];
+var LVL=[[0,"Baru Mulai"],[20,"Mulai Berlatih"],[45,"Makin Lancar"],[70,"Hampir Siap"],[90,"Siap Tampil"]];
+var BADGES=[
+ {i:"✎",n:"Mulai Menulis",d:"Mengisi isian pertama",f:function(x){return x.isi>0;}},
+ {i:"✓",n:"Naskah Lengkap",d:"Semua isian terisi",f:function(x){return x.isi>=KEYS.length;}},
+ {i:"★",n:"Sepuluh Lancar",d:"Semua slide ditandai lancar",f:function(x){return x.ok>=10;}},
+ {i:"⏱",n:"Tepat Waktu",d:"Satu putaran di bawah 12 menit",f:function(){return S.best>0&&S.best<=720;}},
+ {i:"↻",n:"Rajin Latihan",d:"Lima kali sampai slide 10",f:function(){return S.runs>=5;}},
+ {i:"☀",n:"Istiqamah",d:"Latihan di tiga hari berbeda",f:function(){return S.days.length>=3;}},
+ {i:"⚑",n:"Siap Tampil",d:"Checklist penuh",f:function(x){return x.chk>=CHK.length;}}];
+
+function counts(){var ok=0,isi=0,ch=0;
+ SL.forEach(function(s){if(S.ok[s.n])ok++;});
+ KEYS.forEach(function(k){if((S.isi[k]||"").trim())isi++;});
+ CHK.forEach(function(_,i){if(S.chk[i])ch++;});
+ return {ok:ok,isi:isi,chk:ch};}
+function pct(){var c=counts();
+ return Math.round(c.isi/KEYS.length*40+c.ok/10*40+c.chk/CHK.length*20);}
+function levelName(p){var n=LVL[0][1];LVL.forEach(function(l){if(p>=l[0])n=l[1];});return n;}
+function today(){var d=new Date();return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2);}
+function markDay(){var t=today();if(S.days.indexOf(t)<0){S.days.push(t);if(S.days.length>60)S.days.shift();save();}}
+
+var toast=document.getElementById("toast"),tmr=0;
+function say(msg){toast.textContent=msg;toast.classList.add("on");
+ clearTimeout(tmr);tmr=setTimeout(function(){toast.classList.remove("on");},1900);}
+var CFC=["#F4B942","#E5646C","#4CC9A0","#8C6FD1","#FFFFFF"];
+function confetti(n){var box=document.getElementById("conf");
+ for(var i=0;i<(n||26);i++){var d=document.createElement("i");
+  d.style.left=(Math.random()*100)+"%";d.style.top=(-8-Math.random()*18)+"vh";
+  d.style.background=CFC[i%CFC.length];d.style.animationDelay=(Math.random()*.35)+"s";
+  d.style.animationDuration=(1.1+Math.random()*.8)+"s";box.appendChild(d);
+  (function(el){setTimeout(function(){el.remove();},2300);})(d);}}
+
+var seenB={};
+function paintBadges(){var c=counts(),box=document.getElementById("bdg");if(!box)return;
+ var h="";BADGES.forEach(function(b,i){var got=b.f(c);
+  if(got&&!seenB[i]){seenB[i]=1;}
+  h+='<div class="'+(got?"got":"")+'"><div class="ico">'+b.i+'</div><b>'+b.n+'</b><span>'+b.d+'</span></div>';});
+ box.innerHTML=h;}
+function paintLevel(){var p=pct(),e;
+ if((e=document.getElementById("lvNm")))e.innerHTML='Level: <em>'+levelName(p)+'</em>';
+ if((e=document.getElementById("lvPc")))e.textContent=p+"%";
+ if((e=document.getElementById("lvTr")))e.style.width=p+"%";
+ var c=counts();
+ if((e=document.getElementById("lvSub"))){
+  var got=0;BADGES.forEach(function(b){if(b.f(c))got++;});
+  e.textContent=c.ok+" dari 10 slide lancar · "+got+" dari 7 lencana · latihan "+S.days.length+" hari";}
+ paintBadges();}
+
+/* latihan kilat */
+var kCur=0,kShown=false;
+function kilatDraw(){var box=document.getElementById("kbox");if(!box)return;
+ if(!kCur){box.innerHTML='<div class="no">?</div><h3>Siap?</h3>'+
+  '<p class="ask">Satu slide akan diambil acak dari sepuluh.</p>'+
+  '<div class="kr"><button data-k="next">Mulai latihan kilat</button></div>';return;}
+ var s=SL[kCur-1],pt=P[s.p];
+ var h='<div class="no">'+s.n+'</div><h3>'+s.t+'</h3>';
+ if(!kShown){h+='<p class="ask">Ucapkan slide ini dari ingatan, baru buka naskahnya.</p>'+
+   '<div class="kr"><button data-k="show">Buka naskah</button><button class="o" data-k="next">Acak lagi</button></div>';}
+ else{h+='<div class="rev"><div class="cd" style="--c:'+pt[1]+'"><span class="eb">Naskahnya</span><p class="say">'+
+   blanks(s.asli?s.en:s.id)+'</p></div></div>'+
+   '<div class="kr"><button class="g" data-k="ok">Saya sudah hafal</button><button class="o" data-k="next">Acak lagi</button></div>';}
+ box.innerHTML=h;}
+function kilatNext(){var n;do{n=1+Math.floor(Math.random()*10);}while(n===kCur&&SL.length>1);
+ kCur=n;kShown=false;kilatDraw();}
+document.addEventListener("click",function(e){var b=e.target.closest("[data-k]");if(!b)return;
+ var a=b.getAttribute("data-k");
+ if(a==="next"){kilatNext();}
+ else if(a==="show"){kShown=true;kilatDraw();}
+ else if(a==="ok"){S.ok[kCur]=true;S.kil++;markDay();save();confetti(20);
+  say(CHEER[Math.floor(Math.random()*CHEER.length)]);paintLevel();paintTicks();kilatNext();}});
+
+drawer();
+window.addEventListener("hashchange",function(){show((location.hash||"#mulai").slice(1),false);});
+show((location.hash||"#mulai").slice(1),false);
+})();
+</script>
+</body>
+</html>

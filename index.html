@@ -72,6 +72,10 @@ code{background:var(--oranye-soft); padding:1px 6px; border-radius:6px; font-siz
 .menu button{border:2px solid transparent; background:none; cursor:pointer; padding:7px 13px; font-size:14.5px; font-weight:700;
   color:var(--redup); border-radius:999px; transition:all .22s cubic-bezier(.3,1.4,.5,1); font-family:var(--ff-j)}
 .menu button:hover{color:var(--ink); background:var(--surface-2)}
+.menu .menu-link{border:2px solid var(--oranye); background:none; padding:7px 13px; font-size:14.5px; font-weight:700;
+  color:var(--oranye); border-radius:999px; transition:all .22s cubic-bezier(.3,1.4,.5,1); font-family:var(--ff-j); text-decoration:none; display:inline-flex; align-items:center}
+.menu .menu-link:hover{color:#fff; background:var(--oranye)}
+@media (max-width:620px){ .menu .menu-link{padding:6px 10px; font-size:13.5px} }
 .menu button.on{color:#fff; background:var(--hijau); border-color:var(--hijau)}
 @media (prefers-color-scheme:dark){ .menu button.on{color:#07221A} }
 @media (max-width:620px){ .menu button{padding:6px 10px; font-size:13.5px} .brand{margin-bottom:4px} }
@@ -605,6 +609,7 @@ details[open] div{animation:bukaTurun .35s cubic-bezier(.22,1.1,.36,1)}
       <button data-go="tampilan">&#127912; Tampilan</button>
       <button data-go="prompt">&#129302; Prompt</button>
       <button data-go="kumpul">&#128228; Kumpul</button>
+      <a class="menu-link" href="latihan/">&#127908; Latihan</a>
     </nav>
   </div>
   <div class="gulir" id="gulir"></div>
