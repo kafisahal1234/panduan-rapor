@@ -35,6 +35,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 color:var(--ink);background:var(--pg2);border:1px solid var(--ln)}
 
 .ic:active{opacity:.7}
+.fxb{display:inline-flex;align-items:center;gap:7px;background:var(--pg2);border:1px solid var(--ln);border-radius:999px;padding:8px 13px;font:700 12.5px var(--ff);color:var(--ink);flex:none}
+.fxb svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.fxb:active{background:var(--ln)}
+@media(max-width:560px){.fxb span{display:none}.fxb{padding:8px 10px}}
 .ic.back{text-decoration:none}
 #bar .ttl b{color:var(--ylw)}
 .ic svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -45,7 +49,7 @@ border-radius:999px;padding:9px 13px;flex:none}
 <header id="bar"><div class="in">
   <button class="ic" id="bMenu" aria-label="Daftar isi"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   <a class="ic back" href="../#beranda" title="Kembali ke Panduan PPT Rapor" aria-label="Kembali ke panduan"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg></a><span class="ttl" id="barTtl">Naskah Presentasi Rapor</span>
-  <button id="clk" aria-label="Pengatur waktu">0:00</button>
+  <button class="fxb" id="bFokus" title="Mode fokus, tulisan besar"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Fokus</span></button><button id="clk" aria-label="Pengatur waktu" title="Ketuk untuk mulai, ketuk dua kali untuk reset">0:00</button>
   <button class="ic" id="bTheme" aria-label="Terang atau gelap"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4v16"/></svg></button>
 </div></header>
 
@@ -93,17 +97,18 @@ background:var(--ylw);color:var(--on);border-radius:16px;padding:17px 18px 17px 
   <div class="cv">
     <span class="chip">Kampung Qur'an Al Muawanah</span>
     <h1>Naskah <em>Presentasi</em> Rapor</h1>
-    <p class="lede">Sepuluh slide yang akan kamu sampaikan di hadapan Ayah dan Bunda. Isi bagian kosongnya, lalu latih sampai lancar.</p>
+    <p class="lede">Sepuluh slide, sekitar 12 menit bicara. Isi bagian kosongnya dengan datamu sendiri, latih sampai lancar, lalu tampil tanpa membaca layar.</p>
     <ul class="hints">
-      <li><b>1</b><span>Ketuk tulisan bergaris kuning untuk mengisi datamu. Tersimpan di HP ini saja.</span></li>
-      <li><b>2</b><span>Geser layar ke kiri, atau ketuk panah di bawah, untuk pindah slide.</span></li>
-      <li><b>3</b><span>Nyalakan pengatur waktu di atas. Ketuk dua kali untuk mengulang dari nol.</span></li>
+      <li><b>1</b><span><strong>Isi dulu.</strong> Ketuk tiap tulisan bergaris kuning, lalu ketik datamu. Tersimpan di perangkat ini saja, tidak dilihat siapa pun.</span></li>
+      <li><b>2</b><span><strong>Latih per slide.</strong> Pindah dengan panah di bawah atau tombol panah keyboard. Kalau sudah bisa tanpa melihat, tandai lancar.</span></li>
+      <li><b>3</b><span><strong>Uji dengan waktu.</strong> Nyalakan jam di pojok kanan atas, lalu kejar 11 sampai 12 menit. Ketuk dua kali untuk mengulang dari nol.</span></li>
     </ul>
     <div class="lvl"><div class="hd"><span class="nm" id="lvNm">Level</span><span class="pc" id="lvPc">0%</span></div>
       <div class="tr"><i id="lvTr"></i></div><div class="sub" id="lvSub"></div></div>
-    <button class="go" data-go="s1">Mulai dari slide 1 <span class="a">&rarr;</span></button>
-    <button class="go alt" data-go="kilat">Main latihan kilat <span class="a">&rarr;</span></button>
-    <button class="lk" data-go="contoh">Lihat contoh slide jadi</button>
+    <div class="tgh"><span class="eb">Tantangan hari ini</span><p id="tgHari"></p></div>
+    <button class="go" data-go="s1">Mulai latihan dari slide 1 <span class="a">&rarr;</span></button>
+    <button class="go alt" data-go="kilat">Main latihan kilat, slide diacak <span class="a">&rarr;</span></button>
+    <button class="lk" data-go="contoh">Lihat contoh slide yang sudah jadi</button>
     <button class="lk" data-go="lencana">Lencana kamu</button>
     <button class="lk" data-go="ceklis">Checklist sebelum hari H</button>
   </div>
@@ -121,6 +126,7 @@ font:700 9.5px/1 var(--ff);letter-spacing:.14em;text-transform:uppercase}
 .top{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .top .dur{font:700 11px var(--ff);color:var(--mut);flex:none}
 .sl h2{font-size:25px;margin:12px 0 0;letter-spacing:-.028em}
+.why{margin:9px 0 0;font-size:14.5px;line-height:1.55;color:var(--mut);max-width:58ch;border-left:3px solid var(--c);padding-left:12px}
 .cd{background:var(--cd);color:var(--cdx);border-radius:18px;padding:18px;margin-top:16px;border:1px solid var(--ln);box-shadow:var(--sh)}
 .cd .eb{color:var(--c);filter:saturate(1.3) brightness(.78)}
 
@@ -133,6 +139,7 @@ box-shadow:inset 0 -2px 0 var(--ylw);outline:none;cursor:text}
 .sec .isi{background:transparent;box-shadow:inset 0 -2px 0 var(--ylw);color:var(--ylw)}
 .isi:focus{background:var(--ylw);color:var(--on)}
 .isi:empty::before{content:attr(data-ph);opacity:.72;font-weight:400;font-style:italic}
+.add b{color:var(--ink)}
 .add{margin-top:12px;display:grid;grid-template-columns:22px 1fr;gap:9px;font-size:13.5px;line-height:1.55;
 color:var(--mut);background:var(--pg2);border-radius:14px;padding:13px}
 .add{background:var(--pg2);border:1px solid var(--ln)}
@@ -207,13 +214,23 @@ display:flex;align-items:center;justify-content:center;font-size:11px}
 
 <style>
 body.fx #bar,body.fx #nav .rd,body.fx #ticks,body.fx .top,body.fx .sl h2,body.fx .add,body.fx .tg,
-body.fx .mom,body.fx .brg,body.fx .t9,body.fx .mk,body.fx .sec,body.fx .eb{display:none!important}
+body.fx .mom,body.fx .brg,body.fx .t9,body.fx .mk,body.fx .sec,body.fx .eb,body.fx .why{display:none!important}
 body.fx main{padding:22px 16px 86px}
 body.fx .cd{padding:22px 20px}
 body.fx .say{font-size:27px;line-height:1.58;margin:0}
 body.fx #nav{display:none}
-#fxOut{display:none;position:fixed;bottom:0;left:0;right:0;z-index:31;padding:14px 16px calc(14px + env(safe-area-inset-bottom));
-background:var(--pg);border-top:1px solid var(--ln);text-align:center;font:700 13px var(--ff);color:var(--mut)}
+body.fx #fxOut .rd{width:44px;height:44px}
+body.fx #drap{display:none!important}
+body.fx .two{display:block!important}
+body.fx .sidec{display:none!important}
+body.fx main{padding:26px 20px 96px!important;max-width:900px;margin:0 auto}
+body.fx .mainc .cd{margin-top:0}
+#fxOut{display:none;position:fixed;bottom:0;left:0;right:0;z-index:31;padding:11px 16px calc(11px + env(safe-area-inset-bottom));
+background:var(--pg);border-top:1px solid var(--ln)}
+.fxin{max-width:860px;margin:0 auto;display:flex;align-items:center;gap:12px}
+.fxmid{flex:1;text-align:center}
+.fxmid b{display:block;font:800 14px var(--fh);color:var(--ink)}
+.fxmid span{font:600 11.5px var(--ff);color:var(--mut)}
 body.fx #fxOut{display:block}
 #nav{position:fixed;bottom:0;left:0;right:0;z-index:30;background:var(--pg);border-top:1px solid var(--ln);
 padding-bottom:env(safe-area-inset-bottom)}
@@ -240,7 +257,7 @@ border-radius:12px;color:var(--ink);text-decoration:none;font:600 14.5px var(--f
 #drap a s{text-decoration:none;font:800 11px var(--ff);color:var(--mut);text-align:center}
 #drap a.cur{background:var(--ylw);color:var(--on)}#drap a.cur s{color:var(--on)}
 </style>
-<div id="fxOut"><button data-fx="0" style="width:100%">Keluar dari mode fokus</button></div>
+<div id="fxOut"><div class="fxin"><button class="rd" data-fxnav="-1" aria-label="Sebelumnya"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="fxmid" data-fx="0"><b id="fxNo">Slide</b><span>Ketuk untuk keluar &middot; Esc</span></button><button class="rd" data-fxnav="1" aria-label="Berikutnya"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
 <nav id="nav" hidden><div class="in">
   <button class="rd" id="prev" aria-label="Sebelumnya"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
   <div id="ticks"></div><span class="kb"><kbd>&larr;</kbd><kbd>&rarr;</kbd> panah keyboard</span>
@@ -274,7 +291,7 @@ border-radius:12px;color:var(--ink);text-decoration:none;font:600 14.5px var(--f
  .cv h1{font-size:52px;max-width:none}
  .cv .lede{font-size:17px;max-width:40ch}
  .cv .hints{grid-column:2;grid-row:1 / span 4;margin-top:0}
- .cv .lvl,.cv .ring,.cv .go,.cv .lk{grid-column:1}
+ .cv .lvl,.cv .tgh,.cv .ring,.cv .go,.cv .lk{grid-column:1}
  .gal figure{flex:0 0 42%}
  .qa{max-width:880px}
  .stat{grid-template-columns:repeat(4,1fr);max-width:900px}
@@ -286,6 +303,9 @@ border-radius:12px;color:var(--ink);text-decoration:none;font:600 14.5px var(--f
 .kb kbd{background:var(--pg2);border-radius:6px;padding:3px 7px;font:700 11px var(--ff)}
 .kb kbd{background:var(--pg2);border:1px solid var(--ln)}
 /* level, lencana, kilat */
+.tgh{margin-top:12px;background:var(--cor);color:#fff;border-radius:18px;padding:16px;box-shadow:var(--sh)}
+.tgh .eb{color:#FFE1E3}
+.tgh p{margin:7px 0 0;font:700 15px var(--ff);line-height:1.45}
 .lvl{margin-top:20px;background:var(--pg2);border-radius:18px;padding:16px}
 .lvl{background:var(--pg2);border:1px solid var(--ln)}
 .lvl .hd{display:flex;align-items:center;justify-content:space-between;gap:10px}
@@ -333,48 +353,48 @@ var P={r:["Bagian 1 · Rapor","var(--ylw)"],j:["Bagian 2 · Perjalanan","var(--t
  f:["Bagian 3 · Refleksi","var(--cor)"],t:["Bagian 4 · Target","var(--lav)"],o:["Pembuka","var(--ylw)"]};
 
 var SL=[
-{n:1,p:"o",t:"Pembuka dan salam",d:"30 detik",sec:30,asli:true,
+{n:1,p:"o",why:"Lima belas detik pertama menentukan suasana. Di sini Ayah dan Bunda menilai kesiapanmu, belum isinya.",t:"Pembuka dan salam",d:"30 detik",sec:30,asli:true,
  en:"Mom &amp; dad, today i would like to present what i have learnt for this semester. The title of my presentation is ("+B("judul","judul presentasimu")+"). Its aim is to show my progress, challanges, and future plan.",
  id:"Ayah dan Bunda, hari ini saya ingin mempresentasikan apa yang telah saya pelajari semester ini. Judul presentasi saya adalah ("+B("judul","judul presentasimu")+"). Tujuannya menunjukkan kemajuan, tantangan, dan rencana saya ke depan.",
  add:"Buka dengan salam, &ldquo;Assalamu&rsquo;alaikum warahmatullahi wabarakatuh.&rdquo;",
  br:["Mari saya mulai dari hasil belajar saya.","Let me start with my learning results."]},
-{n:2,p:"r",t:"Ringkasan rapor",d:"1 menit",sec:60,asli:true,
+{n:2,p:"r",why:"Tujuannya bukan pamer nilai, tetapi menunjukkan kamu paham kekuatan dan kekuranganmu sendiri.",t:"Ringkasan rapor",d:"1 menit",sec:60,asli:true,
  en:"I got "+B("nf","nilai")+" for Fiqih, "+B("ni","nilai")+" for IT, "+B("ne","nilai")+" for english, and "+B("nk","nilai")+" for pendidikan karakter. Alhamdulillah most of them is good, but i must improve for "+B("mapel","mata pelajaran")+".",
  id:"Saya mendapat "+B("nf","nilai")+" untuk Fiqih, "+B("ni","nilai")+" untuk IT, "+B("ne","nilai")+" untuk Bahasa Inggris, dan "+B("nk","nilai")+" untuk Pendidikan Karakter. Alhamdulillah sebagian besar sudah baik, tetapi saya harus memperbaiki "+B("mapel","mata pelajaran")+".",
  add:"The reason is "+B("sebab","penyebabnya")+". &mdash; Penyebabnya "+B("sebab","penyebabnya")+".",
  br:["Di balik semua pelajaran itu, ada perjalanan yang paling berharga bagi saya: bersama Al-Qur&rsquo;an.","Behind all those subjects, there is the most precious journey for me: the journey with the Qur&rsquo;an."]},
-{n:3,p:"j",t:"Perjalanan bersama Al-Qur'an",d:"1,5 menit",sec:90,asli:true,
+{n:3,p:"j",why:"Bagian yang paling ditunggu orang tua. Angka hafalan penting, tetapi kejujuran soal tantangan lebih penting.",t:"Perjalanan bersama Al-Qur'an",d:"1,5 menit",sec:90,asli:true,
  en:"I have made progress for tahfidz, now i have memorized "+B("juz","berapa")+" juz from 2 juz at the beginning semester. Actually, i can do more but i felt lazy for some times.",
  id:"Saya sudah membuat kemajuan dalam tahfidz. Sekarang saya sudah menghafal "+B("juz","berapa")+" juz, dari 2 juz di awal semester. Sebenarnya saya bisa lebih banyak, tetapi kadang saya merasa malas.",
  add:"Next semester, I will be more diligent. &mdash; Semester depan saya akan lebih rajin.",
  mom:"Berhenti sejenak sebelum mengakui &ldquo;malas&rdquo;. Kejujuran itulah yang paling menyentuh orang tua, bukan angka hafalannya. Bila ingin, tambahkan perumpamaan: hafalan seperti pohon, setoran baru adalah menanam dan murajaah adalah menyiram.",
  ay:["وَلَقَدْ يَسَّرْنَا الْقُرْآنَ لِلذِّكْرِ فَهَلْ مِن مُّدَّكِرٍ","&ldquo;Dan sungguh, telah Kami mudahkan Al-Qur&rsquo;an untuk peringatan, maka adakah orang yang mau mengambil pelajaran?&rdquo; &mdash; QS. Al-Qamar: 17"],
  br:["Hafalan hanya kuat jika ibadah kita terjaga. Bagaimana ibadah saya?","Memorization stays strong when worship stays strong. So, how is my worship?"]},
-{n:4,p:"j",t:"Ibadah dan perubahan karakter",d:"1 menit",sec:60,asli:true,
+{n:4,p:"j",why:"Menunjukkan bahwa pondok mengubah kebiasaan harianmu, bukan sekadar menambah hafalan.",t:"Ibadah dan perubahan karakter",d:"1 menit",sec:60,asli:true,
  en:"Alhamdulillah, i always do my prayer in mosque but i still mised sunah prayer. It is followed by the change of my character, i felt more discipline and responsible.",
  id:"Alhamdulillah, saya selalu salat di masjid, tetapi saya masih meninggalkan salat sunah. Hal itu diikuti perubahan karakter saya, saya merasa lebih disiplin dan bertanggung jawab.",
  add:"Next semester, I want to do sunnah prayers more. &mdash; Semester depan saya ingin lebih rajin salat sunah.",
  br:["Perubahan karakter itu ingin saya ceritakan lebih jauh.","I would like to tell more about this change of my character."]},
-{n:5,p:"j",t:"Adab, karakter, dan kemandirian",d:"1,5 menit",sec:90,
+{n:5,p:"j",why:"Bukti paling nyata bahwa kamu bertumbuh. Satu cerita di sini lebih kuat daripada semua angka tadi.",t:"Adab, karakter, dan kemandirian",d:"1,5 menit",sec:90,
  id:"Tadi saya sebut bahwa karakter saya mulai berubah. Dulu saya sering "+B("dulu","kebiasaan dulu")+". Sekarang saya mulai "+B("kini","kebiasaan sekarang")+". Saya merasa lebih disiplin dan lebih bertanggung jawab. Namun saya masih perlu memperbaiki sikap saya ketika "+B("sikap","situasinya")+".",
  en:"As I said before, my character is starting to change. Before, I often "+B("duluE","old habit")+". Now I am starting to "+B("kiniE","new habit")+". I feel more disciplined and more responsible. But I still need to improve when "+B("sikapE","situation")+".",
  mom:"Ceritakan satu kejadian nyata dalam tiga kalimat: dulu, titik balik, sekarang. Cerita pendek lebih menyentuh daripada daftar sifat baik, dan inilah bagian yang paling diingat orang tua.",
  br:["Karakter saya tumbuh bersama kemampuan saya.","My character grows together with my skills."]},
-{n:6,p:"j",t:"Keterampilan, English, IT, dan proyek",d:"1 menit",sec:60,
+{n:6,p:"j",why:"Saatnya menunjukkan karya. Orang tua ingin tahu kemampuan apa yang kamu bawa pulang.",t:"Keterampilan, English, IT, dan proyek",d:"1 menit",sec:60,
  id:"Proyek yang paling saya banggakan adalah "+B("proyek","nama proyek")+". Tugas saya adalah "+B("peran","peranmu")+". Kesulitannya "+B("sulit","kesulitannya")+", dan saya mengatasinya dengan "+B("solusi","caramu")+". Di Bahasa Inggris, saya sekarang sudah bisa "+B("skill","kemampuanmu")+". Saya ingin terus belajar supaya bisa membuat karya yang bermanfaat.",
  en:"The project I am proud of is "+B("proyek","nama proyek")+". My role was "+B("peranE","my role")+". The difficulty was "+B("sulitE","difficulty")+", and I solved it by "+B("solusiE","solution")+". In English, I can now "+B("skillE","skill")+". I want to keep learning so I can make useful work.",
  br:["Dari semua pengalaman itu, saya belajar mengenal diri sendiri.","From all these experiences, I have learned to know myself."]},
-{n:7,p:"f",t:"Refleksi diri: kekuatan dan tantangan",d:"1,5 menit",sec:90,
+{n:7,p:"f",why:"Di sini kamu menunjukkan kedewasaan: mengenali diri sendiri tanpa menyalahkan orang lain.",t:"Refleksi diri: kekuatan dan tantangan",d:"1,5 menit",sec:90,
  id:"Saya menyadari kekuatan saya adalah "+B("k1","kekuatan 1")+", "+B("k2","kekuatan 2")+", dan "+B("k3","kekuatan 3")+". Tantangan saya adalah "+B("t1","tantangan 1")+" dan "+B("t2","tantangan 2")+". Satu kebiasaan yang menghambat saya adalah "+B("hambat","kebiasaannya")+". Tantangan itu bukan tembok, tetapi tanjakan, dan tanjakan membuat kaki semakin kuat. Saya belajar bahwa perubahan membutuhkan kedisiplinan, bukan hanya niat.",
  en:"I realize my strengths are "+B("k1E","strength 1")+", "+B("k2E","strength 2")+", and "+B("k3E","strength 3")+". My biggest challenges are "+B("t1E","challenge 1")+" and "+B("t2E","challenge 2")+". One habit that holds me back is "+B("hambatE","habit")+". I learned that change needs discipline, not only good intentions.",
  br:["Di tengah tantangan, ada banyak hal yang saya syukuri.","Even with many challenges, I have many things to be grateful for."]},
-{n:8,p:"f",t:"Prestasi, momen bermakna, dan rasa syukur",d:"1 menit",sec:60,
+{n:8,p:"f",why:"Momen paling hangat. Orang tua ingin tahu bahwa kamu menghargai perjuangan mereka.",t:"Prestasi, momen bermakna, dan rasa syukur",d:"1 menit",sec:60,
  id:"Pencapaian yang paling berarti bagi saya bukan hanya "+B("prestasi","prestasimu")+", tetapi juga "+B("capaian","capaian pribadi")+". Momen yang paling membekas di pondok adalah "+B("momen","momennya")+". Terima kasih, Ayah dan Bunda, atas doa yang tidak pernah putus. Terima kasih juga kepada Ustaz "+B("ustaz","nama ustaz")+" yang sabar membimbing saya.",
  en:"The most meaningful achievement for me is not only "+B("prestasiE","achievement")+", but also "+B("capaianE","personal progress")+". The moment I remember most at the pondok is "+B("momenE","moment")+". Thank you, Mom and Dad, for your endless prayers. Thank you also to my teachers, especially Ustadz "+B("ustaz","nama ustaz")+", for guiding me patiently.",
  mom:"Ucapkan terima kasih sambil menatap Ayah dan Bunda, bukan menatap layar. Berhenti sejenak setelah kalimat terima kasih. Bila suasananya pas, mendekat dan mencium tangan mereka.",
  ay:["وَبِالْوَالِدَيْنِ إِحْسَانًا","&ldquo;dan berbuat baiklah kepada kedua orang tua&rdquo; &mdash; QS. Al-Isra&rsquo;: 23"],
  br:["Dengan rasa syukur ini, saya ingin melangkah lebih baik.","With this gratitude, I want to move forward."]},
-{n:9,p:"t",t:"Target dan rencana semester depan",d:"1,5 menit",sec:90,
+{n:9,p:"t",why:"Mengubah penyesalan menjadi rencana. Target kecil yang nyata lebih meyakinkan daripada janji besar.",t:"Target dan rencana semester depan",d:"1,5 menit",sec:90,
  id:"Semester depan saya menargetkan "+B("target","targetmu")+". Saya tidak mau melompat, saya mau naik tangga satu anak tangga setiap hari. Untuk mencapainya saya akan "+B("langkah","langkah harian")+". Setiap pekan saya akan mengevaluasi diri bersama "+B("teman","siapa")+". Jika mengalami kesulitan, saya akan meminta bantuan kepada "+B("bantu","siapa")+".",
  en:"Next semester, my target is "+B("targetE","target")+". To reach it, I will "+B("langkahE","daily action")+". I will check my progress every week with "+B("teman","siapa")+". If I have difficulty, I will ask "+B("bantu","siapa")+" for help.",
  tab:[["Bidang","Sekarang","Target","Langkah nyata"],
@@ -384,7 +404,7 @@ var SL=[
   ["Adab",B("t9g","isi"),B("t9h","isi"),"Evaluasi diri, minta masukan"],
   ["IT, English",B("t9i","isi"),B("t9j","isi"),"Latihan, selesaikan proyek"]],
  br:["Semua target ini hanya berjalan dengan komitmen saya dan doa Ayah dan Bunda.","These targets only work with my commitment and your prayers, Mom and Dad."]},
-{n:10,p:"t",t:"Komitmen dan dialog bersama orang tua",d:"1 menit, lalu dialog",sec:60,
+{n:10,p:"t",why:"Penutup. Setelah ini giliran Ayah dan Bunda bicara, dan tugasmu mendengarkan.",t:"Komitmen dan dialog bersama orang tua",d:"1 menit, lalu dialog",sec:60,
  id:"Ayah dan Bunda, saya ingin menjadi anak yang lebih baik dalam "+B("baik","bidangnya")+". Dukungan yang saya harapkan adalah "+B("dukung","dukungannya")+". Saya berkomitmen menjalankan target yang sudah saya sampaikan. Mohon doa dan bimbingan Ayah dan Bunda. Bagaimana tanggapan dan masukan Ayah dan Bunda untuk saya? Terima kasih. Wassalamu&rsquo;alaikum warahmatullahi wabarakatuh.",
  en:"Mom and Dad, I want to become better in "+B("baikE","area")+". The support I need from you is "+B("dukungE","support")+". I commit to doing the targets I have shared. Please pray for me and guide me. May I hear your thoughts and advice? Thank you. Wassalamu&rsquo;alaikum warahmatullahi wabarakatuh."}
 ];
@@ -448,23 +468,23 @@ function card(s){
  var pt=P[s.p];
  var h='<article class="sl" style="--c:'+pt[1]+'">'+
  '<div class="top"><span class="part">'+pt[0]+'</span><span class="dur" data-tm="'+s.n+'">'+s.d+'</span></div>'+
- '<h2>'+s.n+'. '+s.t+'</h2>';
+ '<h2>'+s.n+'. '+s.t+'</h2>'+(s.why?'<p class="why">'+s.why+'</p>':'');
  h+='<div class="two"><div class="mainc">';
  if(s.asli){
-  h+='<div class="cd"><span class="eb">Kalimatmu sendiri</span><p class="say">'+blanks(s.en)+'</p></div>';
-  h+='<div class="cd sec"><span class="eb">Artinya</span><p class="say">'+blanks(s.id)+'</p></div>';
+  h+='<div class="cd"><span class="eb">Tulisan Englishmu, tidak diubah</span><p class="say">'+blanks(s.en)+'</p></div>';
+  h+='<div class="cd sec"><span class="eb">Artinya, untuk kamu pahami</span><p class="say">'+blanks(s.id)+'</p></div>';
  }else{
-  h+='<div class="cd"><span class="eb">Yang kamu ucapkan</span><p class="say">'+blanks(s.id)+'</p></div>';
-  h+='<button class="tg" data-en="'+s.n+'"><i>EN</i><span>Tampilkan English script</span></button>';
+  h+='<div class="cd"><span class="eb">Ucapkan kalimat ini</span><p class="say">'+blanks(s.id)+'</p></div>';
+  h+='<button class="tg" data-en="'+s.n+'"><i>EN</i><span>Lihat versi English</span></button>';
   h+='<div class="enb hid" data-enb="'+s.n+'"><div class="cd sec"><span class="eb">English script</span><p class="say">'+blanks(s.en)+'</p></div></div>';
  }
  if(s.tab){h+='<table class="t9"><tr>';s.tab[0].forEach(function(c){h+='<th>'+c+'</th>';});h+='</tr>';
   s.tab.slice(1).forEach(function(row){h+='<tr>';row.forEach(function(c){h+='<td>'+blanks(c)+'</td>';});h+='</tr>';});h+='</table>';}
  h+='</div><aside class="sidec">';
- if(s.add)h+='<p class="add"><span>'+blanks(s.add)+'</span></p>';
+ if(s.add)h+='<p class="add"><span><b>Kalau mau menambah satu kalimat:</b> '+blanks(s.add)+'</span></p>';
  if(s.mom){h+='<div class="mom"><span class="eb">Momen berkesan</span><p>'+s.mom+'</p>';
   if(s.ay)h+='<div class="ayat" dir="rtl" lang="ar">'+s.ay[0]+'</div><p class="terj">'+s.ay[1]+'</p>';h+='</div>';}
- if(s.br)h+='<div class="brg"><span class="eb">Kalimat pindah ke slide '+(s.n+1)+'</span><q>'+s.br[0]+'</q><em>'+s.br[1]+'</em></div>';
+ if(s.br)h+='<div class="brg"><span class="eb">Ucapkan ini sambil ganti ke slide '+(s.n+1)+'</span><q>'+s.br[0]+'</q><em>'+s.br[1]+'</em></div>';
  h+='<button class="mk" data-ok="'+s.n+'"><span class="d"></span><span class="w"></span></button>';
  return h+'</aside></div></article>';}
 
@@ -473,7 +493,7 @@ SL.forEach(function(s){H+='<section class="scr" id="s'+s.n+'">'+card(s)+'</secti
 
 H+='<section class="scr" id="contoh"><article class="sl" style="--c:var(--tea)">'+
 '<div class="top"><span class="part">Contoh jadi</span></div><h2>Dua gaya slide</h2>'+
-'<p class="add" style="margin-top:14px"><span>Geser galerinya untuk melihat sepuluh slide. Tirulah tata letaknya, isinya tetap data kamu sendiri.</span></p>';
+'<p class="add" style="margin-top:14px"><span>Geser galerinya untuk melihat sepuluh slide. Tiru tata letaknya, jangan tiru isinya. Data, nilai, dan ceritanya harus punyamu sendiri.</span></p>';
 ["a","b"].forEach(function(g){var G=GAL[g];
  H+='<h2 style="font-size:19px;margin-top:26px">'+G.nm+'</h2>'+
  '<p style="color:var(--mut);font-size:13.5px;line-height:1.55;margin:7px 0 0">'+G.sub+'</p>'+
@@ -487,32 +507,32 @@ H+='</article></section>';
 
 H+='<section class="scr" id="kilat"><article class="sl" style="--c:var(--cor)">'+
 '<div class="top"><span class="part">Permainan</span></div><h2>Latihan kilat</h2>'+
-'<p style="color:var(--mut);font-size:14.5px;line-height:1.55;margin:12px 0 0;max-width:52ch">Satu slide diambil acak. Coba ucapkan dari ingatan, baru buka naskahnya untuk mengecek. Cara tercepat supaya hafal tanpa membaca.</p>'+
+'<p style="color:var(--mut);font-size:14.5px;line-height:1.55;margin:12px 0 0;max-width:52ch">Satu slide diambil acak. Ucapkan dari ingatan dulu, baru buka naskahnya untuk mengecek. Ini cara tercepat supaya hafal, karena otak dipaksa mengingat, bukan membaca.</p>'+
 '<div class="kilat" id="kbox"></div></article></section>';
 
 H+='<section class="scr" id="lencana"><article class="sl" style="--c:var(--lav)">'+
 '<div class="top"><span class="part">Pencapaian</span></div><h2>Lencana kamu</h2>'+
-'<p style="color:var(--mut);font-size:14.5px;margin:12px 0 0">Kumpulkan tujuh lencana sebelum hari presentasi.</p>'+
+'<p style="color:var(--mut);font-size:14.5px;margin:12px 0 0">Tujuh lencana ini menandai kamu benar-benar siap. Kumpulkan semuanya sebelum hari presentasi.</p>'+
 '<div class="bdg" id="bdg"></div></article></section>';
 
 H+='<section class="scr" id="selesai"><article class="sl" style="--c:var(--ylw)">'+
 '<div class="top"><span class="part">Selesai</span></div><h2>Latihan selesai</h2>'+
 '<div class="stat"><div><b id="stTime">0:00</b><span>WAKTU TADI</span></div><div><b id="stOk">0/10</b><span>SLIDE LANCAR</span></div>'+
 '<div><b id="stIsi">0/0</b><span>ISIAN TERISI</span></div><div><b id="stChk">0/8</b><span>CHECKLIST</span></div></div>'+
-'<p class="add" style="margin-top:16px"><span>Target waktu seluruh presentasi 11 sampai 12 menit, belum termasuk dialog dengan Ayah dan Bunda.</span></p>'+
-'<button class="go" data-go="s1" style="margin-top:18px">Ulangi dari slide 1 <span class="a">&rarr;</span></button>'+
+'<p class="add" style="margin-top:16px"><span>Target waktu 11 sampai 12 menit, belum termasuk dialog. Kalau kurang dari 9 menit biasanya terlalu cepat dan terdengar terburu-buru. Kalau lebih dari 14 menit, pangkas kalimat yang berulang.</span></p>'+
+'<button class="go" data-go="s1" style="margin-top:18px">Ulangi dari slide 1, kejar waktu lebih baik <span class="a">&rarr;</span></button>'+
 '<button class="lk" data-go="ceklis">Buka checklist</button></article></section>';
 
 H+='<section class="scr" id="tips"><article class="sl" style="--c:var(--ylw)">'+
 '<div class="top"><span class="part">Sebelum naik</span></div><h2>Tips tampil percaya diri</h2>'+
-'<p style="color:var(--mut);font-size:14.5px;line-height:1.55;margin:12px 0 0">Orang tua tidak menilai kefasihan. Mereka menilai kejujuran dan kesungguhan.</p>';
+'<p style="color:var(--mut);font-size:14.5px;line-height:1.55;margin:12px 0 0">Orang tua tidak menilai kefasihan bahasamu. Mereka menilai kejujuran, kesungguhan, dan apakah kamu benar-benar mengenal dirimu sendiri.</p>';
 TIPS.forEach(function(t,i){H+='<div class="tip"><b>'+(i+1)+'</b><span><strong>'+t[0]+'.</strong> '+t[1]+'</span></div>';});
 H+='<p class="add" style="margin-top:16px"><span>Slide 1 sampai 4 memakai tulisan English kamu apa adanya. Slide 5 sampai 10 boleh Indonesia saja, atau English kalau sudah percaya diri.</span></p>'+
 '<p class="add"><span>Seragam rapi, berdiri tegak, tangan tidak di saku, senyum saat salam dan saat berterima kasih.</span></p></article></section>';
 
 H+='<section class="scr" id="tanya"><article class="sl" style="--c:var(--tea)">'+
 '<div class="top"><span class="part">Sesi dialog</span></div><h2>Jika orang tua bertanya</h2>'+
-'<p style="color:var(--mut);font-size:14px;margin:12px 0 0">Ketuk pertanyaannya untuk melihat contoh jawaban.</p><div id="qa"></div></article></section>';
+'<p style="color:var(--mut);font-size:14px;margin:12px 0 0">Ini lima hal yang paling sering ditanyakan orang tua. Coba jawab sendiri dulu dalam hati, baru ketuk untuk membandingkan.</p><div id="qa"></div></article></section>';
 
 H+='<section class="scr" id="ceklis"><article class="sl" style="--c:var(--cor)">'+
 '<div class="top"><span class="part">Persiapan</span></div><h2>Checklist sebelum hari H</h2><div id="cl"></div>'+
@@ -550,7 +570,7 @@ function paintTicks(){var n=parseInt(cur.slice(1),10);
 function markOk(){var n=parseInt(cur.slice(1),10);if(isNaN(n))return;
  var b=document.querySelector('[data-ok="'+n+'"]');if(!b)return;var on=!!S.ok[n];
  b.classList.toggle("on",on);b.querySelector(".d").textContent=on?"✓":"";
- b.querySelector(".w").textContent=on?"Sudah lancar":"Tandai slide ini sudah lancar";}
+ b.querySelector(".w").textContent=on?"Lancar. Boleh lanjut ke slide berikutnya":"Sudah bisa tanpa melihat? Tandai lancar";}
 function stats(){var ok=0,isi=0,ch=0,e;if(typeof paintLevel==="function"){}
  SL.forEach(function(s){if(S.ok[s.n])ok++;});
  KEYS.forEach(function(k){if((S.isi[k]||"").trim())isi++;});
@@ -575,10 +595,11 @@ function show(id,push){
  document.getElementById("next").disabled=i>=ORDER.length-1;
  paintTicks();
  if(SN[cur]&&!SN[cur].asli){var tg=document.querySelector('[data-en="'+n+'"]'),bx=document.querySelector('[data-enb="'+n+'"]');
-  if(tg&&bx){bx.classList.toggle("hid",!S.en);tg.lastElementChild.textContent=S.en?"Sembunyikan English script":"Tampilkan English script";}}
+  if(tg&&bx){bx.classList.toggle("hid",!S.en);tg.lastElementChild.textContent=S.en?"Sembunyikan versi English":"Lihat versi English";}}
  if(cur==="selesai"){var tt=Math.floor((acc+(run?Date.now()-t0:0))/1000);
   if(tt>30){S.runs++;markDay();if(!S.best||tt<S.best)S.best=tt;save();confetti(44);say("Satu putaran selesai, "+fmt(tt*1000));}}
  if(cur==="kilat")kilatDraw();
+ var fno=document.getElementById("fxNo");if(fno)fno.textContent=SN[cur]?("Slide "+SN[cur].n+" dari 10"):"Naskah";
  markOk();stats();window.scrollTo(0,0);
  if(push!==false&&location.hash!=="#"+cur){try{location.hash=cur;}catch(e){}}
  drawer();}
@@ -589,13 +610,16 @@ document.getElementById("next").onclick=function(){step(1);};
 document.addEventListener("click",function(e){
  var g=e.target.closest("[data-go]");if(g){show(g.getAttribute("data-go"));return;}
  if(e.target.closest("[data-fx]")){document.body.classList.remove("fx");return;}
+ var fn=e.target.closest("[data-fxnav]");if(fn){step(+fn.getAttribute("data-fxnav"));return;}
  var gn=e.target.closest("[data-dir]");if(gn){var box=document.getElementById("gal"+gn.getAttribute("data-g"));
   box.scrollBy({left:gn.getAttribute("data-dir")*box.clientWidth*0.88,behavior:"smooth"});return;}
  var t=e.target.closest("[data-en]");if(t){S.en=!S.en;save();
   var n=t.getAttribute("data-en"),bx=document.querySelector('[data-enb="'+n+'"]');
-  bx.classList.toggle("hid",!S.en);t.lastElementChild.textContent=S.en?"Sembunyikan English script":"Tampilkan English script";return;}
+  bx.classList.toggle("hid",!S.en);t.lastElementChild.textContent=S.en?"Sembunyikan versi English":"Lihat versi English";return;}
  var k=e.target.closest("[data-ok]");if(k){var m=k.getAttribute("data-ok");S.ok[m]=!S.ok[m];
-  if(S.ok[m]){confetti();say(CHEER[Math.floor(Math.random()*CHEER.length)]);markDay();}
+  if(S.ok[m]){markDay();var nOk=0;SL.forEach(function(z){if(S.ok[z.n])nOk++;});
+   if(TONGGAK[nOk]){confetti(nOk>=10?60:34);say(TONGGAK[nOk]);}
+   else{confetti();say(CHEER[Math.floor(Math.random()*CHEER.length)]);}}
   save();markOk();paintTicks();stats();paintLevel();}});
 document.addEventListener("keydown",function(e){
  if(document.activeElement&&document.activeElement.isContentEditable)return;
@@ -630,6 +654,11 @@ function drawer(){var h='<span class="eb">Naskah</span>';
  document.getElementById("fxGo").onclick=function(){
   if(!SN[cur])show("s1");document.body.classList.add("fx");drap.classList.remove("on");};}
 document.getElementById("bMenu").onclick=function(){drap.classList.add("on");drawer();};
+document.getElementById("bFokus").onclick=function(){
+ if(!SN[cur])show("s1");
+ document.body.classList.add("fx");
+ if(!run){t0=Date.now();run=true;clk.classList.add("run");tick();}
+ say("Mode fokus menyala. Bicara, jangan membaca.");};
 drap.onclick=function(e){if(e.target.closest("a")||e.target.classList.contains("vl"))drap.classList.remove("on");};
 document.getElementById("bTheme").onclick=function(){S.t=S.t==="l"?"d":"l";
  document.documentElement.setAttribute("data-t",S.t);save();};
@@ -653,6 +682,28 @@ cv.insertBefore(ring,cv.querySelector(".go"));
 
 
 /* ---- permainan: level, lencana, konfeti, latihan kilat ---- */
+
+var TANTANGAN=[
+ "Latih slide 1 sampai 3 tanpa melihat naskah sama sekali.",
+ "Main latihan kilat lima kali, sampai tidak ada yang meleset.",
+ "Hidupkan pengatur waktu dan kejar satu putaran di bawah 12 menit.",
+ "Latih slide 5, ceritakan perubahan dirimu hanya dengan tiga kalimat.",
+ "Latih slide 8 sambil menatap mata lawan bicara, jangan menunduk.",
+ "Hafalkan sembilan kalimat penghubung antarslide.",
+ "Latihan di depan teman atau musyrif, lalu minta satu masukan."];
+function tantanganHariIni(){var d=new Date();
+ var hari=Math.floor((d-new Date(d.getFullYear(),0,0))/86400000);
+ return TANTANGAN[hari%TANTANGAN.length];}
+function runtun(){if(!S.days.length)return 0;
+ var set={};S.days.forEach(function(x){set[x]=1;});
+ var n=0,d=new Date();
+ for(var i=0;i<400;i++){
+  var k=d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2);
+  if(set[k]){n++;}else if(i>0){break;}else if(i===0){/* hari ini boleh kosong */}
+  d.setDate(d.getDate()-1);}
+ return n;}
+var TONGGAK={3:"Tiga slide lancar. Setengah jalan menuju separuh!",5:"Lima slide lancar. Kamu sudah di tengah jalan!",
+ 8:"Delapan slide lancar. Tinggal dua lagi!",10:"Sepuluh slide lancar. Kamu siap tampil!"};
 var CHEER=["Mantap!","Bagus, lanjut!","Keren, satu lagi!","Hebat, teruskan!","Alhamdulillah, lancar!","Sip, makin siap!"];
 var LVL=[[0,"Baru Mulai"],[20,"Mulai Berlatih"],[45,"Makin Lancar"],[70,"Hampir Siap"],[90,"Siap Tampil"]];
 var BADGES=[
@@ -699,22 +750,26 @@ function paintLevel(){var p=pct(),e;
  var c=counts();
  if((e=document.getElementById("lvSub"))){
   var got=0;BADGES.forEach(function(b){if(b.f(c))got++;});
-  e.textContent=c.ok+" dari 10 slide lancar · "+got+" dari 7 lencana · latihan "+S.days.length+" hari";}
+  var bits=[c.ok+" dari 10 slide lancar",got+" dari 7 lencana"];
+  var rt=runtun();if(rt>0)bits.push(rt>1?("latihan "+rt+" hari berturut-turut"):"latihan hari ini");
+  if(S.best>0)bits.push("rekor "+fmt(S.best*1000));
+  e.textContent=bits.join(" · ");}
+ var tg=document.getElementById("tgHari");if(tg)tg.textContent=tantanganHariIni();
  paintBadges();}
 
 /* latihan kilat */
 var kCur=0,kShown=false;
 function kilatDraw(){var box=document.getElementById("kbox");if(!box)return;
  if(!kCur){box.innerHTML='<div class="no">?</div><h3>Siap?</h3>'+
-  '<p class="ask">Satu slide akan diambil acak dari sepuluh.</p>'+
+  '<p class="ask">Satu dari sepuluh slide akan muncul. Jangan mengintip naskahnya dulu.</p>'+
   '<div class="kr"><button data-k="next">Mulai latihan kilat</button></div>';return;}
  var s=SL[kCur-1],pt=P[s.p];
  var h='<div class="no">'+s.n+'</div><h3>'+s.t+'</h3>';
- if(!kShown){h+='<p class="ask">Ucapkan slide ini dari ingatan, baru buka naskahnya.</p>'+
-   '<div class="kr"><button data-k="show">Buka naskah</button><button class="o" data-k="next">Acak lagi</button></div>';}
- else{h+='<div class="rev"><div class="cd" style="--c:'+pt[1]+'"><span class="eb">Naskahnya</span><p class="say">'+
+ if(!kShown){h+='<p class="ask">Ucapkan isi slide ini dengan kata-katamu, baru buka naskahnya untuk membandingkan.</p>'+
+   '<div class="kr"><button data-k="show">Sudah, buka naskahnya</button><button class="o" data-k="next">Lewati, acak lagi</button></div>';}
+ else{h+='<div class="rev"><div class="cd" style="--c:'+pt[1]+'"><span class="eb">Bandingkan dengan ini</span><p class="say">'+
    blanks(s.asli?s.en:s.id)+'</p></div></div>'+
-   '<div class="kr"><button class="g" data-k="ok">Saya sudah hafal</button><button class="o" data-k="next">Acak lagi</button></div>';}
+   '<div class="kr"><button class="g" data-k="ok">Mirip, saya sudah hafal</button><button class="o" data-k="next">Lewati, acak lagi</button></div>';}
  box.innerHTML=h;}
 function kilatNext(){var n;do{n=1+Math.floor(Math.random()*10);}while(n===kCur&&SL.length>1);
  kCur=n;kShown=false;kilatDraw();}
