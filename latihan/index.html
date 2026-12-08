@@ -9,12 +9,12 @@
 <style>
 /* Plan: palet deck santri - ungu tua, kuning, koral, mint. Tiap bagian punya warnanya sendiri.
    Naskah duduk di kartu putih supaya terbaca, hiasan lingkaran dan titik di latar supaya hidup. */
-:root{--pg:#2A1B4D;--pg2:#3B2868;--ink:#FFFFFF;--mut:#BCAAEC;--ln:#4A3580;--ln2:#5C44A0;
---cd:#FFFFFF;--cdx:#2A1B4D;--ylw:#F4B942;--cor:#E5646C;--tea:#4CC9A0;--lav:#BCAAEC;--sel:#FFF0CC;
---blu:#4FA8E0;--pnk:#F07AA8;--on:#2A1B4D;--sh:0 4px 0 rgba(15,8,36,.35);--c:var(--ylw);
+:root{--pg:#0F1B2B;--pg2:#17283D;--ink:#F2F6FA;--mut:#9BB0C6;--ln:#243954;--ln2:#33506F;
+--cd:#FFFFFF;--cdx:#13263C;--ylw:#F5A623;--cor:#EF6461;--tea:#2FBF9B;--lav:#8C7DF0;--blu:#4FA8E0;--pnk:#F07AA8;
+--sel:#FFF0CC;--on:#13263C;--sh:0 4px 0 rgba(4,10,18,.45);--c:var(--ylw);
 --ff:"Plus Jakarta Sans",ui-sans-serif,system-ui,sans-serif;--fh:"Baloo 2","Plus Jakarta Sans",sans-serif}
-html[data-t="d"]{--pg:#150E2B;--pg2:#221742;--ink:#F2EDFF;--mut:#9F8DD6;--ln:#33245C;--ln2:#44317A;
---cd:#221742;--cdx:#F2EDFF;--sel:#4A3714;--blu:#6FBCEC;--pnk:#F58FB8;--sh:0 4px 0 rgba(0,0,0,.45)}
+html[data-t="d"]{--pg:#070E18;--pg2:#101B29;--ink:#E8EFF6;--mut:#8699AD;--ln:#1B2A3C;--ln2:#2A415C;
+--cd:#101B29;--cdx:#E8EFF6;--sel:#3A2E14;--sh:0 4px 0 rgba(0,0,0,.5)}
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
 body{background:var(--pg);color:var(--ink);font:400 16px/1.55 var(--ff);
@@ -66,7 +66,22 @@ main{max-width:620px;margin:0 auto;padding:54px 16px 100px;position:relative}
 .cv h1{font-size:40px;margin:16px 0 0;max-width:13ch}
 .cv h1 em{font-style:normal;color:var(--ylw)}
 .cv .lede{color:var(--mut);font-size:15.5px;line-height:1.6;margin:16px 0 0;max-width:33ch}
-.hints{display:grid;gap:10px;margin:26px 0 0;padding:0;list-style:none}
+.stepper{display:grid;gap:10px;margin:24px 0 0}
+.cvside{display:flex;flex-direction:column;gap:12px;margin-top:20px}
+.cvside>*{margin-top:0!important}
+.stepper button{display:grid;grid-template-columns:34px 1fr;grid-template-rows:auto auto;gap:2px 13px;
+text-align:left;background:var(--pg2);border:1px solid var(--ln);border-radius:16px;padding:14px;
+transition:border-color .16s,transform .16s}
+.stepper button:hover{border-color:var(--ylw);transform:translateY(-2px)}
+.stepper b{grid-row:1 / span 2;width:34px;height:34px;border-radius:11px;display:flex;align-items:center;
+justify-content:center;font:800 15px var(--fh);color:var(--on);background:var(--ylw)}
+.stepper button:nth-child(2) b{background:var(--tea)}
+.stepper button:nth-child(3) b{background:var(--blu)}
+.stepper button:nth-child(4) b{background:var(--cor);color:#fff}
+.stepper i{font-style:normal;font:800 15px var(--fh);color:var(--ink)}
+.stepper u{text-decoration:none;font-size:12.8px;line-height:1.45;color:var(--mut)}
+@media(min-width:1000px){.stepper{grid-template-columns:1fr 1fr}}
+.hints{display:grid;gap:10px;margin:22px 0 0;padding:0;list-style:none}
 .hints li{display:grid;grid-template-columns:30px 1fr;gap:12px;align-items:flex-start;background:var(--pg2);
 border-radius:14px;padding:14px;font-size:14px;color:var(--mut);line-height:1.5}
 .hints li{background:var(--pg2);border:1px solid var(--ln)}
@@ -98,26 +113,28 @@ background:var(--ylw);color:var(--on);border-radius:16px;padding:17px 18px 17px 
     <span class="chip">Kampung Qur'an Al Muawanah</span>
     <h1>Naskah <em>Presentasi</em> Rapor</h1>
     <p class="lede">Sepuluh slide, sekitar 12 menit bicara. Isi bagian kosongnya dengan datamu sendiri, latih sampai lancar, lalu tampil tanpa membaca layar.</p>
-    <ul class="hints">
-      <li><b>1</b><span><strong>Isi dulu.</strong> Ketuk tiap tulisan bergaris kuning, lalu ketik datamu. Tersimpan di perangkat ini saja, tidak dilihat siapa pun.</span></li>
-      <li><b>2</b><span><strong>Latih per slide.</strong> Pindah dengan panah di bawah atau tombol panah keyboard. Kalau sudah bisa tanpa melihat, tandai lancar.</span></li>
-      <li><b>3</b><span><strong>Uji dengan waktu.</strong> Nyalakan jam di pojok kanan atas, lalu kejar 11 sampai 12 menit. Ketuk dua kali untuk mengulang dari nol.</span></li>
-    </ul>
-    <div class="lvl"><div class="hd"><span class="nm" id="lvNm">Level</span><span class="pc" id="lvPc">0%</span></div>
-      <div class="tr"><i id="lvTr"></i></div><div class="sub" id="lvSub"></div></div>
-    <div class="cdbox" id="cd"></div>
-    <div class="tgh"><span class="eb">Tantangan hari ini</span><p id="tgHari"></p></div>
-    <div class="drv" style="margin-top:14px"><span class="pin">Jangan sampai lupa</span>
-      <h3>PPT-mu sudah dikumpulkan?</h3>
-      <p>File PPT wajib diunggah ke folder Drive kelasmu dengan nama <b>PPT_RAPOR_NAMA_KELAS.pptx</b>.</p>
-      <button class="drvb" data-go="kumpul" style="border:0">Lihat cara mengumpulkan</button>
+    <div class="stepper">
+      <button data-go="s1"><b>1</b><i>Isi naskahmu</i><u>Ketik datamu di tiap tulisan bergaris</u></button>
+      <button data-go="s1"><b>2</b><i>Latih per slide</i><u>Tandai lancar kalau sudah bisa tanpa melihat</u></button>
+      <button data-go="video"><b>3</b><i>Belajar cara tampil</i><u>Tonton videonya, lalu coba di mode fokus</u></button>
+      <button data-go="kumpul"><b>4</b><i>Kumpulkan PPT</i><u>Unggah ke folder Drive kelasmu</u></button>
+    </div>
+    <div class="cvside">
+      <div class="cdbox" id="cd"></div>
+      <div class="tgh"><span class="eb">Tantangan hari ini</span><p id="tgHari"></p></div>
+      <div class="lvl"><div class="hd"><span class="nm" id="lvNm">Level</span><span class="pc" id="lvPc">0%</span></div>
+        <div class="tr"><i id="lvTr"></i></div><div class="sub" id="lvSub"></div></div>
+      <div class="drv"><span class="pin">Jangan sampai lupa</span>
+        <h3>PPT-mu sudah dikumpulkan?</h3>
+        <p>File PPT wajib diunggah ke folder Drive kelasmu dengan nama <b>PPT_RAPOR_NAMA_KELAS.pptx</b>.</p>
+        <button class="drvb" data-go="kumpul" style="border:0">Lihat cara mengumpulkan</button>
+      </div>
     </div>
     <button class="go" data-go="s1">Mulai latihan dari slide 1 <span class="a">&rarr;</span></button>
     <button class="go alt" data-go="kilat">Main latihan kilat, slide diacak <span class="a">&rarr;</span></button>
-    <button class="go" style="background:var(--blu);margin-top:12px" data-go="video">Lihat cara presentasi, ada videonya <span class="a">&rarr;</span></button>
+    <button class="go" style="background:var(--blu)" data-go="video">Lihat cara presentasi, ada videonya <span class="a">&rarr;</span></button>
     <button class="lk" data-go="contoh">Lihat contoh slide yang sudah jadi</button>
     <button class="lk" data-go="lencana">Lencana kamu</button>
-    <button class="lk" data-go="ceklis">Checklist sebelum hari H</button>
   </div>
 </section>
 
@@ -166,7 +183,10 @@ padding:10px 16px;font:700 12.5px var(--ff);color:var(--mut)}
 .mom p{margin:9px 0 0;font-size:14.5px;line-height:1.62}
 .ayat{font-size:20px;line-height:2.1;text-align:center;margin:16px 0 0}
 .terj{font-size:12.5px;line-height:1.55;text-align:center;margin:8px 0 0;opacity:.85}
-.vid{margin-top:16px;background:var(--pg2);border:1px solid var(--ln);border-radius:18px;padding:14px}
+.vid{margin-top:16px;background:var(--pg2);border:1px solid var(--ln);border-radius:18px;padding:14px;position:relative}
+.vn{position:absolute;top:-10px;left:14px;z-index:2;width:28px;height:28px;border-radius:9px;background:var(--blu);
+color:var(--on);font:800 14px var(--fh);font-style:normal;display:flex;align-items:center;justify-content:center;
+box-shadow:var(--sh)}
 .vwrap{position:relative;width:100%;padding-top:56.25%;border-radius:12px;overflow:hidden;background:#000}
 .vwrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .vid b{display:block;margin-top:12px;font:800 16px var(--fh)}
@@ -294,7 +314,7 @@ justify-content:center;flex:none;color:var(--ink)}
 #ticks button.done i{background:var(--tea)}
 #ticks button.cur i{background:var(--ylw);height:7px}
 #drap{position:fixed;inset:0;z-index:40;display:none}#drap.on{display:block}
-#drap .vl{position:absolute;inset:0;background:rgba(20,10,45,.6)}
+#drap .vl{position:absolute;inset:0;background:rgba(4,10,18,.62)}
 #drap .pn{position:absolute;top:0;bottom:0;left:0;width:86%;max-width:330px;background:var(--pg);
 overflow-y:auto;padding:20px 16px calc(28px + env(safe-area-inset-bottom))}
 #drap .eb{display:block;margin:22px 0 8px;color:var(--mut)}#drap .eb:first-child{margin-top:0}
@@ -338,15 +358,17 @@ animation:pl 1.9s ease-in-out infinite}
  #bMenu{display:none}
  #drap{display:block!important;position:fixed;inset:0 auto 0 0;width:286px;z-index:20}
  #drap .vl{display:none}
- #drap .pn{width:286px;max-width:none;border-right:1px solid var(--ln);padding:74px 16px 40px}
+ #drap .pn{width:286px;max-width:none;border-right:1px solid var(--ln);padding:76px 16px 44px}
  #bar .in{max-width:none;padding-left:302px;height:60px}
- main{max-width:none;padding:84px 44px 118px 330px}
+ main{max-width:none;padding:86px 48px 120px 338px}
  #nav .in{max-width:none;padding-left:330px}
- .sl{max-width:1120px}
- .sl h2{font-size:33px}
- .two{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:26px;align-items:start}
+ .sl{max-width:1240px}
+ .sl h2{font-size:34px}
+ .why{font-size:15.5px}
+ .two{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:30px;align-items:start}
+ .sidec{position:sticky;top:86px}
  .mainc .cd{margin-top:14px}.sidec>*:first-child{margin-top:14px}
- .say{font-size:21.5px;line-height:1.7}
+ .say{font-size:22.5px;line-height:1.72}
  .sec .say{font-size:16.5px}
  body.fx .say{font-size:38px;line-height:1.5}
  body.fx .sl{max-width:860px;margin:0 auto}
@@ -356,8 +378,9 @@ animation:pl 1.9s ease-in-out infinite}
  #mulai .blob,#mulai .dots{display:none}
  .cv h1{font-size:52px;max-width:none}
  .cv .lede{font-size:17px;max-width:40ch}
- .cv .hints{grid-column:2;grid-row:1 / span 4;margin-top:0}
- .cv .lvl,.cv .tgh,.cv .cdbox,.cv .ring,.cv .go,.cv .lk{grid-column:1}
+ .cv grid-column:2;grid-row:1 / span 6;margin-top:0;display:flex;flex-direction:column;gap:12px}
+ .cv .cvside>*{margin-top:0!important}
+ .cv .ring,.cv .go,.cv .lk,.cv .stepper{grid-column:1}
  .gal figure{flex:0 0 42%}
  .qa{max-width:880px}
  .stat{grid-template-columns:repeat(4,1fr);max-width:900px}
@@ -370,7 +393,7 @@ animation:pl 1.9s ease-in-out infinite}
 .kb kbd{background:var(--pg2);border:1px solid var(--ln)}
 /* level, lencana, kilat */
 .cdbox{margin-top:20px;border-radius:20px;padding:18px 20px;color:#fff;box-shadow:var(--sh);
-background:linear-gradient(130deg,#6C4BD8 0%,var(--cor) 55%,var(--ylw) 100%)}
+background:linear-gradient(130deg,#2F6DB5 0%,var(--cor) 52%,var(--ylw) 100%)}
 .cdbox .eb{color:rgba(255,255,255,.88)}
 .cdn{display:flex;align-items:baseline;gap:10px;margin-top:6px}
 .cdn b{font:800 50px var(--fh);line-height:1}
@@ -660,16 +683,24 @@ H+='<section class="scr" id="kumpul"><article class="sl" style="--c:var(--cor)">
 
 H+='<section class="scr" id="video"><article class="sl" style="--c:var(--blu)">'+
 '<div class="top"><span class="part">Belajar tampil</span></div><h2>Cara presentasi yang enak dilihat</h2>'+
-'<p class="why">Dua video di bawah bisa diputar langsung di sini, tidak perlu pindah ke YouTube. Tonton satu saja, lalu langsung praktikkan di mode fokus.</p>'+
+'<p class="why">Empat video, semuanya bisa diputar langsung di halaman ini tanpa pindah ke YouTube. Tonton berurutan dari nomor 1, satu video per hari sudah cukup. Habis nonton, langsung praktikkan di mode fokus.</p>'+
 '<div class="two"><div class="mainc">'+
-'<div class="vid"><div class="vwrap"><iframe src="https://www.youtube-nocookie.com/embed/Yqdhd3a8TFY?rel=0" title="Tips Berbicara Di Depan Umum" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>'+
+'<div class="vid"><em class="vn">1</em><div class="vwrap"><iframe src="https://www.youtube-nocookie.com/embed/Yqdhd3a8TFY?rel=0" title="Tips Berbicara Di Depan Umum" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>'+
 '<b>Cara mengatasi gugup saat berbicara</b><span>Satu Persen &middot; Indonesian Life School</span>'+
 '<p>Tonton kalau kamu deg-degan setiap kali disuruh maju. Isinya cara menenangkan diri dan mengubah cara pandang soal gugup.</p>'+
 '<a href="https://www.youtube.com/watch?v=Yqdhd3a8TFY" target="_blank" rel="noopener">Tidak bisa diputar di sini? Buka di YouTube &#8599;</a></div>'+
-'<div class="vid"><div class="vwrap"><iframe src="https://www.youtube-nocookie.com/embed/eKg9KRxcd3M?rel=0" title="Struktur Presentasi yang Baik dan Benar" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>'+
+'<div class="vid"><em class="vn">2</em><div class="vwrap"><iframe src="https://www.youtube-nocookie.com/embed/sbgCixT-NaE?rel=0" title="Teknik Membuka Materi Dalam Public Speaking" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>'+
+'<b>Teknik membuka materi</b><span>Ngobrol Sama Alya</span>'+
+'<p>Kalimat pertama paling menentukan. Tonton ini sebelum melatih slide 1, lalu pilih satu cara membuka yang paling cocok denganmu.</p>'+
+'<a href="https://www.youtube.com/watch?v=sbgCixT-NaE" target="_blank" rel="noopener">Tidak bisa diputar di sini? Buka di YouTube &#8599;</a></div>'+
+'<div class="vid"><em class="vn">3</em><div class="vwrap"><iframe src="https://www.youtube-nocookie.com/embed/eKg9KRxcd3M?rel=0" title="Struktur Presentasi yang Baik dan Benar" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>'+
 '<b>Struktur presentasi yang baik dan benar</b><span>PRESENTA</span>'+
 '<p>Tonton kalau kamu bingung kenapa urutan sepuluh slide ini begitu. Setelah paham polanya, kamu bisa bicara tanpa naskah.</p>'+
 '<a href="https://www.youtube.com/watch?v=eKg9KRxcd3M" target="_blank" rel="noopener">Tidak bisa diputar di sini? Buka di YouTube &#8599;</a></div>'+
+'<div class="vid"><em class="vn">4</em><div class="vwrap"><iframe src="https://www.youtube-nocookie.com/embed/bbz2boNSeL0?rel=0" title="Dananjaya Hettiarachchi, juara dunia public speaking 2014" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>'+
+'<b>Juara dunia public speaking 2014</b><span>Dananjaya Hettiarachchi &middot; bahasa Inggris</span>'+
+'<p>Ini bonus. Tidak perlu paham semua kalimatnya, cukup perhatikan caranya berhenti, menatap, dan mengatur suara. Delapan menit, dan hampir tidak ada slide.</p>'+
+'<a href="https://www.youtube.com/watch?v=bbz2boNSeL0" target="_blank" rel="noopener">Tidak bisa diputar di sini? Buka di YouTube &#8599;</a></div>'+
 '</div><aside class="sidec">'+
 '<div class="imp" style="border-color:var(--blu)"><span class="eb" style="color:var(--blu)">Empat hal yang paling kelihatan</span><ul>'+
 '<li><b>Kaki.</b> Berdiri tegak, berat badan di dua kaki. Jangan bergoyang ke kiri kanan.</li>'+
@@ -677,7 +708,7 @@ H+='<section class="scr" id="video"><article class="sl" style="--c:var(--blu)">'
 '<li><b>Mata.</b> Tatap Ayah, lalu Bunda, bergantian. Tiga detik tiap orang sudah cukup.</li>'+
 '<li><b>Suara.</b> Satu tingkat lebih keras dari biasanya, dan satu tingkat lebih pelan temponya.</li>'+
 '</ul><p class="impn">Latih satu hal dulu tiap kali latihan. Kalau langsung empat, biasanya malah kaku.</p></div>'+
-'<p class="add"><span><b>Catatan:</b> kedua video ini milik kanal masing-masing, bukan buatan pondok.</span></p>'+
+'<p class="add"><span><b>Catatan:</b> keempat video ini milik kanal masing-masing, bukan buatan pondok.</span></p>'+
 '</aside></div></article></section>';
 
 H+='<section class="scr" id="kilat"><article class="sl" style="--c:var(--cor)">'+
