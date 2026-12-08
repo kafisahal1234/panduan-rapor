@@ -30,7 +30,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 <style>
 #bar{position:fixed;top:0;left:0;right:0;z-index:30;background:var(--pg);border-bottom:1px solid var(--ln)}
 #bar .in{max-width:620px;margin:0 auto;display:flex;align-items:center;gap:12px;height:54px;padding:0 14px}
-#bar .ttl{flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font:600 13px/1.2 var(--ff);color:var(--mut)}
+#bar .ttl{flex:1;min-width:0}
 .ic{width:36px;height:36px;display:flex;align-items:center;justify-content:center;border-radius:12px;flex:none;
 color:var(--ink);background:var(--pg2);border:1px solid var(--ln)}
 
@@ -42,19 +42,36 @@ color:var(--ink);background:var(--pg2);border:1px solid var(--ln)}
 .ic.back{text-decoration:none}
 #bar .ttl b{color:var(--ylw)}
 .ic svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.hcd{flex:none;display:inline-flex;align-items:baseline;gap:6px;border-radius:999px;padding:7px 14px;
+text-decoration:none;color:#fff;background:linear-gradient(120deg,var(--ylw),var(--cor));box-shadow:var(--sh)}
+.hcd b{font:800 17px var(--fh);line-height:1}
+.hcd i{font:700 11.5px var(--ff);font-style:normal;opacity:.95}
+.hkum{position:relative;flex:none;display:inline-flex;align-items:center;gap:8px;border-radius:999px;
+padding:6px 15px 6px 6px;text-decoration:none;background:var(--cor);color:#fff;font:800 12.5px var(--ff);
+box-shadow:var(--sh);transition:transform .16s cubic-bezier(.3,1.4,.5,1)}
+.hkum:hover{transform:translateY(-2px)}
+.hkum s{width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.22);display:flex;
+align-items:center;justify-content:center;text-decoration:none;font-size:13px}
+.hkum i{font-style:normal}
+.hkum .dot{position:absolute;top:-3px;right:-3px;width:11px;height:11px;border-radius:50%;background:var(--ylw);
+border:2px solid var(--pg);animation:pl 1.9s ease-in-out infinite}
+@media(max-width:760px){.hcd i,.hkum i{display:none}.hkum{padding:6px}.hcd{padding:7px 11px}}
 #clk{font:700 12.5px/1 var(--ff);font-variant-numeric:tabular-nums;color:#fff;background:var(--ylw);
 border-radius:999px;padding:9px 13px;flex:none}
 #clk.run{background:var(--tea)}
 </style>
 <header id="bar"><div class="in">
   <button class="ic" id="bMenu" aria-label="Daftar isi"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-  <a class="ic back" href="../#beranda" title="Kembali ke Panduan PPT Rapor" aria-label="Kembali ke panduan"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg></a><span class="ttl" id="barTtl">Naskah Presentasi Rapor</span>
+  <a class="ic back" href="../#beranda" title="Kembali ke Panduan PPT Rapor" aria-label="Kembali ke situs utama"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg></a>
+    <a class="hcd" href="#kumpul" id="hcd" title="Hitungan menuju hari bagi rapor"><b>-</b><i>hari lagi</i></a>
+    <a class="hkum" href="#kumpul"><s>&#8593;</s><i>Kumpulkan PPT</i><em class="dot"></em></a>
+    <span class="ttl" id="barTtl"></span>
   <button class="fxb" id="bFokus" title="Mode fokus, tulisan besar"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Fokus</span></button><button id="clk" aria-label="Pengatur waktu" title="Ketuk untuk mulai, ketuk dua kali untuk reset">0:00</button>
   <button class="ic" id="bTheme" aria-label="Terang atau gelap"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4v16"/></svg></button>
 </div></header>
 
 <style>
-main{max-width:620px;margin:0 auto;padding:104px 16px 100px;position:relative}
+main{max-width:620px;margin:0 auto;padding:62px 16px 96px;position:relative}
 .scr{display:none}.scr.on{display:block;animation:fi .22s ease-out}
 @keyframes fi{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .blob{position:absolute;border-radius:50%;pointer-events:none;z-index:0}
@@ -103,7 +120,6 @@ background:var(--ylw);color:var(--on);border-radius:16px;padding:17px 18px 17px 
 .ring .tx b{display:block;font:700 14.5px var(--ff)}.ring .tx b span{color:var(--ylw)}
 .ring .tx i{font-style:normal;font-size:12.5px;color:var(--mut)}
 </style>
-<div id="tools"><div class="in" id="toolsin"></div></div>
 <main>
 
 <section class="scr on" id="mulai">
@@ -313,8 +329,8 @@ background:var(--pg);border-top:1px solid var(--ln)}
 body.fx #fxOut{display:block}
 #nav{position:fixed;bottom:0;left:0;right:0;z-index:30;background:var(--pg);border-top:1px solid var(--ln);
 padding-bottom:env(safe-area-inset-bottom)}
-#nav .in{max-width:620px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:11px 16px}
-.rd{width:46px;height:46px;border-radius:16px;background:var(--pg2);display:flex;align-items:center;
+#nav .in{max-width:620px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:9px 16px}
+.rd{width:42px;height:42px;border-radius:16px;background:var(--pg2);display:flex;align-items:center;
 justify-content:center;flex:none;color:var(--ink)}
 .rd{background:var(--pg2);border:1px solid var(--ln)}
 .rd svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
@@ -325,33 +341,30 @@ justify-content:center;flex:none;color:var(--ink)}
 #ticks i{display:block;width:100%;height:4px;border-radius:2px;background:var(--ln)}
 #ticks button.done i{background:var(--tea)}
 #ticks button.cur i{background:var(--ylw);height:7px}
-#tools{position:fixed;top:54px;left:0;right:0;z-index:29;background:var(--pg);
-border-bottom:1px solid var(--ln);overflow-x:auto;scrollbar-width:none}
-#tools::-webkit-scrollbar{display:none}
-#tools .in{display:flex;gap:8px;padding:10px 14px;width:max-content;min-width:100%}
-.tl{position:relative;flex:none;display:inline-flex;align-items:center;gap:8px;border-radius:999px;
-padding:7px 15px 7px 7px;font:700 12.5px var(--ff);text-decoration:none;white-space:nowrap;
-background:var(--pg2);border:1.5px solid var(--ln);color:var(--ink);
-background:color-mix(in srgb, var(--tc) 11%, var(--pg2));
-border-color:color-mix(in srgb, var(--tc) 32%, transparent);
-transition:transform .16s cubic-bezier(.3,1.4,.5,1), box-shadow .16s, background .16s}
-.tl s{flex:none;width:24px;height:24px;border-radius:9px;background:var(--tc);color:var(--on);
-display:flex;align-items:center;justify-content:center;font:800 12px var(--ff);text-decoration:none}
-.tl:hover{transform:translateY(-2px);background:color-mix(in srgb, var(--tc) 20%, var(--pg2));
-box-shadow:0 5px 14px color-mix(in srgb, var(--tc) 26%, transparent)}
+.tl{position:relative;display:inline-flex;align-items:center;gap:8px;border-radius:12px;
+padding:7px 12px 7px 6px;font:700 12.5px var(--ff);text-decoration:none;white-space:nowrap;overflow:hidden;
+background:color-mix(in srgb, var(--tc) 12%, var(--pg2));color:var(--ink);
+border:1.5px solid color-mix(in srgb, var(--tc) 34%, transparent);
+transition:background .16s, border-color .16s}
+.tl s{flex:none;width:22px;height:22px;border-radius:7px;background:var(--tc);color:var(--on);
+display:flex;align-items:center;justify-content:center;font:800 11px var(--ff);text-decoration:none}
+.tl:hover{background:color-mix(in srgb, var(--tc) 24%, var(--pg2));
+border-color:color-mix(in srgb, var(--tc) 60%, transparent)}
 .tl.cur{background:var(--tc);border-color:var(--tc);color:var(--on)}
 .tl.cur s{background:color-mix(in srgb, var(--on) 22%, transparent);color:var(--on)}
-.tl .dot{position:absolute;top:-3px;right:-2px;width:10px;height:10px;border-radius:50%;background:var(--cor);
-border:2px solid var(--pg);animation:pl 1.9s ease-in-out infinite}
-body.fx #tools{display:none}
+.tl .dot{position:absolute;top:4px;right:5px;width:8px;height:8px;border-radius:50%;background:var(--cor);
+animation:pl 1.9s ease-in-out infinite}
+.tl.cur .dot{background:var(--on)}
 #drap{position:fixed;inset:0;z-index:40;display:none}#drap.on{display:block}
 #drap .vl{position:absolute;inset:0;background:rgba(4,10,18,.62)}
 #drap .pn{position:absolute;top:0;bottom:0;left:0;width:88%;max-width:340px;background:var(--pg);
-display:flex;flex-direction:column;overflow:hidden;padding:16px 14px calc(16px + env(safe-area-inset-bottom))}
-.dfix{flex:none;padding-bottom:12px;border-bottom:1px solid var(--ln)}
-.dlist{flex:1;min-height:0;overflow-y:auto;padding-top:12px;scrollbar-width:thin}
-.dash{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}
-.dash .dtile:last-child{grid-column:1 / -1}
+overflow-y:auto;padding:16px 14px calc(16px + env(safe-area-inset-bottom))}
+
+.dash{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0 4px}
+.dash .tl{padding:7px 10px 7px 6px;font-size:11.8px;gap:7px;justify-content:flex-start}
+.dash .tl s{width:21px;height:21px;border-radius:7px;font-size:11px}
+.dash .tl:last-child{grid-column:1 / -1}
+.dash .tl:hover{transform:none}
 .dtile{display:flex!important;flex-direction:row;align-items:center;gap:8px!important;padding:8px 9px!important;
 border-radius:12px;background:var(--pg2);border:1.5px solid transparent;text-decoration:none;position:relative}
 .dtile s{flex:none;width:22px;height:22px;border-radius:8px;background:var(--tc);color:var(--on);display:flex;
@@ -365,21 +378,21 @@ align-items:center;justify-content:center;font:800 12px var(--ff);text-decoratio
 .dfok{margin-top:8px!important;justify-content:flex-start;padding:9px 11px!important}
 .dfok s{background:var(--ln)!important}
 #drap .eb{display:block;margin:22px 0 8px;color:var(--mut)}#drap .eb:first-child{margin-top:0}
-#drap a{display:grid;grid-template-columns:24px 1fr auto;gap:10px;align-items:center;padding:10px 12px;margin-bottom:5px;
+#drap a.nv{display:grid;grid-template-columns:24px 1fr auto;gap:10px;align-items:center;padding:10px 12px;margin-bottom:5px;
 border-radius:12px;color:var(--ink);text-decoration:none;font:600 14.2px var(--ff);line-height:1.3;background:var(--pg2);
 border:1.5px solid transparent;transition:transform .14s,border-color .14s,background .14s}
-#drap .dlist a:hover{background:color-mix(in srgb, var(--pg2) 60%, var(--ln))}
-#drap a:hover{border-color:var(--ln2);transform:translateX(2px)}
-#drap a s{width:24px;height:24px;border-radius:8px;display:flex;align-items:center;justify-content:center;
+
+#drap a.nv:hover{border-color:var(--ln2);transform:translateX(2px)}
+#drap a.nv s{width:24px;height:24px;border-radius:8px;display:flex;align-items:center;justify-content:center;
 font:800 11.5px var(--ff);color:var(--on)}
-#drap a s.dotx{background:var(--ln);width:8px;height:8px;border-radius:50%;margin:0 8px}
-#drap a.ok{border-color:var(--tea)}
-#drap a .tk{color:var(--tea);font-style:normal;font-weight:800;font-size:13px}
-#drap a .bd{background:var(--cor);color:#fff;font-style:normal;font-weight:800;font-size:11px;
+#drap a.nv s.dotx{background:var(--ln);width:8px;height:8px;border-radius:50%;margin:0 8px}
+#drap a.nv.ok{border-color:var(--tea)}
+#drap a.nv .tk{color:var(--tea);font-style:normal;font-weight:800;font-size:13px}
+#drap a.nv .bd{background:var(--cor);color:#fff;font-style:normal;font-weight:800;font-size:11px;
 width:19px;height:19px;border-radius:50%;display:flex;align-items:center;justify-content:center;
 animation:pl 1.9s ease-in-out infinite}
 @keyframes pl{0%,100%{box-shadow:0 0 0 0 rgba(229,100,108,.6)}50%{box-shadow:0 0 0 7px rgba(229,100,108,0)}}
-#drap a.ping{border-color:var(--cor)}
+
 .dhead{background:var(--pg2);border:1px solid var(--ln);border-radius:14px;padding:13px;margin-bottom:6px}
 .dh1{font:800 14px var(--fh);color:var(--ink)}
 .dbar{height:7px;background:var(--ln);border-radius:4px;margin:9px 0 7px;overflow:hidden}
@@ -387,9 +400,9 @@ animation:pl 1.9s ease-in-out infinite}
 .dh2{font:600 11.5px var(--ff);color:var(--mut)}.dh2 b{color:var(--ylw)}
 #drap a{background:var(--pg2);border:1px solid var(--ln)}
 #drap a s{text-decoration:none;text-align:center}
-#drap a.cur{background:var(--ylw);color:var(--on);border-color:var(--ylw)}
-#drap a.cur s{background:rgba(19,38,60,.2)!important;color:var(--on)}
-#drap a.cur .tk{color:var(--on)}
+#drap a.nv.cur{background:var(--ylw);color:var(--on);border-color:var(--ylw)}
+#drap a.nv.cur s{background:rgba(19,38,60,.2)!important;color:var(--on)}
+#drap a.nv.cur .tk{color:var(--on)}
 </style>
 <div id="fxOut"><div class="fxin"><button class="rd" data-fxnav="-1" aria-label="Sebelumnya"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="fxmid" data-fx="0"><b id="fxNo">Slide</b><span>Ketuk untuk keluar &middot; Esc</span></button><button class="rd" data-fxnav="1" aria-label="Berikutnya"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
 <nav id="nav" hidden><div class="in">
@@ -406,17 +419,15 @@ animation:pl 1.9s ease-in-out infinite}
  #bMenu{display:none}
  #drap{display:block!important;position:fixed;inset:0 auto 0 0;width:286px;z-index:20}
  #drap .vl{display:none}
- #drap .pn{width:300px;max-width:none;border-right:1px solid var(--ln);padding:118px 14px 20px}
- #bar .in{max-width:none;padding-left:316px;height:60px}
- #tools{top:60px}
- #tools .in{padding-left:316px}
- main{max-width:none;padding:124px 48px 120px 352px}
- #nav .in{max-width:none;padding-left:344px}
+ #drap .pn{width:296px;max-width:none;border-right:1px solid var(--ln);padding:70px 14px 20px}
+ #bar .in{max-width:none;padding-left:312px;height:58px}
+ main{max-width:none;padding:76px 44px 104px 348px}
+ #nav .in{max-width:none;padding-left:340px}
  .sl{max-width:1240px}
  .sl h2{font-size:34px}
  .why{font-size:15.5px}
  .two{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:30px;align-items:start}
- .sidec{position:sticky;top:124px}
+ .sidec{position:sticky;top:76px}
  .mainc .cd{margin-top:14px}.sidec>*:first-child{margin-top:14px}
  .say{font-size:22.5px;line-height:1.72}
  .sec .say{font-size:16.5px}
@@ -933,26 +944,21 @@ var SESI=[["selesai","Hasil","\u25C9","var(--ylw)"],["kumpul","Kumpulkan","\u219
  ["lencana","Lencana","\u2605","var(--lav)"],["contoh","Contoh","\u25A3","var(--pnk)"],
  ["tips","Tips","\u2691","var(--ylw)"],["tanya","Tanya","?","var(--tea)"],
  ["ceklis","Checklist","\u2713","var(--cor)"]];
-function drawTools(){
- var box=document.getElementById("toolsin");if(!box)return;
- var h='';
+function drawer(){
+ var c=counts();
+ var h='<div class="dhead"><div class="dh1">Kemajuan latihan</div>'+
+  '<div class="dbar"><i style="width:'+(c.ok*10)+'%"></i></div>'+
+  '<div class="dh2"><b>'+c.ok+'</b> dari 10 slide lancar</div></div>';
+ h+='<span class="eb">Sesi latihan</span><div class="dash">';
  SESI.forEach(function(x){
   h+='<a href="#'+x[0]+'" class="tl'+(x[0]===cur?" cur":"")+'" style="--tc:'+x[3]+'"><s>'+x[2]+'</s>'+x[1]+
      (x[0]==="kumpul"?'<em class="dot"></em>':'')+'</a>';});
- box.innerHTML=h;
- var on=box.querySelector(".tl.cur");if(on&&on.scrollIntoView)on.scrollIntoView({block:"nearest",inline:"nearest"});}
-function drawer(){
- var c=counts();
- var h='<div class="dfix"><div class="dhead"><div class="dh1">Kemajuan latihan</div>'+
-  '<div class="dbar"><i style="width:'+(c.ok*10)+'%"></i></div>'+
-  '<div class="dh2"><b>'+c.ok+'</b> dari 10 slide lancar</div></div></div>';
- h+='<div class="dlist"><span class="eb">Naskah bicara</span>'+
-    '<a href="#mulai" class="'+(cur==="mulai"?"cur":"")+'"><s class="dotx"></s><span>Beranda</span></a>';
- SL.forEach(function(sl){var id="s"+sl.n,ok=S.ok[sl.n];
-  h+='<a href="#'+id+'" class="'+(id===cur?"cur ":"")+(ok?"ok":"")+'"><s style="background:'+P[sl.p][1]+'">'+sl.n+'</s>'+
-     '<span>'+sl.t+'</span>'+(ok?'<em class="tk">&#10003;</em>':'')+'</a>';});
  h+='</div>';
- drawTools();
+ h+='<span class="eb">Naskah bicara</span>'+
+    '<a href="#mulai" class="nv '+(cur==="mulai"?"cur":"")+'"><s class="dotx"></s><span>Beranda</span></a>';
+ SL.forEach(function(sl){var id="s"+sl.n,ok=S.ok[sl.n];
+  h+='<a href="#'+id+'" class="nv '+(id===cur?"cur ":"")+(ok?"ok":"")+'"><s style="background:'+P[sl.p][1]+'">'+sl.n+'</s>'+
+     '<span>'+sl.t+'</span>'+(ok?'<em class="tk">&#10003;</em>':'')+'</a>';});
  drin.innerHTML=h;}
 document.addEventListener("click",function(e){
  if(!e.target.closest("#cpy"))return;
@@ -1008,11 +1014,13 @@ var PESAN=[[0,"Hari ini hari H. Tarik napas, kamu sudah berlatih. Bismillah."],
  [999,"Masih ada waktu. Santai saja, satu slide sehari sudah cukup."]];
 function sisaHari(){return Math.ceil((HARI_H-new Date())/86400000);}
 function paintCD(){
- var box=document.getElementById("cd");if(!box)return;
- var ms=HARI_H-new Date();
+ var box=document.getElementById("cd"),ms=HARI_H-new Date();
+ if(!box){var h2=document.getElementById("hcd");if(h2){var dd=Math.max(0,Math.ceil(ms/86400000));h2.querySelector("b").textContent=dd;}return;}
  if(ms<-43200000){box.style.display="none";return;}
  var d=Math.max(0,Math.ceil(ms/86400000)),jam=Math.max(0,Math.floor(ms/3600000)%24),mnt=Math.max(0,Math.floor(ms/60000)%60);
  var msg="";for(var i=0;i<PESAN.length;i++){if(d<=PESAN[i][0]){msg=PESAN[i][1];break;}}
+ var hc=document.getElementById("hcd");
+ if(hc){if(ms<-43200000){hc.style.display="none";}else{hc.querySelector("b").textContent=d;hc.querySelector("i").textContent=(d===0?"hari ini!":"hari lagi");}}
  box.innerHTML='<span class="eb">Bagi rapor Sabtu, '+HARI_H.getDate()+' Desember</span>'+
   '<div class="cdn"><b>'+d+'</b><span>hari lagi</span></div>'+
   '<div class="cdj">'+jam+' jam '+mnt+' menit</div>'+
