@@ -184,6 +184,17 @@ padding:10px 16px;font:700 12.5px var(--ff);color:var(--mut)}
 .ayat{font-size:20px;line-height:2.1;text-align:center;margin:16px 0 0}
 .terj{font-size:12.5px;line-height:1.55;text-align:center;margin:8px 0 0;opacity:.85}
 .vid{margin-top:16px;background:var(--pg2);border:1px solid var(--ln);border-radius:18px;padding:14px;position:relative}
+.vgrp{margin:22px 0 2px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.vgrp i{font-style:normal;font-size:12.5px;color:var(--mut)}
+.vwrap .vplay{position:absolute;inset:0;width:100%;height:100%;background:#0a121d;border-radius:12px;overflow:hidden;display:block}
+.vplay img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s,filter .3s}
+.vplay:hover img{transform:scale(1.04);filter:brightness(.78)}
+.pbtn{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:62px;height:62px;border-radius:50%;
+background:var(--cor);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.4);
+transition:transform .18s cubic-bezier(.3,1.5,.5,1)}
+.vplay:hover .pbtn{transform:translate(-50%,-50%) scale(1.12)}
+.pbtn svg{width:26px;height:26px;fill:#fff;margin-left:3px}
+.vid.main{border-color:var(--blu);box-shadow:0 0 0 2px var(--blu)}
 .vn{position:absolute;top:-10px;left:14px;z-index:2;width:28px;height:28px;border-radius:9px;background:var(--blu);
 color:var(--on);font:800 14px var(--fh);font-style:normal;display:flex;align-items:center;justify-content:center;
 box-shadow:var(--sh)}
@@ -576,6 +587,45 @@ var GAYA={a:{n:"Santun agamis",c:"var(--tea)",k:"Banyak syukur dan doa. Paling p
  f:{n:"Formal",c:"var(--blu)",k:"Rapi dan lugas seperti laporan resmi. Pas kalau orang tua suka langsung ke inti."},
  s:{n:"Santai",c:"var(--pnk)",k:"Hangat dan mengalir seperti bercerita. Pas kalau suasananya sudah cair."}};
 
+
+/* Daftar video. Untuk mengganti, tukar saja kode id-nya dengan kode di tautan YouTube
+   (bagian setelah watch?v=). g:"ps" masuk kelompok public speaking, g:"pr" cara presentasi. */
+var VIDEOS=[
+ {id:"Yqdhd3a8TFY",g:"ps",t:"Cara mengatasi gugup saat berbicara",ch:"Satu Persen",
+  d:"Tonton kalau kamu deg-degan tiap disuruh maju. Isinya cara menenangkan diri dan mengubah cara pandang soal gugup."},
+ {id:"0041-JvnDAc",g:"ps",t:"Latihan agar jadi pembicara mapan",ch:"Kang Nugie Al-Afgani",
+  d:"Latihan dasar supaya bicaramu mantap dan tidak terburu-buru. Cocok ditonton berulang sambil praktik."},
+ {id:"sbgCixT-NaE",g:"pr",t:"Teknik membuka materi",ch:"Ngobrol Sama Alya",
+  d:"Kalimat pertama paling menentukan. Tonton sebelum melatih slide 1, lalu pilih satu cara membuka yang cocok denganmu."},
+ {id:"eKg9KRxcd3M",g:"pr",t:"Struktur presentasi yang baik dan benar",ch:"PRESENTA",
+  d:"Tonton kalau bingung kenapa urutan sepuluh slide ini begitu. Setelah paham polanya, kamu bisa bicara tanpa naskah."}];
+var GRUP={ps:["Public speaking","Supaya berani dan tidak gugup"],pr:["Cara presentasi","Supaya runtut dan enak diikuti"]};
+function stopVideo(){var on=document.querySelector(".vid.main");if(!on)return;
+ var id=on.getAttribute("data-id");
+ on.querySelector(".vwrap").innerHTML=thumbHTML(id);on.classList.remove("main");}
+function thumbHTML(id){
+ return '<button class="vplay" data-play="'+id+'" aria-label="Putar video">'+
+  '<img src="https://i.ytimg.com/vi/'+id+'/hqdefault.jpg" alt="" loading="lazy" onerror="this.style.display=\'none\'">'+
+  '<span class="pbtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></button>';}
+function drawVideos(){
+ var box=document.getElementById("vlist");if(!box)return;
+ var h="",n=0;
+ ["ps","pr"].forEach(function(g){
+  h+='<div class="vgrp"><span class="eb" style="color:var(--blu)">'+GRUP[g][0]+'</span><i>'+GRUP[g][1]+'</i></div>';
+  VIDEOS.filter(function(v){return v.g===g;}).forEach(function(v){n++;
+   h+='<div class="vid" data-id="'+v.id+'"><em class="vn">'+n+'</em>'+
+    '<div class="vwrap">'+thumbHTML(v.id)+'</div>'+
+    '<b>'+v.t+'</b><span>'+v.ch+'</span><p>'+v.d+'</p>'+
+    '<a href="https://www.youtube.com/watch?v='+v.id+'" target="_blank" rel="noopener">Buka di YouTube &#8599;</a></div>';});});
+ box.innerHTML=h;}
+document.addEventListener("click",function(e){
+ var b=e.target.closest("[data-play]");if(!b)return;
+ var id=b.getAttribute("data-play"),card=b.closest(".vid");
+ stopVideo();
+ card.classList.add("main");
+ card.querySelector(".vwrap").innerHTML='<iframe src="https://www.youtube.com/embed/'+id+
+  '?autoplay=1&rel=0&playsinline=1" title="Video" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>';});
+
 var TIPS=[["Jangan membaca slide","Kalimat lengkap ada di mulutmu, bukan di layar."],
 ["Tatap Ayah dan Bunda","Lihat layar hanya untuk pindah slide, lalu kembali menatap mereka."],
 ["Bicara pelan, jeda sering","Tarik napas sebelum slide 1, diam dua detik setelah kalimat penting."],
@@ -682,33 +732,16 @@ H+='<section class="scr" id="kumpul"><article class="sl" style="--c:var(--cor)">
 '</aside></div></article></section>';
 
 H+='<section class="scr" id="video"><article class="sl" style="--c:var(--blu)">'+
-'<div class="top"><span class="part">Belajar tampil</span></div><h2>Cara presentasi yang enak dilihat</h2>'+
-'<p class="why">Empat video, semuanya bisa diputar langsung di halaman ini tanpa pindah ke YouTube. Tonton berurutan dari nomor 1, satu video per hari sudah cukup. Habis nonton, langsung praktikkan di mode fokus.</p>'+
-'<div class="two"><div class="mainc">'+
-'<div class="vid"><em class="vn">1</em><div class="vwrap"><iframe src="https://www.youtube-nocookie.com/embed/Yqdhd3a8TFY?rel=0" title="Tips Berbicara Di Depan Umum" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>'+
-'<b>Cara mengatasi gugup saat berbicara</b><span>Satu Persen &middot; Indonesian Life School</span>'+
-'<p>Tonton kalau kamu deg-degan setiap kali disuruh maju. Isinya cara menenangkan diri dan mengubah cara pandang soal gugup.</p>'+
-'<a href="https://www.youtube.com/watch?v=Yqdhd3a8TFY" target="_blank" rel="noopener">Tidak bisa diputar di sini? Buka di YouTube &#8599;</a></div>'+
-'<div class="vid"><em class="vn">2</em><div class="vwrap"><iframe src="https://www.youtube-nocookie.com/embed/sbgCixT-NaE?rel=0" title="Teknik Membuka Materi Dalam Public Speaking" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>'+
-'<b>Teknik membuka materi</b><span>Ngobrol Sama Alya</span>'+
-'<p>Kalimat pertama paling menentukan. Tonton ini sebelum melatih slide 1, lalu pilih satu cara membuka yang paling cocok denganmu.</p>'+
-'<a href="https://www.youtube.com/watch?v=sbgCixT-NaE" target="_blank" rel="noopener">Tidak bisa diputar di sini? Buka di YouTube &#8599;</a></div>'+
-'<div class="vid"><em class="vn">3</em><div class="vwrap"><iframe src="https://www.youtube-nocookie.com/embed/eKg9KRxcd3M?rel=0" title="Struktur Presentasi yang Baik dan Benar" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>'+
-'<b>Struktur presentasi yang baik dan benar</b><span>PRESENTA</span>'+
-'<p>Tonton kalau kamu bingung kenapa urutan sepuluh slide ini begitu. Setelah paham polanya, kamu bisa bicara tanpa naskah.</p>'+
-'<a href="https://www.youtube.com/watch?v=eKg9KRxcd3M" target="_blank" rel="noopener">Tidak bisa diputar di sini? Buka di YouTube &#8599;</a></div>'+
-'<div class="vid"><em class="vn">4</em><div class="vwrap"><iframe src="https://www.youtube-nocookie.com/embed/bbz2boNSeL0?rel=0" title="Dananjaya Hettiarachchi, juara dunia public speaking 2014" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>'+
-'<b>Juara dunia public speaking 2014</b><span>Dananjaya Hettiarachchi &middot; bahasa Inggris</span>'+
-'<p>Ini bonus. Tidak perlu paham semua kalimatnya, cukup perhatikan caranya berhenti, menatap, dan mengatur suara. Delapan menit, dan hampir tidak ada slide.</p>'+
-'<a href="https://www.youtube.com/watch?v=bbz2boNSeL0" target="_blank" rel="noopener">Tidak bisa diputar di sini? Buka di YouTube &#8599;</a></div>'+
-'</div><aside class="sidec">'+
+'<div class="top"><span class="part">Belajar tampil</span></div><h2>Cara presentasi dan public speaking</h2>'+
+'<p class="why">Ketuk gambarnya untuk memutar di halaman ini, tidak pindah ke YouTube. Videonya baru dimuat saat diketuk, dan kalau kamu memutar video lain, yang sebelumnya berhenti sendiri.</p>'+
+'<div class="two"><div class="mainc"><div id="vlist"></div></div><aside class="sidec">'+
 '<div class="imp" style="border-color:var(--blu)"><span class="eb" style="color:var(--blu)">Empat hal yang paling kelihatan</span><ul>'+
 '<li><b>Kaki.</b> Berdiri tegak, berat badan di dua kaki. Jangan bergoyang ke kiri kanan.</li>'+
 '<li><b>Tangan.</b> Biarkan bebas di depan perut. Jangan di saku, jangan memeluk badan.</li>'+
 '<li><b>Mata.</b> Tatap Ayah, lalu Bunda, bergantian. Tiga detik tiap orang sudah cukup.</li>'+
 '<li><b>Suara.</b> Satu tingkat lebih keras dari biasanya, dan satu tingkat lebih pelan temponya.</li>'+
 '</ul><p class="impn">Latih satu hal dulu tiap kali latihan. Kalau langsung empat, biasanya malah kaku.</p></div>'+
-'<p class="add"><span><b>Catatan:</b> keempat video ini milik kanal masing-masing, bukan buatan pondok.</span></p>'+
+'<p class="add"><span><b>Kalau videonya tetap tidak mau jalan,</b> berarti jaringan pondok memblokir YouTube atau pemiliknya mematikan pemutaran di situs lain. Pakai tautan "Buka di YouTube" di bawah tiap video.</span></p>'+
 '</aside></div></article></section>';
 
 H+='<section class="scr" id="kilat"><article class="sl" style="--c:var(--cor)">'+
@@ -805,6 +838,7 @@ function show(id,push){
  if(cur==="selesai"){var tt=Math.floor((acc+(run?Date.now()-t0:0))/1000);
   if(tt>30){S.runs++;markDay();if(!S.best||tt<S.best)S.best=tt;save();confetti(44);say("Satu putaran selesai, "+fmt(tt*1000));}}
  if(cur==="kilat")kilatDraw();
+ if(cur==="video"){if(!document.querySelector("#vlist .vid"))drawVideos();}else{stopVideo();}
  var fno=document.getElementById("fxNo");if(fno)fno.textContent=SN[cur]?("Slide "+SN[cur].n+" dari 10"):"Naskah";
  markOk();stats();window.scrollTo(0,0);
  if(push!==false&&location.hash!=="#"+cur){try{location.hash=cur;}catch(e){}}
