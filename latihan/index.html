@@ -328,15 +328,21 @@ justify-content:center;flex:none;color:var(--ink)}
 #tools{position:fixed;top:54px;left:0;right:0;z-index:29;background:var(--pg);
 border-bottom:1px solid var(--ln);overflow-x:auto;scrollbar-width:none}
 #tools::-webkit-scrollbar{display:none}
-#tools .in{display:flex;gap:7px;padding:9px 14px;width:max-content;min-width:100%}
-.tl{position:relative;flex:none;border:1px solid var(--ln);background:var(--pg2);border-radius:999px;
-padding:8px 14px;font:700 12.5px var(--ff);color:var(--mut);text-decoration:none;white-space:nowrap;
-transition:color .15s,border-color .15s,background .15s}
-.tl:hover{color:var(--ink);border-color:var(--ln2)}
-.tl.cur{background:var(--ylw);border-color:var(--ylw);color:var(--on)}
-.tl.fok{color:var(--ink);border-color:var(--ln2)}
-.tl .dot{position:absolute;top:5px;right:7px;width:7px;height:7px;border-radius:50%;background:var(--cor);
-animation:pl 1.9s ease-in-out infinite}
+#tools .in{display:flex;gap:8px;padding:10px 14px;width:max-content;min-width:100%}
+.tl{position:relative;flex:none;display:inline-flex;align-items:center;gap:8px;border-radius:999px;
+padding:7px 15px 7px 7px;font:700 12.5px var(--ff);text-decoration:none;white-space:nowrap;
+background:var(--pg2);border:1.5px solid var(--ln);color:var(--ink);
+background:color-mix(in srgb, var(--tc) 11%, var(--pg2));
+border-color:color-mix(in srgb, var(--tc) 32%, transparent);
+transition:transform .16s cubic-bezier(.3,1.4,.5,1), box-shadow .16s, background .16s}
+.tl s{flex:none;width:24px;height:24px;border-radius:9px;background:var(--tc);color:var(--on);
+display:flex;align-items:center;justify-content:center;font:800 12px var(--ff);text-decoration:none}
+.tl:hover{transform:translateY(-2px);background:color-mix(in srgb, var(--tc) 20%, var(--pg2));
+box-shadow:0 5px 14px color-mix(in srgb, var(--tc) 26%, transparent)}
+.tl.cur{background:var(--tc);border-color:var(--tc);color:var(--on)}
+.tl.cur s{background:color-mix(in srgb, var(--on) 22%, transparent);color:var(--on)}
+.tl .dot{position:absolute;top:-3px;right:-2px;width:10px;height:10px;border-radius:50%;background:var(--cor);
+border:2px solid var(--pg);animation:pl 1.9s ease-in-out infinite}
 body.fx #tools{display:none}
 #drap{position:fixed;inset:0;z-index:40;display:none}#drap.on{display:block}
 #drap .vl{position:absolute;inset:0;background:rgba(4,10,18,.62)}
@@ -361,10 +367,11 @@ align-items:center;justify-content:center;font:800 12px var(--ff);text-decoratio
 #drap .eb{display:block;margin:22px 0 8px;color:var(--mut)}#drap .eb:first-child{margin-top:0}
 #drap a{display:grid;grid-template-columns:24px 1fr auto;gap:10px;align-items:center;padding:10px 12px;margin-bottom:5px;
 border-radius:12px;color:var(--ink);text-decoration:none;font:600 14.2px var(--ff);line-height:1.3;background:var(--pg2);
-border:1.5px solid transparent;transition:transform .14s,border-color .14s}
+border:1.5px solid transparent;transition:transform .14s,border-color .14s,background .14s}
+#drap .dlist a:hover{background:color-mix(in srgb, var(--pg2) 60%, var(--ln))}
 #drap a:hover{border-color:var(--ln2);transform:translateX(2px)}
 #drap a s{width:24px;height:24px;border-radius:8px;display:flex;align-items:center;justify-content:center;
-font:800 11.5px var(--ff);color:var(--mut);background:var(--ln)}
+font:800 11.5px var(--ff);color:var(--on)}
 #drap a s.dotx{background:var(--ln);width:8px;height:8px;border-radius:50%;margin:0 8px}
 #drap a.ok{border-color:var(--tea)}
 #drap a .tk{color:var(--tea);font-style:normal;font-weight:800;font-size:13px}
@@ -921,19 +928,18 @@ var SESI=[["selesai","\u25CF","Hasil","var(--ylw)"],["kumpul","\u2191","Kumpulka
  ["lencana","\u2605","Lencana","var(--lav)"],["contoh","\u25A3","Contoh","var(--blu)"],
  ["tips","\u2691","Tips","var(--ylw)"],["tanya","?","Tanya","var(--tea)"],
  ["ceklis","\u2713","Checklist","var(--cor)"]];
-var SESI=[["selesai","Hasil latihan"],["kumpul","Kumpulkan PPT"],["video","Video cara tampil"],
- ["kilat","Latihan kilat"],["lencana","Lencana"],["contoh","Contoh slide"],["tips","Tips tampil"],
- ["tanya","Tanya jawab"],["ceklis","Checklist"]];
+var SESI=[["selesai","Hasil","\u25C9","var(--ylw)"],["kumpul","Kumpulkan","\u2191","var(--cor)"],
+ ["video","Video","\u25B6","var(--blu)"],["kilat","Kilat","\u26A1","var(--tea)"],
+ ["lencana","Lencana","\u2605","var(--lav)"],["contoh","Contoh","\u25A3","var(--pnk)"],
+ ["tips","Tips","\u2691","var(--ylw)"],["tanya","Tanya","?","var(--tea)"],
+ ["ceklis","Checklist","\u2713","var(--cor)"]];
 function drawTools(){
  var box=document.getElementById("toolsin");if(!box)return;
- var h='<button class="tl fok" id="fxGo2">Mode fokus</button>';
+ var h='';
  SESI.forEach(function(x){
-  h+='<a href="#'+x[0]+'" class="tl'+(x[0]===cur?" cur":"")+'">'+x[1]+
+  h+='<a href="#'+x[0]+'" class="tl'+(x[0]===cur?" cur":"")+'" style="--tc:'+x[3]+'"><s>'+x[2]+'</s>'+x[1]+
      (x[0]==="kumpul"?'<em class="dot"></em>':'')+'</a>';});
  box.innerHTML=h;
- document.getElementById("fxGo2").onclick=function(){
-  if(!SN[cur])show("s1");document.body.classList.add("fx");
-  if(!run){t0=Date.now();run=true;clk.classList.add("run");tick();}};
  var on=box.querySelector(".tl.cur");if(on&&on.scrollIntoView)on.scrollIntoView({block:"nearest",inline:"nearest"});}
 function drawer(){
  var c=counts();
@@ -943,7 +949,7 @@ function drawer(){
  h+='<div class="dlist"><span class="eb">Naskah bicara</span>'+
     '<a href="#mulai" class="'+(cur==="mulai"?"cur":"")+'"><s class="dotx"></s><span>Beranda</span></a>';
  SL.forEach(function(sl){var id="s"+sl.n,ok=S.ok[sl.n];
-  h+='<a href="#'+id+'" class="'+(id===cur?"cur ":"")+(ok?"ok":"")+'"><s>'+sl.n+'</s>'+
+  h+='<a href="#'+id+'" class="'+(id===cur?"cur ":"")+(ok?"ok":"")+'"><s style="background:'+P[sl.p][1]+'">'+sl.n+'</s>'+
      '<span>'+sl.t+'</span>'+(ok?'<em class="tk">&#10003;</em>':'')+'</a>';});
  h+='</div>';
  drawTools();
