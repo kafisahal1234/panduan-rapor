@@ -54,7 +54,7 @@ border-radius:999px;padding:9px 13px;flex:none}
 </div></header>
 
 <style>
-main{max-width:620px;margin:0 auto;padding:54px 16px 100px;position:relative}
+main{max-width:620px;margin:0 auto;padding:104px 16px 100px;position:relative}
 .scr{display:none}.scr.on{display:block;animation:fi .22s ease-out}
 @keyframes fi{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .blob{position:absolute;border-radius:50%;pointer-events:none;z-index:0}
@@ -103,6 +103,7 @@ background:var(--ylw);color:var(--on);border-radius:16px;padding:17px 18px 17px 
 .ring .tx b{display:block;font:700 14.5px var(--ff)}.ring .tx b span{color:var(--ylw)}
 .ring .tx i{font-style:normal;font-size:12.5px;color:var(--mut)}
 </style>
+<div id="tools"><div class="in" id="toolsin"></div></div>
 <main>
 
 <section class="scr on" id="mulai">
@@ -324,6 +325,19 @@ justify-content:center;flex:none;color:var(--ink)}
 #ticks i{display:block;width:100%;height:4px;border-radius:2px;background:var(--ln)}
 #ticks button.done i{background:var(--tea)}
 #ticks button.cur i{background:var(--ylw);height:7px}
+#tools{position:fixed;top:54px;left:0;right:0;z-index:29;background:var(--pg);
+border-bottom:1px solid var(--ln);overflow-x:auto;scrollbar-width:none}
+#tools::-webkit-scrollbar{display:none}
+#tools .in{display:flex;gap:7px;padding:9px 14px;width:max-content;min-width:100%}
+.tl{position:relative;flex:none;border:1px solid var(--ln);background:var(--pg2);border-radius:999px;
+padding:8px 14px;font:700 12.5px var(--ff);color:var(--mut);text-decoration:none;white-space:nowrap;
+transition:color .15s,border-color .15s,background .15s}
+.tl:hover{color:var(--ink);border-color:var(--ln2)}
+.tl.cur{background:var(--ylw);border-color:var(--ylw);color:var(--on)}
+.tl.fok{color:var(--ink);border-color:var(--ln2)}
+.tl .dot{position:absolute;top:5px;right:7px;width:7px;height:7px;border-radius:50%;background:var(--cor);
+animation:pl 1.9s ease-in-out infinite}
+body.fx #tools{display:none}
 #drap{position:fixed;inset:0;z-index:40;display:none}#drap.on{display:block}
 #drap .vl{position:absolute;inset:0;background:rgba(4,10,18,.62)}
 #drap .pn{position:absolute;top:0;bottom:0;left:0;width:88%;max-width:340px;background:var(--pg);
@@ -350,7 +364,7 @@ border-radius:12px;color:var(--ink);text-decoration:none;font:600 14.2px var(--f
 border:1.5px solid transparent;transition:transform .14s,border-color .14s}
 #drap a:hover{border-color:var(--ln2);transform:translateX(2px)}
 #drap a s{width:24px;height:24px;border-radius:8px;display:flex;align-items:center;justify-content:center;
-font:800 11.5px var(--ff);color:var(--on)}
+font:800 11.5px var(--ff);color:var(--mut);background:var(--ln)}
 #drap a s.dotx{background:var(--ln);width:8px;height:8px;border-radius:50%;margin:0 8px}
 #drap a.ok{border-color:var(--tea)}
 #drap a .tk{color:var(--tea);font-style:normal;font-weight:800;font-size:13px}
@@ -367,7 +381,7 @@ animation:pl 1.9s ease-in-out infinite}
 #drap a{background:var(--pg2);border:1px solid var(--ln)}
 #drap a s{text-decoration:none;text-align:center}
 #drap a.cur{background:var(--ylw);color:var(--on);border-color:var(--ylw)}
-#drap a.cur s{background:rgba(42,27,77,.18)!important;color:var(--on)}
+#drap a.cur s{background:rgba(19,38,60,.2)!important;color:var(--on)}
 #drap a.cur .tk{color:var(--on)}
 </style>
 <div id="fxOut"><div class="fxin"><button class="rd" data-fxnav="-1" aria-label="Sebelumnya"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="fxmid" data-fx="0"><b id="fxNo">Slide</b><span>Ketuk untuk keluar &middot; Esc</span></button><button class="rd" data-fxnav="1" aria-label="Berikutnya"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
@@ -385,15 +399,17 @@ animation:pl 1.9s ease-in-out infinite}
  #bMenu{display:none}
  #drap{display:block!important;position:fixed;inset:0 auto 0 0;width:286px;z-index:20}
  #drap .vl{display:none}
- #drap .pn{width:300px;max-width:none;border-right:1px solid var(--ln);padding:72px 14px 20px}
+ #drap .pn{width:300px;max-width:none;border-right:1px solid var(--ln);padding:118px 14px 20px}
  #bar .in{max-width:none;padding-left:316px;height:60px}
- main{max-width:none;padding:86px 48px 120px 352px}
+ #tools{top:60px}
+ #tools .in{padding-left:316px}
+ main{max-width:none;padding:124px 48px 120px 352px}
  #nav .in{max-width:none;padding-left:344px}
  .sl{max-width:1240px}
  .sl h2{font-size:34px}
  .why{font-size:15.5px}
  .two{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:30px;align-items:start}
- .sidec{position:sticky;top:86px}
+ .sidec{position:sticky;top:124px}
  .mainc .cd{margin-top:14px}.sidec>*:first-child{margin-top:14px}
  .say{font-size:22.5px;line-height:1.72}
  .sec .say{font-size:16.5px}
@@ -905,25 +921,33 @@ var SESI=[["selesai","\u25CF","Hasil","var(--ylw)"],["kumpul","\u2191","Kumpulka
  ["lencana","\u2605","Lencana","var(--lav)"],["contoh","\u25A3","Contoh","var(--blu)"],
  ["tips","\u2691","Tips","var(--ylw)"],["tanya","?","Tanya","var(--tea)"],
  ["ceklis","\u2713","Checklist","var(--cor)"]];
+var SESI=[["selesai","Hasil latihan"],["kumpul","Kumpulkan PPT"],["video","Video cara tampil"],
+ ["kilat","Latihan kilat"],["lencana","Lencana"],["contoh","Contoh slide"],["tips","Tips tampil"],
+ ["tanya","Tanya jawab"],["ceklis","Checklist"]];
+function drawTools(){
+ var box=document.getElementById("toolsin");if(!box)return;
+ var h='<button class="tl fok" id="fxGo2">Mode fokus</button>';
+ SESI.forEach(function(x){
+  h+='<a href="#'+x[0]+'" class="tl'+(x[0]===cur?" cur":"")+'">'+x[1]+
+     (x[0]==="kumpul"?'<em class="dot"></em>':'')+'</a>';});
+ box.innerHTML=h;
+ document.getElementById("fxGo2").onclick=function(){
+  if(!SN[cur])show("s1");document.body.classList.add("fx");
+  if(!run){t0=Date.now();run=true;clk.classList.add("run");tick();}};
+ var on=box.querySelector(".tl.cur");if(on&&on.scrollIntoView)on.scrollIntoView({block:"nearest",inline:"nearest"});}
 function drawer(){
  var c=counts();
- var h='<div class="dfix"><div class="dhead"><div class="dh1">Sesi latihan</div>'+
+ var h='<div class="dfix"><div class="dhead"><div class="dh1">Kemajuan latihan</div>'+
   '<div class="dbar"><i style="width:'+(c.ok*10)+'%"></i></div>'+
-  '<div class="dh2"><b>'+c.ok+'</b> dari 10 slide lancar</div></div>'+
-  '<div class="dash">';
- SESI.forEach(function(x){
-  h+='<a href="#'+x[0]+'" class="dtile'+(x[0]===cur?" cur":"")+(x[0]==="kumpul"?" ping":"")+'" style="--tc:'+x[3]+'">'+
-     '<s>'+x[1]+'</s><span>'+x[2]+'</span>'+(x[0]==="kumpul"?'<em class="bd">!</em>':'')+'</a>';});
- h+='</div><a href="#'+cur+'" id="fxGo" class="dfok"><s>\u26F6</s><span>Mode fokus, tulisan besar</span></a></div>';
- h+='<div class="dlist"><span class="eb">Naskah bicara, 10 slide</span>'+
+  '<div class="dh2"><b>'+c.ok+'</b> dari 10 slide lancar</div></div></div>';
+ h+='<div class="dlist"><span class="eb">Naskah bicara</span>'+
     '<a href="#mulai" class="'+(cur==="mulai"?"cur":"")+'"><s class="dotx"></s><span>Beranda</span></a>';
  SL.forEach(function(sl){var id="s"+sl.n,ok=S.ok[sl.n];
-  h+='<a href="#'+id+'" class="'+(id===cur?"cur ":"")+(ok?"ok":"")+'"><s style="background:'+P[sl.p][1]+'">'+sl.n+'</s>'+
+  h+='<a href="#'+id+'" class="'+(id===cur?"cur ":"")+(ok?"ok":"")+'"><s>'+sl.n+'</s>'+
      '<span>'+sl.t+'</span>'+(ok?'<em class="tk">&#10003;</em>':'')+'</a>';});
  h+='</div>';
- drin.innerHTML=h;
- document.getElementById("fxGo").onclick=function(){
-  if(!SN[cur])show("s1");document.body.classList.add("fx");drap.classList.remove("on");};}
+ drawTools();
+ drin.innerHTML=h;}
 document.addEventListener("click",function(e){
  if(!e.target.closest("#cpy"))return;
  var t=document.getElementById("fnm").textContent;
