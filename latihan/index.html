@@ -467,6 +467,60 @@ width:19px;height:19px;border-radius:50%;display:flex;align-items:center;justify
 animation:pl 1.9s ease-in-out infinite}
 @keyframes pl{0%,100%{box-shadow:0 0 0 0 rgba(229,100,108,.6)}50%{box-shadow:0 0 0 7px rgba(229,100,108,0)}}
 
+.dwho{display:grid;grid-template-columns:36px 1fr auto;gap:10px;align-items:center;margin-bottom:8px;
+padding:9px 10px;border-radius:14px;background:linear-gradient(118deg,rgba(140,125,240,.22),rgba(79,168,224,.16));
+border:1.5px solid var(--ln2)}
+.dwho s{width:36px;height:36px;border-radius:12px;text-decoration:none;display:flex;align-items:center;justify-content:center;
+background:linear-gradient(135deg,var(--lav),var(--blu));color:#fff;font:800 16px var(--fh)}
+.dwho b{display:block;font:800 13.5px var(--ff);color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dwho em{display:block;font-style:normal;font:600 10.5px var(--ff);color:var(--mut);margin-top:1px}
+.dwho button{border:1px solid var(--ln2);border-radius:999px;padding:6px 11px;font:800 11px var(--ff);color:var(--ink);background:var(--pg2)}
+.dwho button:hover{background:var(--lav);border-color:var(--lav);color:#fff}
+#gate{position:fixed;inset:0;z-index:200;background:var(--pg);overflow-y:auto;display:flex;
+align-items:center;justify-content:center;padding:28px 18px}
+#gate .gin{width:100%;max-width:520px;text-align:center}
+#gate .gbadge{display:inline-block;background:var(--ylw);color:var(--on);border-radius:999px;
+padding:6px 14px;font:800 10.5px var(--ff);letter-spacing:.1em;text-transform:uppercase}
+#gate h1{font:800 34px/1.12 var(--fh);margin:16px 0 10px;color:var(--ink)}
+#gate>.gin>p{color:var(--mut);font:600 14.5px/1.6 var(--ff);margin:0 auto 22px;max-width:420px}
+#gate .glist{text-align:left;margin-bottom:18px}
+#gate .glist .eb{display:block;margin-bottom:8px}
+#gate .gnms{display:flex;flex-wrap:wrap;gap:8px}
+#gate .gnm{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--ln2);background:var(--pg2);
+color:var(--ink);border-radius:999px;padding:7px 15px 7px 7px;font:700 13.5px var(--ff)}
+#gate .gnm s{width:26px;height:26px;border-radius:50%;text-decoration:none;display:flex;align-items:center;justify-content:center;
+background:linear-gradient(135deg,var(--lav),var(--blu));color:#fff;font:800 12px var(--fh)}
+#gate .gnm:hover{border-color:var(--ylw);transform:translateY(-2px)}
+#gate .gfield{display:block;text-align:left;margin-bottom:12px}
+#gate .gfield span{display:block;font:800 10.5px var(--ff);letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin-bottom:7px}
+#gate .gfield input{width:100%;box-sizing:border-box;background:var(--pg2);border:1.5px solid var(--ln2);
+border-radius:14px;padding:14px 16px;color:var(--ink);font:700 16px var(--ff)}
+#gate .gfield input:focus{outline:0;border-color:var(--ylw)}
+#gate .gfield input.err{border-color:var(--cor);animation:gshake .3s}
+@keyframes gshake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+#gate .gpri{width:100%;border:0;border-radius:999px;padding:14px;font:800 15px var(--ff);
+background:linear-gradient(118deg,#FFC24D,var(--ylw));color:var(--on);box-shadow:var(--sh)}
+#gate .gpri:hover{transform:translateY(-2px)}
+#gate .gsec{width:100%;margin-top:9px;border:1.5px solid var(--ln2);border-radius:999px;padding:12px;
+font:700 13.5px var(--ff);color:var(--mut);background:transparent}
+#gate .gsec:hover{color:var(--ink);border-color:var(--ln2)}
+#gate .gnote{color:var(--mut);font:600 11.8px/1.6 var(--ff);margin:16px auto 0;max-width:420px}
+#gate .gnote b{color:var(--ink)}
+.bwta{width:100%;box-sizing:border-box;margin-top:10px;background:var(--pg);border:1.5px solid var(--ln2);
+border-radius:12px;padding:11px 13px;color:var(--ink);font:600 12.5px/1.6 ui-monospace,Menlo,Consolas,monospace;resize:vertical}
+.cd .bwta{background:#F3F5F8;color:#13263C;border-color:#CBD5E1}
+.cd.sec .bwta{background:var(--pg);color:var(--ink);border-color:var(--ln2)}
+.bwta:focus{outline:0;border-color:var(--ylw)}
+.bwrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.bwb{border:1.5px solid var(--ln2);background:var(--pg2);color:var(--ink);border-radius:999px;
+padding:10px 17px;font:800 13px var(--ff)}
+.cd .bwb{background:#13263C;color:#fff;border-color:#13263C}
+.cd.sec .bwb{background:var(--pg2);color:var(--ink);border-color:var(--ln2)}
+.bwb.pri{background:var(--lav);border-color:var(--lav);color:#fff}
+.bwb:hover{transform:translateY(-2px)}
+.bwn{margin:9px 0 0;font:600 12px/1.6 var(--ff);color:var(--mut)}
+.cd .bwn{color:#5A6B80}
+@media(max-width:620px){#gate h1{font-size:27px}}
 .dhead{background:var(--pg2);border:1px solid var(--ln);border-radius:14px;padding:13px;margin-bottom:6px}
 .dh1{font:800 14px var(--fh);color:var(--ink)}
 .dbar{height:7px;background:var(--ln);border-radius:4px;margin:9px 0 7px;overflow:hidden}
@@ -474,6 +528,12 @@ animation:pl 1.9s ease-in-out infinite}
 .dh2{font:600 11.5px var(--ff);color:var(--mut)}.dh2 b{color:var(--ylw)}
 #drap a{background:var(--pg2);border:1px solid var(--ln)}
 #drap a s{text-decoration:none;text-align:center}
+#drap a.tl.cur{background:var(--tc)!important;border-color:var(--tc)!important;color:var(--on)!important}
+#drap a.tl.cur s{background:rgba(19,38,60,.22)!important;color:var(--on)!important}
+#drap a.tl.cur .dot{background:var(--on)!important}
+#drap a.tl.kum{background:linear-gradient(118deg,#FF8A5B,var(--cor) 58%,#E0527A)!important;
+border-color:transparent!important;color:#fff!important}
+#drap a.tl.kum s{background:rgba(255,255,255,.26)!important;color:#fff!important}
 #drap a.nv.cur{background:var(--ylw);color:var(--on);border-color:var(--ylw)}
 #drap a.nv.cur s{background:rgba(19,38,60,.2)!important;color:var(--on)}
 #drap a.nv.cur .tk{color:var(--on)}
@@ -920,11 +980,50 @@ var CHK=["Jurnal refleksi 8 pertanyaan sudah diisi dengan kalimat sendiri",
 "File PPT sudah diunggah ke folder Drive kelas, namanya sudah benar",
 "Seragam rapi, laptop atau proyektor sudah dicoba satu hari sebelumnya"];
 
-var KEY="naskah-rapor-v3",S={isi:{},chk:{},ok:{},t:"l",en:false,runs:0,days:[],best:0,kil:0,g:"a"};
-try{var r=localStorage.getItem(KEY);if(r){var o=JSON.parse(r);if(o&&typeof o==="object"){
- S.isi=o.isi||{};S.chk=o.chk||{};S.ok=o.ok||{};S.t=o.t||"l";S.en=!!o.en;
- S.runs=o.runs||0;S.days=o.days||[];S.best=o.best||0;S.kil=o.kil||0;S.g=o.g||"a";}}}catch(e){}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+/* ---- naskah per santri: satu PC bisa dipakai banyak santri ---- */
+var KBASE="naskah-rapor-v3",KWHO="rapor-santri-aktif",KLIST="rapor-santri-daftar";
+var SANTRI="",S=kosongS();
+function kosongS(){return {isi:{},chk:{},ok:{},t:"l",en:false,runs:0,days:[],best:0,kil:0,g:"a"};}
+function kunci(n){return KBASE+"::"+n.toLowerCase();}
+function daftarSantri(){try{var a=JSON.parse(localStorage.getItem(KLIST)||"[]");return Array.isArray(a)?a:[];}catch(e){return [];}}
+function simpanDaftar(a){try{localStorage.setItem(KLIST,JSON.stringify(a));}catch(e){}}
+function samakan(n){var L=daftarSantri();for(var i=0;i<L.length;i++)if(L[i].toLowerCase()===n.toLowerCase())return L[i];return null;}
+function terap(d){var k=kosongS();
+ S.isi=d.isi||k.isi;S.chk=d.chk||k.chk;S.ok=d.ok||k.ok;S.t=d.t||k.t;S.en=!!d.en;
+ S.runs=d.runs||0;S.days=d.days||[];S.best=d.best||0;S.kil=d.kil||0;S.g=d.g||"a";}
+function muatSantri(n){SANTRI=n;var d=kosongS();
+ try{var r=localStorage.getItem(kunci(n));if(r){var x=JSON.parse(r);if(x&&typeof x==="object")d=x;}}catch(e){}
+ terap(d);}
+function save(){if(!SANTRI)return;try{localStorage.setItem(kunci(SANTRI),JSON.stringify(S));}catch(e){}}
+/* kode naskah: dibawa pindah PC lewat link */
+function bungkusKode(){
+ var d={v:1,n:SANTRI,isi:S.isi,chk:S.chk,ok:S.ok,g:S.g,runs:S.runs,best:S.best,days:S.days,kil:S.kil};
+ try{return btoa(unescape(encodeURIComponent(JSON.stringify(d)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");}
+ catch(e){return "";}}
+function bukaKode(t){
+ t=String(t||"").trim();
+ var m=t.match(/[#&?]kode=([A-Za-z0-9\-_]+)/);if(m)t=m[1];
+ t=t.replace(/[^A-Za-z0-9\-_]/g,"").replace(/-/g,"+").replace(/_/g,"/");
+ while(t.length%4)t+="=";
+ try{var d=JSON.parse(decodeURIComponent(escape(atob(t))));return (d&&d.isi)?d:null;}catch(e){return null;}}
+function tulisProfil(nama,d){
+ var n=String(nama||"Santri").trim().replace(/\s+/g," ").slice(0,40)||"Santri";
+ var ada=samakan(n);if(ada)n=ada;else{var L=daftarSantri();L.push(n);simpanDaftar(L);}
+ if(d){var k=kosongS();k.isi=d.isi||{};k.chk=d.chk||{};k.ok=d.ok||{};k.g=d.g||"a";
+  k.runs=d.runs||0;k.best=d.best||0;k.days=d.days||[];k.kil=d.kil||0;
+  try{localStorage.setItem(kunci(n),JSON.stringify(k));}catch(e){}}
+ try{localStorage.setItem(KWHO,n);}catch(e){}
+ return n;}
+function bersihHash(){try{history.replaceState(null,"",location.pathname+location.search);}catch(e){location.hash="";}}
+(function(){ /* pindahkan data versi lama ke satu profil */
+ try{var lama=localStorage.getItem(KBASE);
+  if(lama&&!daftarSantri().length){var x=JSON.parse(lama);
+   if(x&&typeof x==="object"&&x.isi&&Object.keys(x.isi).length){
+    var nm=(x.isi.nama||"").trim()||"Naskah lama";tulisProfil(nm,x);}
+   localStorage.removeItem(KBASE);}}catch(e){}})();
+try{SANTRI=localStorage.getItem(KWHO)||"";}catch(e){SANTRI="";}
+if(SANTRI&&!samakan(SANTRI))SANTRI="";
+if(SANTRI)muatSantri(SANTRI);
 document.documentElement.setAttribute("data-t",S.t);
 
 function baris(t){
@@ -1062,6 +1161,25 @@ H+='<section class="scr" id="tanya"><article class="sl" style="--c:var(--tea)">'
 H+='<section class="scr" id="ceklis"><article class="sl" style="--c:var(--cor)">'+
 '<div class="top"><span class="part">Persiapan</span></div><h2>Checklist sebelum hari H</h2><div id="cl"></div>'+
 '<p style="margin-top:22px;font-family:Literata,serif;font-size:14.5px;line-height:1.6;color:var(--mut);text-align:center">Bukan sekadar membawa rapor, tetapi membawa kesadaran: siapa aku, apa yang harus kuperbaiki, dan ke mana aku bertumbuh.</p></article></section>';
+H+='<section class="scr" id="bawa"><article class="sl" style="--c:var(--lav)">'+
+'<div class="top"><span class="part">Naskah saya</span><span class="sno" id="bwNama"></span></div>'+
+'<h2>Bawa naskahmu ke komputer lain</h2>'+
+'<p class="why">Isianmu tersimpan di komputer ini saja. Salin link di bawah, lalu kirim ke WhatsApp-mu sendiri atau simpan di catatan HP. Dibuka di komputer mana pun, isianmu kembali utuh.</p>'+
+'<div class="two"><div class="mainc">'+
+'<div class="cd"><span class="eb">Langkah 1 &middot; Salin link naskahmu</span>'+
+'<textarea id="bwOut" class="bwta" readonly rows="3"></textarea>'+
+'<div class="bwrow"><button id="bwCopy" class="bwb pri">Salin link naskahku</button>'+
+'<button id="bwNew" class="bwb">Perbarui link</button></div>'+
+'<p class="bwn">Tiap kali kamu menambah isian, salin ulang linknya. Link lama berisi versi lama.</p></div>'+
+'<div class="cd sec" style="margin-top:14px"><span class="eb">Langkah 2 &middot; Atau pulihkan dari link</span>'+
+'<textarea id="bwIn" class="bwta" rows="3" placeholder="Tempel link atau kode naskah di sini"></textarea>'+
+'<div class="bwrow"><button id="bwGo" class="bwb pri">Pulihkan naskah ini</button></div>'+
+'<p class="bwn">Isian yang sekarang ada di komputer ini akan diganti dengan isi dari link tersebut.</p></div>'+
+'</div><aside class="sidec">'+
+'<p class="add"><span><b>Kenapa perlu ini?</b> Komputer menyimpan naskah di dirinya sendiri, bukan di orangnya. Pindah komputer, isian tidak ikut. Link inilah yang membawanya.</span></p>'+
+'<div class="mom"><span class="eb">Kebiasaan aman</span><p>Salin linknya sekali setelah selesai mengisi, kirim ke diri sendiri, lalu lanjut latihan. Kalau komputer lab dipakai teman lain, naskahmu tetap aman.</p></div>'+
+'<div class="imp"><span class="eb">Ganti santri</span><ul><li>Selesai memakai komputer ini? Buka menu kiri, tekan <b>Ganti santri</b>, lalu giliran temanmu.</li><li>Naskahmu tidak hilang. Pilih namamu lagi nanti.</li></ul></div>'+
+'</aside></div></article></section>';
 document.getElementById("slides").innerHTML=H;
 
 var qa=document.getElementById("qa");
@@ -1077,13 +1195,13 @@ CHK.forEach(function(c,i){var b=document.createElement("button");b.className="ch
  b.onclick=function(){S.chk[i]=!S.chk[i];save();d();stats();};d();cl.appendChild(b);});
 
 var ORDER=["mulai"];SL.forEach(function(s){ORDER.push("s"+s.n);});
-ORDER.push("selesai","kumpul","video","kilat","lencana","contoh","tips","tanya","ceklis");
+ORDER.push("selesai","kumpul","video","kilat","lencana","contoh","tips","tanya","ceklis","bawa");
 var SIC={
  1:["\uD83E\uDD32","Salam"],2:["\uD83D\uDCCA","Nilai"],3:["\uD83D\uDCD6","Hafalan"],
  4:["\uD83D\uDD4C","Ibadah"],5:["\uD83C\uDF31","Adab"],6:["\uD83D\uDCA1","Skill"],
  7:["\uD83E\uDDED","Refleksi"],8:["\uD83C\uDFC6","Syukur"],9:["\uD83C\uDFAF","Target"],
  10:["\uD83E\uDD1D","Penutup"]};
-var NAMES={mulai:"Mulai",selesai:"Latihan selesai",kumpul:"Kumpulkan PPT ke Drive",video:"Cara presentasi, ada videonya",kilat:"Latihan kilat",lencana:"Lencana kamu",contoh:"Contoh slide jadi",tips:"Tips tampil percaya diri",
+var NAMES={mulai:"Mulai",bawa:"Bawa naskah ke komputer lain",selesai:"Latihan selesai",kumpul:"Kumpulkan PPT ke Drive",video:"Cara presentasi, ada videonya",kilat:"Latihan kilat",lencana:"Lencana kamu",contoh:"Contoh slide jadi",tips:"Tips tampil percaya diri",
  tanya:"Jika orang tua bertanya",ceklis:"Checklist sebelum hari H"};
 SL.forEach(function(s){NAMES["s"+s.n]=s.n+". "+s.t;});
 var SN={};SL.forEach(function(s){SN["s"+s.n]=s;});
@@ -1133,6 +1251,7 @@ function show(id,push){
  if(cur==="selesai"){var tt=Math.floor((acc+(run?Date.now()-t0:0))/1000);
   if(tt>30){S.runs++;markDay();if(!S.best||tt<S.best)S.best=tt;save();confetti(44);say("Satu putaran selesai, "+fmt(tt*1000));}}
  if(cur==="kilat")kilatDraw();
+ if(cur==="bawa")isiBawa();
 stopSuara();
  if(cur==="video"){if(!document.querySelector("#vlist .vid"))drawVideos();}else{stopVideo();}
  var fno=document.getElementById("fxNo");if(fno)fno.textContent=SN[cur]?("Slide "+SN[cur].n+" dari 10"):"Naskah";
@@ -1186,10 +1305,14 @@ var SESI=[["selesai","Hasil","\u25C9","var(--ylw)"],["kumpul","Kumpulkan","\u219
  ["video","Video","\u25B6","var(--blu)"],["kilat","Kilat","\u26A1","var(--tea)"],
  ["lencana","Lencana","\u2605","var(--lav)"],["contoh","Contoh","\u25A3","var(--pnk)"],
  ["tips","Tips","\u2691","var(--ylw)"],["tanya","Tanya","?","var(--tea)"],
- ["ceklis","Checklist","\u2713","var(--cor)"]];
+ ["ceklis","Checklist","\u2713","var(--cor)"],
+ ["bawa","Bawa naskah","\u21C4","var(--lav)"]];
 function drawer(){
  var c=counts();
- var h='<div class="dhead"><div class="dh1">Kemajuan latihan</div>'+
+ var h='<div class="dwho"><s>'+esc((SANTRI||"?").charAt(0).toUpperCase())+'</s>'+
+  '<div><b>'+esc(SANTRI||"Belum pilih nama")+'</b><em>Naskah milik kamu</em></div>'+
+  '<button id="dGanti">Ganti</button></div>'+
+  '<div class="dhead"><div class="dh1">Kemajuan latihan</div>'+
   '<div class="dbar"><i style="width:'+(c.ok*10)+'%"></i></div>'+
   '<div class="dh2"><b>'+c.ok+'</b> dari 10 slide lancar</div></div>';
  h+='<span class="eb">Sesi latihan</span><div class="dash">';
@@ -1204,7 +1327,8 @@ function drawer(){
   h+='<a href="#'+id+'" class="nv '+(id===cur?"cur ":"")+(ok?"ok":"")+'" title="Slide '+sl.n+': '+sl.t+'" style="--tc:'+w+'">'+
      '<s>'+ic[0]+'</s><span><em class="ntg"><b>'+sl.n+'</b>'+ic[1]+'</em><i class="tt">'+sl.t+'</i></span>'+
      (ok?'<em class="tk">&#10003;</em>':'')+'</a>';});
- drin.innerHTML=h;}
+ drin.innerHTML=h;
+ var gg=document.getElementById("dGanti");if(gg)gg.onclick=gantiSantri;}
 document.addEventListener("click",function(e){
  if(!e.target.closest("#cpy"))return;
  var t=document.getElementById("fnm").textContent;
@@ -1367,10 +1491,66 @@ document.addEventListener("click",function(e){var b=e.target.closest("[data-k]")
  else if(a==="ok"){S.ok[kCur]=true;S.kil++;markDay();save();confetti(20);
   say(CHEER[Math.floor(Math.random()*CHEER.length)]);paintLevel();paintTicks();kilatNext();}});
 
+/* ---- gerbang: siapa yang latihan ---- */
+function esc(t){return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+var KODE_MASUK=(function(){var m=(location.hash||"").match(/^#kode=(.+)$/);return m?bukaKode(m[1]):null;})();
+function mulaiDengan(n){
+ n=String(n||"").trim().replace(/\s+/g," ").slice(0,40);
+ if(!n){var i=document.getElementById("gnama");if(i){i.focus();i.classList.add("err");}return;}
+ var baru=!samakan(n),nm=tulisProfil(n,null);
+ if(baru){muatSantri(nm);if(!(S.isi.nama||"").trim()){S.isi.nama=nm.split(" ")[0];save();}}
+ bersihHash();location.reload();}
+function bikinGate(){
+ var ada=document.getElementById("gate");if(ada)ada.parentNode.removeChild(ada);
+ var g=document.createElement("div");g.id="gate";
+ var L=daftarSantri(),h='<div class="gin"><span class="gbadge">Kampung Qur\'an Al Muawanah</span>';
+ if(KODE_MASUK){
+  h+='<h1>Naskah ditemukan</h1><p>Link ini membawa naskah milik <b>'+esc(KODE_MASUK.n||"santri")+'</b>. Pulihkan di komputer ini?</p>'+
+     '<button class="gpri" id="gPulih">Ya, pulihkan naskahnya</button>'+
+     '<button class="gsec" id="gTolak">Bukan punyaku, pilih nama lain</button>'+
+     '<p class="gnote">Memulihkan akan mengganti isian yang tersimpan atas nama itu di komputer ini.</p>';
+ }else{
+  h+='<h1>Siapa yang latihan?</h1><p>Naskahmu disimpan dengan namamu, jadi tidak tertukar dengan teman yang memakai komputer ini.</p>';
+  if(L.length){h+='<div class="glist"><span class="eb">Sudah pernah di komputer ini</span><div class="gnms">';
+   L.forEach(function(n){h+='<button class="gnm" data-nm="'+esc(n)+'"><s>'+esc(n.charAt(0).toUpperCase())+'</s>'+esc(n)+'</button>';});
+   h+='</div></div>';}
+  h+='<label class="gfield"><span>'+(L.length?"Nama baru":"Nama kamu")+'</span><input id="gnama" maxlength="40" placeholder="Contoh: Akmal Ghifary" autocomplete="off" spellcheck="false"></label>'+
+     '<button class="gpri" id="gMulai">Mulai latihan</button>'+
+     '<p class="gnote">Tersimpan di komputer ini saja, tidak dikirim ke mana pun. Mau dibawa ke komputer lain? Ada menu <b>Bawa naskah</b> di dalam.</p>';
+ }
+ g.innerHTML=h+'</div>';
+ document.body.appendChild(g);
+ var bm=document.getElementById("gMulai"),gn=document.getElementById("gnama");
+ if(bm)bm.onclick=function(){mulaiDengan(gn?gn.value:"");};
+ if(gn){gn.oninput=function(){gn.classList.remove("err");};
+  gn.onkeydown=function(e){if(e.key==="Enter"){e.preventDefault();mulaiDengan(gn.value);}};
+  setTimeout(function(){try{gn.focus();}catch(e){}},120);}
+ g.querySelectorAll(".gnm").forEach(function(b){b.onclick=function(){mulaiDengan(b.getAttribute("data-nm"));};});
+ var bp=document.getElementById("gPulih");
+ if(bp)bp.onclick=function(){tulisProfil(KODE_MASUK.n||"Santri",KODE_MASUK);bersihHash();location.reload();};
+ var bt=document.getElementById("gTolak");
+ if(bt)bt.onclick=function(){KODE_MASUK=null;bersihHash();if(SANTRI){g.parentNode.removeChild(g);}else{bikinGate();}};}
+function gantiSantri(){try{localStorage.setItem(KWHO,"");}catch(e){}bersihHash();location.reload();}
+/* ---- layar bawa naskah ---- */
+function isiBawa(){
+ var out=document.getElementById("bwOut");if(!out)return;
+ out.value=location.origin+location.pathname+"#kode="+bungkusKode();
+ var nm=document.getElementById("bwNama");if(nm)nm.textContent=SANTRI?("Naskah milik "+SANTRI):"";}
+(function(){
+ var c=document.getElementById("bwCopy"),n=document.getElementById("bwNew"),g=document.getElementById("bwGo");
+ if(c)c.onclick=function(){isiBawa();var t=document.getElementById("bwOut");t.select();
+  try{navigator.clipboard.writeText(t.value).then(function(){say("Link naskahmu tersalin, kirim ke WhatsApp-mu sendiri");},
+   function(){document.execCommand("copy");say("Link tersalin");});}catch(e){try{document.execCommand("copy");say("Link tersalin");}catch(e2){say("Salin manual dari kotak di atas");}}};
+ if(n)n.onclick=function(){isiBawa();say("Link diperbarui dengan isian terbaru");};
+ if(g)g.onclick=function(){var v=document.getElementById("bwIn").value;var d=bukaKode(v);
+  if(!d){say("Kode tidak terbaca, pastikan link tersalin utuh");return;}
+  tulisProfil(d.n||SANTRI||"Santri",d);bersihHash();location.reload();};})();
 drawer();
 isiPilihanSuara();setTimeout(isiPilihanSuara,500);setTimeout(isiPilihanSuara,1600);
 window.addEventListener("hashchange",function(){show((location.hash||"#mulai").slice(1),false);});
 show((location.hash||"#mulai").slice(1),false);
+isiBawa();
+if(!SANTRI||KODE_MASUK)bikinGate();
 })();
 </script>
 </body>
