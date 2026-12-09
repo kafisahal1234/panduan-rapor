@@ -56,7 +56,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 <style>
 #bar{position:fixed;top:0;left:0;right:0;z-index:30;background:var(--pg);border-bottom:1px solid var(--ln)}
 #bar .in{max-width:620px;margin:0 auto;display:flex;align-items:center;gap:12px;height:54px;padding:0 14px}
-#bar .ttl{flex:1;min-width:0}
+#bar .ttl{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+font:700 14px var(--ff);color:var(--ink)}
+@media(max-width:900px){#bar .ttl{display:none}}
 .ic{width:36px;height:36px;display:flex;align-items:center;justify-content:center;border-radius:12px;flex:none;
 color:var(--ink);background:var(--pg2);border:1px solid var(--ln)}
 
@@ -617,7 +619,8 @@ display:flex;align-items:center;justify-content:center;font-size:11px}
 
 <style>
 body.fx #bar,body.fx #nav .rd,body.fx #ticks,body.fx .add,body.fx .mom,
-body.fx .t9,body.fx .mk,body.fx .why,body.fx .rt,body.fx .gy em,body.fx .vs,body.fx .vtip{display:none!important}
+body.fx .t9,body.fx .mk,body.fx .why,body.fx .rt,body.fx .gy em,body.fx .vs,body.fx .vtip,
+body.fx .guru,body.fx .pilbtn,body.fx .advbtn,body.fx .apil,body.fx .aadv,body.fx .brgen{display:none!important}
 body.fx .top{display:flex!important;opacity:.75;margin-bottom:4px}
 body.fx .sl h2{display:block!important;font-size:22px;margin-top:8px;opacity:.85}
 body.fx .sec{display:block!important}
@@ -1628,6 +1631,12 @@ H+='<section class="scr" id="ppt"><article class="sl" style="--c:var(--blu)">'+
 '<div class="top"><span class="part">Baca PPT-ku</span></div>'+
 '<h2>Punya PPT? Biar aku yang baca</h2>'+
 '<p class="why">Unggah file PPT-mu di sini. Aku baca isinya, lalu kolom yang bisa kupastikan akan terisi sendiri. Sisanya kutampilkan supaya kamu tinggal salin, tidak perlu mengetik ulang.</p>'+
+'<div class="apaini" style="margin-top:18px"><div class="aih"><span class="ai1">?</span><b>Apa yang akan terjadi?</b></div>'+
+'<div class="aig"><div class="aii"><s>1</s><b>Aku buka filemu</b><u>Dibaca di komputermu sendiri. Tidak dikirim ke internet, tidak disimpan.</u></div>'+
+'<div class="aii"><s>2</s><b>Aku ambil tulisannya</b><u>Semua kalimat di tiap slide PPT-mu kukumpulkan.</u></div>'+
+'<div class="aii"><s>3</s><b>Kolom yang pasti kuisi</b><u>Nama, kelas, nilai, jumlah juz \u2014 kalau tertulis jelas di PPT-mu.</u></div>'+
+'<div class="aii"><s>4</s><b>Sisanya kamu yang pilih</b><u>Tiap kalimat kuberi tombol, tinggal pilih mau masuk kolom yang mana.</u></div></div>'+
+'<p class="aif">Tidak semua bisa kutebak. Itu wajar, tiap PPT ditulis beda-beda. Yang penting kamu tidak perlu mengetik ulang.</p></div>'+
 '<div class="cd sec pptbox"><span class="eb">Pilih filemu</span>'+
 '<p class="pptn">File tidak dikirim ke mana pun. Dibaca langsung di komputermu ini, lalu dilupakan.</p>'+
 '<label class="pptpick"><input type="file" id="pptFile" accept=".pptx"><span><s>\u2191</s>Pilih file PPT (.pptx)</span></label>'+
