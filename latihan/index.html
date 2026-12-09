@@ -762,6 +762,36 @@ background:linear-gradient(135deg,var(--lav),var(--blu));color:#fff;font:800 16p
 .dwho em{display:block;font-style:normal;font:600 10.5px var(--ff);color:var(--mut);margin-top:1px}
 .dwho button{border:1px solid var(--ln2);border-radius:999px;padding:6px 11px;font:800 11px var(--ff);color:var(--ink);background:var(--pg2)}
 .dwho button:hover{background:var(--lav);border-color:var(--lav);color:#fff}
+.pstat{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0 16px}
+.pst{background:var(--pg2);border:1.5px solid var(--ln);border-radius:16px;padding:13px 15px}
+.pst b{display:block;font:800 28px var(--fh);line-height:1;color:var(--mut)}
+.pst span{font:700 11px var(--ff);color:var(--mut)}
+.pst.on{border-color:var(--tea);background:rgba(47,191,155,.12)}
+.pst.on b{color:var(--tea)}
+.pst.md{border-color:var(--ylw);background:rgba(245,166,35,.1)}
+.pst.md b{color:var(--ylw)}
+.ptab{border:1.5px solid var(--ln);border-radius:16px;overflow:hidden;background:var(--pg2)}
+.pth,.ptr{display:grid;grid-template-columns:minmax(0,1.5fr) 1.2fr .7fr .7fr 1fr;gap:10px;align-items:center;padding:11px 14px}
+.pth{background:rgba(255,255,255,.04);border-bottom:1.5px solid var(--ln)}
+.pth span{font:800 9.5px var(--ff);letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+.ptr{border-bottom:1px dashed var(--ln)}
+.ptab .ptr:last-child{border-bottom:0}
+.ptr .pn{font:700 13.5px var(--ff);color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ptr .pst2{display:inline-flex;align-items:center;gap:7px;font:700 12px var(--ff);color:var(--mut)}
+.ptr .pst2 i{width:9px;height:9px;border-radius:50%;background:var(--ln2);flex:none}
+.ptr.on .pst2{color:var(--tea)}
+.ptr.on .pst2 i{background:var(--tea);box-shadow:0 0 0 4px rgba(47,191,155,.2);animation:pl 1.9s ease-in-out infinite}
+.ptr.md .pst2{color:var(--ylw)}
+.ptr.md .pst2 i{background:var(--ylw)}
+.ptr .pm{font:800 12.5px var(--ff);color:var(--mut)}
+.ptr .pw{font:600 11.8px var(--ff);color:var(--mut);text-align:right}
+.pfoot{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:14px}
+.pfoot .bwn{margin:0}
+@media(max-width:760px){.pth{display:none}
+.ptr{grid-template-columns:1fr auto;gap:5px 10px;padding:12px 14px}
+.ptr .pn{grid-column:1}.ptr .pst2{grid-column:2;justify-self:end}
+.ptr .pm{grid-column:1}.ptr .pm:nth-of-type(4){grid-column:1}
+.ptr .pw{grid-column:2;text-align:right}}
 .pptbox .pptn{margin:6px 0 0;font:600 12.3px/1.6 var(--ff);color:var(--mut)}
 .pptpick{display:inline-block;margin-top:13px;cursor:pointer}
 .pptpick input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
@@ -1659,6 +1689,12 @@ H+='<section class="scr" id="tanya"><article class="sl" style="--c:var(--tea)">'
 H+='<section class="scr" id="ceklis"><article class="sl" style="--c:var(--cor)">'+
 '<div class="top"><span class="part">Persiapan</span></div><h2>Checklist sebelum hari H</h2><div id="cl"></div>'+
 '<p style="margin-top:22px;font-family:Literata,serif;font-size:14.5px;line-height:1.6;color:var(--mut);text-align:center">Bukan sekadar membawa rapor, tetapi membawa kesadaran: siapa aku, apa yang harus kuperbaiki, dan ke mana aku bertumbuh.</p></article></section>';
+H+='<section class="scr" id="pantau"><article class="sl" style="--c:var(--cor)">'+
+'<div class="top"><span class="part">Khusus musyrif</span></div>'+
+'<h2>Pantauan latihan santri</h2>'+
+'<p class="why">Siapa yang sedang latihan sekarang, siapa yang sudah off, dan sampai mana kemajuan tiap santri. Halaman ini tidak muncul di menu santri.</p>'+
+'<div id="pantauIsi"></div>'+
+'</article></section>';
 H+='<section class="scr" id="ppt"><article class="sl" style="--c:var(--blu)">'+
 '<div class="top"><span class="part">Baca PPT-ku</span></div>'+
 '<h2>Punya PPT? Biar aku yang baca</h2>'+
@@ -1745,13 +1781,13 @@ CHK.forEach(function(c,i){var b=document.createElement("button");b.className="ch
  b.onclick=function(){S.chk[i]=!S.chk[i];save();d();stats();};d();cl.appendChild(b);});
 
 var ORDER=["mulai"];SL.forEach(function(s){ORDER.push("s"+s.n);});
-ORDER.push("misi","panduan","ppt","selesai","kumpul","video","kilat","lencana","contoh","tips","tanya","ceklis","isian","bawa");
+ORDER.push("misi","panduan","ppt","pantau","selesai","kumpul","video","kilat","lencana","contoh","tips","tanya","ceklis","isian","bawa");
 var SIC={
  1:["\uD83E\uDD32","Salam"],2:["\uD83D\uDCCA","Nilai"],3:["\uD83D\uDCD6","Hafalan"],
  4:["\uD83D\uDD4C","Ibadah"],5:["\uD83C\uDF31","Adab"],6:["\uD83D\uDCA1","Skill"],
  7:["\uD83E\uDDED","Refleksi"],8:["\uD83C\uDFC6","Syukur"],9:["\uD83C\uDFAF","Target"],
  10:["\uD83E\uDD1D","Penutup"]};
-var NAMES={mulai:"Mulai",ppt:"Baca PPT-ku, isi kolom otomatis",panduan:"Bingung? Penjelasan semua tombol",misi:"Misi latihan, jalan menuju hari Sabtu",isian:"Isian saya, semua kolom naskah",bawa:"Bawa naskah ke komputer lain",selesai:"Latihan selesai",kumpul:"Kumpulkan PPT ke Drive",video:"Cara presentasi, ada videonya",kilat:"Latihan kilat",lencana:"Lencana kamu",contoh:"Contoh slide jadi",tips:"Tips tampil percaya diri",
+var NAMES={mulai:"Mulai",pantau:"Pantauan latihan santri",ppt:"Baca PPT-ku, isi kolom otomatis",panduan:"Bingung? Penjelasan semua tombol",misi:"Misi latihan, jalan menuju hari Sabtu",isian:"Isian saya, semua kolom naskah",bawa:"Bawa naskah ke komputer lain",selesai:"Latihan selesai",kumpul:"Kumpulkan PPT ke Drive",video:"Cara presentasi, ada videonya",kilat:"Latihan kilat",lencana:"Lencana kamu",contoh:"Contoh slide jadi",tips:"Tips tampil percaya diri",
  tanya:"Jika orang tua bertanya",ceklis:"Checklist sebelum hari H"};
 SL.forEach(function(s){NAMES["s"+s.n]=s.n+". "+s.t;});
 var SN={};SL.forEach(function(s){SN["s"+s.n]=s;});
@@ -1804,6 +1840,11 @@ function show(id,push){
  if(cur==="bawa")isiBawa();
  if(cur==="isian")gambarIsian();
  if(cur==="misi"){gambarMisi();paintMiCd();}
+ if(cur==="pantau"){gambarPantau();
+  if(PANTAU_IV)clearInterval(PANTAU_IV);
+  PANTAU_IV=setInterval(function(){
+   if((location.hash||"").slice(1)==="pantau"&&lsGet("pantau-buka")==="1"&&pantauURL())gambarPantau();
+   else{clearInterval(PANTAU_IV);PANTAU_IV=0;}},30000);}
  if(/^s\d+$/.test(cur)){gambarGuru();
   if(INTERAKSI&&bacakanOtomatis())setTimeout(function(){
    var bx=document.querySelector("#"+cur+" .guru");if(bx)ucapGuru(bx);},260);}
@@ -2293,6 +2334,110 @@ var TEKSGURU={
  baca:["Sekarang giliranmu.","Tekan tombolnya, terus baca keras. Target slide ini {d}. Jangan dibisikkan ya, keluarkan suaranya. Salah tidak apa-apa, ini masih latihan."],
  ok:["Sedikit lagi.","Coba sekali lagi tanpa lihat layar. Kalau sudah bisa, tandai lancar. Kalau belum, ulang saja \u2014 tidak ada yang buru-buru."],
  beres:["Slide ini beres.","Empat misi selesai, rapi. Lanjut slide berikutnya, atau ulang lagi kalau mau lebih halus."]};
+/* ---- pantauan musyrif: kirim kabar ke Google Sheet ---- */
+var PANTAU_URL_TETAP="";            /* diisi Claude setelah Ustaz kirim link Apps Script */
+var PANTAU_KODE="muawanah";
+function pantauURL(){return lsGet("pantau-url")||PANTAU_URL_TETAP||"";}
+function jumlahIsi(){var n=0;KEYS.forEach(function(k){if((S.isi[k]||"").trim())n++;});return n;}
+function kirimKabar(){
+ var u=pantauURL();if(!u||!SANTRI)return;
+ var body=JSON.stringify({k:PANTAU_KODE,n:SANTRI,m:misiTotal(),s:slideAktif(),i:jumlahIsi()});
+ try{fetch(u,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:body});}catch(e){}}
+setTimeout(kirimKabar,2500);
+setInterval(kirimKabar,60000);
+document.addEventListener("visibilitychange",function(){if(!document.hidden)kirimKabar();});
+function ambilPantau(cb){
+ var u=pantauURL();if(!u){cb(null);return;}
+ var f="jp"+Date.now()+Math.floor(Math.random()*999);
+ var sc=document.createElement("script");
+ var selesai=false;
+ window[f]=function(d){selesai=true;bersih();cb(d);};
+ function bersih(){try{delete window[f];}catch(e){window[f]=undefined;}
+  if(sc.parentNode)sc.parentNode.removeChild(sc);}
+ sc.onerror=function(){if(!selesai){bersih();cb(null);}};
+ sc.src=u+(u.indexOf("?")>-1?"&":"?")+"k="+encodeURIComponent(PANTAU_KODE)+"&callback="+f;
+ document.body.appendChild(sc);
+ setTimeout(function(){if(!selesai){bersih();cb(null);}},12000);}
+function lamanya(ms){
+ if(ms<60000)return "baru saja";
+ var m=Math.floor(ms/60000);if(m<60)return m+" menit lalu";
+ var j=Math.floor(m/60);if(j<24)return j+" jam lalu";
+ return Math.floor(j/24)+" hari lalu";}
+var PANTAU_IV=0;
+function gambarPantau(){
+ var box=document.getElementById("pantauIsi");if(!box)return;
+ if(!pantauURL()){box.innerHTML=panduanPantau();return;}
+ if(lsGet("pantau-buka")!=="1"){box.innerHTML=kunciPantau();return;}
+ box.innerHTML='<p class="bwn">Sedang mengambil data…</p>';
+ ambilPantau(function(d){
+  if(!d||!d.ok){box.innerHTML='<div class="cd sec"><span class="eb">Tidak bisa mengambil data</span>'+
+   '<p class="bwn">Link atau kata sandinya belum cocok, atau Apps Script belum di-deploy sebagai <b>Anyone</b>. '+
+   'Periksa lagi langkahnya, lalu muat ulang halaman ini.</p>'+
+   '<button class="bwb" data-pantau-reset="1">Ganti link pantauan</button></div>';return;}
+  var now=d.now||Date.now(),L=(d.list||[]).slice();
+  L.sort(function(x,y){return (y.t||0)-(x.t||0);});
+  var aktif=0,baru=0;
+  L.forEach(function(x){var sel=now-(x.t||0);if(sel<180000)aktif++;else if(sel<1800000)baru++;});
+  var h='<div class="pstat"><div class="pst on"><b>'+aktif+'</b><span>sedang latihan</span></div>'+
+   '<div class="pst md"><b>'+baru+'</b><span>baru saja off</span></div>'+
+   '<div class="pst"><b>'+L.length+'</b><span>pernah masuk</span></div></div>';
+  if(!L.length){h+='<p class="bwn">Belum ada satu pun santri yang membuka website ini.</p>';}
+  else{
+   h+='<div class="ptab"><div class="pth"><span>Nama</span><span>Status</span><span>Misi</span><span>Isian</span><span>Terakhir</span></div>';
+   L.forEach(function(x){
+    var sel=now-(x.t||0),st,cl;
+    if(sel<180000){st="Sedang latihan";cl="on";}
+    else if(sel<1800000){st="Baru saja off";cl="md";}
+    else{st="Off";cl="";}
+    h+='<div class="ptr '+cl+'"><span class="pn">'+esc(x.n)+'</span>'+
+       '<span class="pst2"><i></i>'+st+'</span>'+
+       '<span class="pm">'+(x.m||0)+'/40</span>'+
+       '<span class="pm">'+(x.i||0)+'/60</span>'+
+       '<span class="pw">'+lamanya(sel)+'</span></div>';});
+   h+='</div>';}
+  h+='<div class="pfoot"><button class="bwb" data-pantau-refresh="1">Segarkan sekarang</button>'+
+     '<button class="bwb" data-pantau-reset="1">Ganti link</button>'+
+     '<span class="bwn">Menyegarkan sendiri tiap 30 detik.</span></div>';
+  box.innerHTML=h;});}
+function kunciPantau(){
+ return '<div class="cd sec"><span class="eb">Halaman khusus musyrif</span>'+
+ '<p class="bwn">Masukkan kata sandi pantauan untuk melihat daftar santri.</p>'+
+ '<input id="pKunci" class="bwta" style="font:700 15px var(--ff)" type="password" placeholder="Kata sandi">'+
+ '<div class="bwrow"><button class="bwb pri" data-pantau-masuk="1">Masuk</button></div></div>';}
+function panduanPantau(){
+ return '<div class="apaini"><div class="aih"><span class="ai1">!</span><b>Belum disiapkan</b></div>'+
+ '<p>Pantauan ini butuh satu penampungan di Google Sheet milik Ustaz. Sekali disiapkan, jalan sendiri selamanya.</p></div>'+
+ '<div class="pg" style="margin-top:14px"><div class="pgh"><s>1</s><b>Buat Sheet dan tempel kodenya</b></div><div class="pgb">'+
+ '<div class="pr"><span class="prn">Buka sheet.new</span><span class="prd">Beri nama bebas, misalnya Pantauan Latihan Rapor.</span></div>'+
+ '<div class="pr"><span class="prn">Menu Ekstensi, lalu Apps Script</span><span class="prd">Hapus semua kode contoh yang muncul di sana.</span></div>'+
+ '<div class="pr"><span class="prn">Tempel kode dari Claude</span><span class="prd">Kode lengkapnya Claude kirim sebagai file terpisah di percakapan.</span></div>'+
+ '<div class="pr"><span class="prn">Simpan</span><span class="prd">Tekan ikon disket, atau Ctrl dan S.</span></div>'+
+ '</div></div>'+
+ '<div class="pg"><div class="pgh"><s>2</s><b>Deploy jadi Web App</b></div><div class="pgb">'+
+ '<div class="pr"><span class="prn">Tombol Deploy, pilih New deployment</span><span class="prd">Ada di pojok kanan atas.</span></div>'+
+ '<div class="pr"><span class="prn">Pilih jenis Web app</span><span class="prd">Klik ikon gerigi di sebelah Select type, pilih Web app.</span></div>'+
+ '<div class="pr"><span class="prn">Execute as: Me</span><span class="prd">Who has access: <b>Anyone</b>. Ini wajib, kalau tidak komputer santri tidak bisa mengirim.</span></div>'+
+ '<div class="pr"><span class="prn">Deploy, lalu izinkan</span><span class="prd">Google akan minta izin. Pilih akun Ustaz, lalu Advanced, lalu Go to project.</span></div>'+
+ '<div class="pr"><span class="prn">Salin Web app URL</span><span class="prd">Bentuknya https://script.google.com/macros/s/..../exec</span></div>'+
+ '</div></div>'+
+ '<div class="cd sec"><span class="eb">3. Tempel linknya di sini</span>'+
+ '<p class="bwn">Untuk mencoba dulu di komputer ini. Kalau sudah jalan, kirim linknya ke Claude supaya dipasang permanen untuk semua santri.</p>'+
+ '<input id="pUrl" class="bwta" placeholder="https://script.google.com/macros/s/..../exec">'+
+ '<div class="bwrow"><button class="bwb pri" data-pantau-simpan="1">Simpan dan coba</button></div></div>';}
+document.addEventListener("click",function(e){
+ var b=e.target.closest&&e.target.closest("[data-pantau-simpan],[data-pantau-masuk],[data-pantau-reset],[data-pantau-refresh]");
+ if(!b)return;
+ if(b.hasAttribute("data-pantau-simpan")){
+  var v=(document.getElementById("pUrl")||{}).value||"";
+  v=v.trim();
+  if(!/^https:\/\/script\.google\.com\//.test(v)){say("Linknya harus diawali https://script.google.com/");return;}
+  lsSet("pantau-url",v);lsSet("pantau-buka","1");say("Tersimpan. Mencoba mengambil data…");gambarPantau();return;}
+ if(b.hasAttribute("data-pantau-masuk")){
+  var k=(document.getElementById("pKunci")||{}).value||"";
+  if(k.trim()!==PANTAU_KODE){say("Kata sandi belum cocok");return;}
+  lsSet("pantau-buka","1");gambarPantau();return;}
+ if(b.hasAttribute("data-pantau-reset")){lsSet("pantau-url","");lsSet("pantau-buka","0");gambarPantau();return;}
+ if(b.hasAttribute("data-pantau-refresh")){gambarPantau();}});
 var KSUARA="kaafi-bacakan";var INTERAKSI=false;
 document.addEventListener("click",function(){INTERAKSI=true;},true);
 document.addEventListener("keydown",function(){INTERAKSI=true;},true);
