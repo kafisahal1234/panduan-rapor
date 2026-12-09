@@ -17,6 +17,8 @@ html[data-t="d"]{--pg:#070E18;--pg2:#101B29;--ink:#E8EFF6;--mut:#8699AD;--ln:#1B
 --cd:#101B29;--cdx:#E8EFF6;--sel:#3A2E14;--sh:0 4px 0 rgba(0,0,0,.5)}
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
+html{scroll-padding-top:112px}
+.scr{scroll-margin-top:112px}
 body{background:var(--pg);color:var(--ink);font:400 16px/1.55 var(--ff);
 -webkit-text-size-adjust:100%;overflow-x:hidden;-webkit-font-smoothing:antialiased}
 h1,h2{font-family:var(--fh);font-weight:800;margin:0;line-height:1.16;letter-spacing:-.01em}
@@ -71,9 +73,9 @@ border-radius:999px;padding:9px 13px;flex:none}
 </div></header>
 
 <style>
-main{max-width:620px;margin:0 auto;padding:62px 16px 96px;position:relative}
-.scr{display:none}.scr.on{display:block;animation:fi .22s ease-out}
-@keyframes fi{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+main{max-width:620px;margin:0 auto;padding:70px 16px 96px;position:relative}
+.scr{display:none}.scr.on{display:block;animation:fi .18s ease-out}
+@keyframes fi{from{opacity:0}to{opacity:1}}
 .blob{position:absolute;border-radius:50%;pointer-events:none;z-index:0}
 .dots{position:absolute;z-index:0;color:var(--ylw);font:700 13px/1.5 monospace;letter-spacing:5px;opacity:.5;pointer-events:none}
 /* cover */
@@ -164,10 +166,13 @@ background:var(--ylw);color:var(--on);border-radius:16px;padding:17px 18px 17px 
 .sl{position:relative;z-index:1;padding-top:16px}
 .part{display:inline-block;background:var(--c);color:var(--on);border-radius:999px;padding:6px 13px;
 font:700 9.5px/1 var(--ff);letter-spacing:.14em;text-transform:uppercase}
-.top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.sno{font:700 11px var(--ff);letter-spacing:.1em;text-transform:uppercase;color:var(--mut);
+padding-left:12px;border-left:1px solid var(--ln)}
+.top .dur{margin-left:auto}
 .top .dur{font:700 11px var(--ff);color:var(--mut);flex:none}
-.sl h2{font-size:25px;margin:12px 0 0;letter-spacing:-.028em}
-.why{margin:9px 0 0;font-size:14.5px;line-height:1.55;color:var(--mut);max-width:58ch;border-left:3px solid var(--c);padding-left:12px}
+.sl h2{font-size:26px;margin:14px 0 0;letter-spacing:-.03em;text-wrap:balance}
+.why{margin:10px 0 0;font-size:14.5px;line-height:1.6;color:var(--mut);max-width:62ch;border-left:3px solid var(--c);padding-left:13px}
 .gy{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin-top:16px}
 .gy button{border:1.5px solid var(--ln);border-radius:999px;padding:8px 14px;font:700 12.5px var(--ff);color:var(--mut)}
 .gy button.on{background:var(--gc);border-color:var(--gc);color:var(--on)}
@@ -178,6 +183,10 @@ font:700 9.5px/1 var(--ff);letter-spacing:.14em;text-transform:uppercase}
 .say{font-family:Literata,Georgia,serif;font-size:19.5px;line-height:1.68;margin:9px 0 0;letter-spacing:-.004em}
 .sec{background:transparent;border:1px dashed var(--ln);box-shadow:none;color:var(--ink)}
 .sec .say{font-size:15.5px;line-height:1.62;color:var(--mut)}
+.arb{font-size:24px;line-height:2;text-align:center;color:var(--cdx);margin:10px 0 0;
+padding:12px 10px;background:var(--sel);border-radius:12px}
+.arx{margin:7px 0 0;font-size:12.5px;line-height:1.5;color:#6A5A3A;text-align:center;font-style:italic}
+html[data-t="d"] .arx{color:var(--mut)}
 .sec .eb{color:var(--mut);filter:none}
 .isi{display:inline;padding:0 2px;border-radius:3px;background:var(--sel);color:#8A5A00;font-weight:600;
 box-shadow:inset 0 -2px 0 var(--ylw);outline:none;cursor:text}
@@ -421,7 +430,7 @@ animation:pl 1.9s ease-in-out infinite}
  #drap .vl{display:none}
  #drap .pn{width:296px;max-width:none;border-right:1px solid var(--ln);padding:70px 14px 20px}
  #bar .in{max-width:none;padding-left:312px;height:58px}
- main{max-width:none;padding:76px 44px 104px 348px}
+ main{max-width:none;padding:88px 44px 104px 348px}
  #nav .in{max-width:none;padding-left:340px}
  .sl{max-width:1240px}
  .sl h2{font-size:34px}
@@ -512,11 +521,10 @@ var P={r:["Bagian 1 · Rapor","var(--ylw)"],j:["Bagian 2 · Perjalanan","var(--t
  f:["Bagian 3 · Refleksi","var(--cor)"],t:["Bagian 4 · Target","var(--lav)"],o:["Pembuka","var(--ylw)"]};
 
 var SL=[
-{n:1,p:"o",why:"Lima belas detik pertama menentukan suasana. Di sini Ayah dan Bunda menilai kesiapanmu, belum isinya.",t:"Pembuka dan salam",d:"30 detik",sec:30,asli:true,
- en:"Mom &amp; dad, today i would like to present what i have learnt for this semester. The title of my presentation is ("+B("judul","judul presentasimu")+"). Its aim is to show my progress, challanges, and future plan.",
- id:"Ayah dan Bunda, hari ini saya ingin mempresentasikan apa yang telah saya pelajari semester ini. Judul presentasi saya adalah ("+B("judul","judul presentasimu")+"). Tujuannya menunjukkan kemajuan, tantangan, dan rencana saya ke depan.",
- add:"Buka dengan salam, &ldquo;Assalamu&rsquo;alaikum warahmatullahi wabarakatuh.&rdquo;",
- imp:["Kalau gugup, akui saja: \"Mohon maaf kalau nanti saya gugup, ini pertama kalinya saya presentasi di depan Ayah dan Bunda.\"","Sebut nama lengkap dan kelasmu setelah salam, supaya terdengar resmi."],
+{n:1,p:"o",why:"Lima belas detik pertama menentukan suasana. Di sini Ayah dan Bunda menilai kesiapanmu, belum isinya.",t:"Pembuka dan salam",d:"45 detik",sec:45,asli:true,
+ en:"Assalamu&rsquo;alaikum warahmatullahi wabarakatuh. Alhamdulillahi rabbil &lsquo;alamin, wash-shalatu wassalamu &lsquo;ala asyrafil anbiya&rsquo;i wal mursalin, wa &lsquo;ala alihi wa shahbihi ajma&rsquo;in. Amma ba&rsquo;du. Let me introduce myself. My name is "+B("nama","namamu")+". I am "+B("umur","berapa")+" years old. I am in "+B("kelas","tujuh / delapan / sembilan")+" grade. Today, I want to present about my journal in this semester.",
+ ar:["\u0627\u0644\u0652\u062D\u064E\u0645\u0652\u062F\u064F \u0644\u0650\u0644\u0651\u064E\u0647\u0650 \u0631\u064E\u0628\u0651\u0650 \u0627\u0644\u0652\u0639\u064E\u0627\u0644\u064E\u0645\u0650\u064A\u0646\u064E","Segala puji bagi Allah, Tuhan semesta alam. Dibaca pelan di awal, sebelum masuk bahasa Inggris."],
+ add:"Kalau diminta lebih panjang, tambahkan sesudah amma ba&rsquo;du: &ldquo;First of all, let us thank Allah for all His blessings.&rdquo;",
  br:["Mari saya mulai dari hasil belajar saya.","Let me start with my learning results."]},
 {n:2,p:"r",why:"Tujuannya bukan pamer nilai, tetapi menunjukkan kamu paham kekuatan dan kekuranganmu sendiri.",t:"Ringkasan rapor",d:"1 menit",sec:60,asli:true,
  en:"I got "+B("nf","nilai")+" for Fiqih, "+B("ni","nilai")+" for IT, "+B("ne","nilai")+" for english, and "+B("nk","nilai")+" for pendidikan karakter. Alhamdulillah most of them is good, but i must improve for "+B("mapel","mata pelajaran")+".",
@@ -572,10 +580,12 @@ var SL=[
   ["Adab",B("t9g","isi"),B("t9h","isi"),"Evaluasi diri, minta masukan"],
   ["IT, English",B("t9i","isi"),B("t9j","isi"),"Latihan, selesaikan proyek"]],
  br:["Semua target ini hanya berjalan dengan komitmen saya dan doa Ayah dan Bunda.","These targets only work with my commitment and your prayers, Mom and Dad."]},
-{n:10,p:"t",why:"Penutup. Setelah ini giliran Ayah dan Bunda bicara, dan tugasmu mendengarkan.",t:"Komitmen dan dialog bersama orang tua",d:"1 menit, lalu dialog",sec:60,
- id:"Ayah, Bunda, saya ingin menjadi anak yang lebih baik, terutama dalam hal "+B("baik","bidangnya")+". Untuk itu saya mohon dukungan Ayah dan Bunda, berupa "+B("dukung","dukungannya")+". Saya berjanji menjalankan apa yang sudah saya sampaikan tadi, dan saya siap ditanya kapan saja. Mohon doa dan bimbingannya. Sekarang giliran saya mendengar. Bagaimana tanggapan dan masukan Ayah dan Bunda untuk saya? Terima kasih atas waktunya. Wassalamu&rsquo;alaikum warahmatullahi wabarakatuh.",
- en:"Mom, Dad, I want to become a better child, especially in "+B("baikE","area")+". For that I ask for your support, in the form of "+B("dukungE","support")+". I promise to carry out what I have shared, and I am ready to be asked about it any time. Please keep praying for me and guiding me. Now it is my turn to listen. What are your thoughts and advice for me? Thank you for your time. Wassalamu&rsquo;alaikum warahmatullahi wabarakatuh.",
- imp:["Setelah bertanya, benar-benar diam. Jangan mengisi keheningan dengan kalimat tambahan.","Kalau Ayah atau Bunda terharu, beri waktu. Tidak perlu buru-buru melanjutkan."]}
+{n:10,p:"t",why:"Penutup. Setelah ini giliran Ayah dan Bunda bicara, dan tugasmu mendengarkan.",t:"Komitmen, harapan, dan penutup",d:"1 menit, lalu dialog",sec:60,asli:true,
+ en:"That&rsquo;s all about my journal in this semester. Thank you for always supporting and praying for me, Mom and Dad. I will try my best in the next semester. Thank you for your attention. The last I say, wassalamu&rsquo;alaikum warahmatullahi wabarakatuh.",
+ ar:["\u0631\u064E\u0628\u0651\u0650 \u0632\u0650\u062F\u0652\u0646\u0650\u064A \u0639\u0650\u0644\u0652\u0645\u064B\u0627","Ya Tuhanku, tambahkanlah ilmu kepadaku. (QS. Thaha: 114) Boleh dibaca sebelum salam penutup."],
+ add:"Sebelum salam, boleh tambahkan satu permintaan: &ldquo;Please keep praying for me, so I can be a better son.&rdquo;",
+ mom:"Setelah salam, jangan langsung duduk. Diam sebentar, tatap Ayah dan Bunda, dan beri mereka ruang untuk bicara. Kalau mereka terharu, tunggu. Keheningan di sini bukan canggung, itu bagian dari adab."}
+
 ];
 
 var GAL={a:{nm:"Gaya berwarna",sub:"Deck Dava Edo Saputra, kelas 9B. Ungu tua, kuning, koral, dan mint. Cocok kalau kamu ingin tampil ceria dan banyak kartu kecil.",
@@ -602,9 +612,9 @@ var GAL={a:{nm:"Gaya berwarna",sub:"Deck Dava Edo Saputra, kelas 9B. Ungu tua, k
   "Komitmen dan dialog: dua kartu komitmen dan harapan, lalu sesi dialog."]}};
 
 var NAS={
- 1:{a:"Bismillah. Assalamu'alaikum warahmatullahi wabarakatuh. Ayah, Bunda, alhamdulillah hari ini saya diberi kesempatan menyampaikan hasil belajar saya selama satu semester. Judulnya "+B("judul","judul presentasimu")+". Semoga yang saya sampaikan ini menjadi amanah yang saya jaga, bukan sekadar laporan.",
-  f:"Assalamu'alaikum warahmatullahi wabarakatuh. Ayah, Bunda, pada kesempatan ini saya akan menyampaikan laporan hasil belajar saya selama satu semester. Judul presentasi saya "+B("judul","judul presentasimu")+". Ada tiga hal yang akan saya sampaikan: kemajuan, tantangan, dan rencana saya ke depan.",
-  s:"Assalamu'alaikum, Yah, Bun. Hari ini giliran saya yang cerita, bukan ustaz. Judulnya "+B("judul","judul presentasimu")+". Saya mau cerita apa yang sudah berubah dari saya, apa yang masih susah, dan apa rencana saya nanti."},
+ 1:{a:"Assalamu&rsquo;alaikum warahmatullahi wabarakatuh. Alhamdulillahi rabbil &lsquo;alamin, segala puji bagi Allah yang masih memberi saya kesempatan belajar sampai hari ini. Ayah, Bunda, perkenalkan, nama saya "+B("nama","namamu")+", umur "+B("umur","berapa")+" tahun, kelas "+B("kelas","tujuh / delapan / sembilan")+". Hari ini saya ingin menyampaikan perjalanan belajar saya selama satu semester.",
+  f:"Assalamu&rsquo;alaikum warahmatullahi wabarakatuh. Ayah, Bunda, perkenalkan, nama saya "+B("nama","namamu")+", umur "+B("umur","berapa")+" tahun, kelas "+B("kelas","tujuh / delapan / sembilan")+". Pada kesempatan ini saya akan menyampaikan laporan perjalanan belajar saya selama satu semester, meliputi kemajuan, tantangan, dan rencana ke depan.",
+  s:"Assalamu&rsquo;alaikum, Yah, Bun. Kenalin lagi ya, nama saya "+B("nama","namamu")+", umur "+B("umur","berapa")+" tahun, kelas "+B("kelas","tujuh / delapan / sembilan")+". Hari ini giliran saya yang cerita, bukan ustaz. Saya mau cerita perjalanan belajar saya satu semester ini."},
  2:{a:"Alhamdulillah, hasil belajar saya semester ini sebagian besar baik. Fiqih "+B("nf","nilai")+", IT "+B("ni","nilai")+", Bahasa Inggris "+B("ne","nilai")+", dan Pendidikan Karakter "+B("nk","nilai")+". Semuanya nikmat yang saya syukuri. Tetapi saya belum boleh berpuas diri, karena "+B("mapel","mata pelajaran")+" masih perlu saya perbaiki.",
   f:"Berikut hasil belajar saya semester ini. Fiqih "+B("nf","nilai")+", IT "+B("ni","nilai")+", Bahasa Inggris "+B("ne","nilai")+", dan Pendidikan Karakter "+B("nk","nilai")+". Sebagian besar sudah memenuhi target. Satu mata pelajaran yang masih perlu saya perbaiki adalah "+B("mapel","mata pelajaran")+".",
   s:"Nilai saya semester ini begini, Yah, Bun. Fiqih "+B("nf","nilai")+", IT "+B("ni","nilai")+", Bahasa Inggris "+B("ne","nilai")+", Pendidikan Karakter "+B("nk","nilai")+". Alhamdulillah sebagian besar aman. Tapi jujur, "+B("mapel","mata pelajaran")+" masih kurang, dan saya sadar itu."},
@@ -629,9 +639,9 @@ var NAS={
  9:{a:"Saya tidak ingin berhenti di penyesalan. Insya Allah semester depan saya menargetkan "+B("target","targetmu")+". Saya tidak mau muluk-muluk, cukup naik satu anak tangga setiap hari, caranya dengan "+B("langkah","langkah harian")+". Setiap pekan saya akan muhasabah bersama "+B("teman","siapa")+", dan kalau saya mentok, saya akan meminta bantuan "+B("bantu","siapa")+". Mohon doanya agar saya diberi istiqamah.",
   f:"Rencana saya untuk semester depan adalah sebagai berikut. Target utama saya "+B("target","targetmu")+". Langkah harian yang akan saya tempuh adalah "+B("langkah","langkah harian")+". Evaluasi mingguan akan saya lakukan bersama "+B("teman","siapa")+". Apabila menemui kesulitan, saya akan meminta bantuan kepada "+B("bantu","siapa")+".",
   s:"Saya tidak mau berhenti di penyesalan. Semester depan target saya "+B("target","targetmu")+". Tidak usah muluk-muluk, yang penting naik satu anak tangga tiap hari, caranya dengan "+B("langkah","langkah harian")+". Tiap pekan saya mau evaluasi bareng "+B("teman","siapa")+", dan kalau mentok saya minta bantuan "+B("bantu","siapa")+". Target ini saya tulis biar bisa ditagih."},
- 10:{a:"Ayah, Bunda, saya ingin menjadi anak yang lebih baik, terutama dalam hal "+B("baik","bidangnya")+". Untuk itu saya mohon dukungan Ayah dan Bunda, berupa "+B("dukung","dukungannya")+". Saya berjanji menjalankan apa yang sudah saya sampaikan tadi, dan saya siap ditanya kapan saja. Mohon doa dan ridha Ayah dan Bunda, karena ridha Allah ada pada ridha orang tua. Sekarang giliran saya mendengar. Bagaimana tanggapan dan masukan Ayah dan Bunda untuk saya? Wassalamu'alaikum warahmatullahi wabarakatuh.",
-  f:"Demikian yang dapat saya sampaikan. Saya berkomitmen untuk menjadi lebih baik, terutama dalam hal "+B("baik","bidangnya")+". Dukungan yang saya harapkan dari Ayah dan Bunda adalah "+B("dukung","dukungannya")+". Saya siap menerima pertanyaan maupun evaluasi atas apa yang sudah saya sampaikan. Selanjutnya saya persilakan Ayah dan Bunda memberikan tanggapan. Terima kasih atas waktunya. Wassalamu'alaikum warahmatullahi wabarakatuh.",
-  s:"Yah, Bun, saya mau jadi anak yang lebih baik, terutama soal "+B("baik","bidangnya")+". Makanya saya minta tolong dukungannya, yaitu "+B("dukung","dukungannya")+". Saya janji menjalankan apa yang tadi saya sampaikan, dan silakan ditagih kapan saja. Sekarang gantian, saya mau dengar. Menurut Ayah dan Bunda, bagaimana? Terima kasih ya. Wassalamu'alaikum warahmatullahi wabarakatuh."},
+ 10:{a:"Demikian perjalanan saya semester ini. Terima kasih, Ayah dan Bunda, yang tidak pernah berhenti mendukung dan mendoakan saya. Insya Allah semester depan saya akan berusaha lebih baik lagi. Mohon doa dan ridhanya, karena ridha Allah ada pada ridha orang tua. Sekarang giliran saya mendengar, bagaimana tanggapan Ayah dan Bunda? Terima kasih atas perhatiannya. Wassalamu&rsquo;alaikum warahmatullahi wabarakatuh.",
+  f:"Demikian laporan perjalanan belajar saya pada semester ini. Terima kasih kepada Ayah dan Bunda atas dukungan dan doa yang tidak pernah putus. Pada semester depan saya akan berusaha lebih baik lagi. Selanjutnya saya persilakan Ayah dan Bunda memberikan tanggapan. Terima kasih atas perhatiannya. Wassalamu&rsquo;alaikum warahmatullahi wabarakatuh.",
+  s:"Segitu dulu cerita saya semester ini, Yah, Bun. Terima kasih sudah selalu mendukung dan mendoakan saya. Semester depan saya mau berusaha lebih baik lagi. Sekarang gantian, saya mau dengar tanggapan Ayah dan Bunda. Terima kasih ya. Wassalamu&rsquo;alaikum warahmatullahi wabarakatuh."},
 };
 var GAYA={a:{n:"Santun agamis",c:"var(--tea)",k:"Banyak syukur dan doa. Paling pas untuk suasana pondok."},
  f:{n:"Formal",c:"var(--blu)",k:"Rapi dan lugas seperti laporan resmi. Pas kalau orang tua suka langsung ke inti."},
@@ -717,12 +727,14 @@ function gayaBar(n){
 function card(s){
  var pt=P[s.p];
  var h='<article class="sl" style="--c:'+pt[1]+'">'+
- '<div class="top"><span class="part">'+pt[0]+'</span><span class="dur" data-tm="'+s.n+'">'+s.d+'</span></div>'+
+ '<div class="top"><span class="part">'+pt[0]+'</span><span class="sno">Slide '+s.n+' dari 10</span><span class="dur" data-tm="'+s.n+'">'+s.d+'</span></div>'+
  '<h2>'+s.n+'. '+s.t+'</h2>'+(s.why?'<p class="why">'+s.why+'</p>':'');
  h+='<div class="two"><div class="mainc">';
  if(s.asli){
-  h+='<div class="cd"><span class="eb">Tulisan Englishmu, tidak diubah</span><p class="say">'+blanks(s.en)+'</p></div>';
-  h+=gayaBar(s.n)+'<div class="cd sec" data-nas="'+s.n+'"><span class="eb">Kalau kamu bicara dalam bahasa Indonesia</span><p class="say">'+blanks(NAS[s.n][S.g])+'</p></div>';
+  h+='<div class="cd"><span class="eb">Ucapkan kalimat ini</span>'+
+   (s.ar?'<div class="arb" dir="rtl" lang="ar">'+s.ar[0]+'</div><p class="arx">'+s.ar[1]+'</p>':'')+
+   '<p class="say">'+blanks(s.en)+'</p></div>';
+  h+=gayaBar(s.n)+'<div class="cd sec" data-nas="'+s.n+'"><span class="eb">Versi bahasa Indonesia, pilih gayanya di atas</span><p class="say">'+blanks(NAS[s.n][S.g])+'</p></div>';
  }else{
   h+=gayaBar(s.n)+'<div class="cd" data-nas="'+s.n+'"><span class="eb">Ucapkan kalimat ini</span><p class="say">'+blanks(NAS[s.n][S.g])+'</p></div>';
   h+='<button class="tg" data-en="'+s.n+'"><i>EN</i><span>Lihat versi English</span></button>';
@@ -734,9 +746,9 @@ function card(s){
  if(s.add)h+='<p class="add"><span><b>Kalau mau menambah satu kalimat:</b> '+blanks(s.add)+'</span></p>';
  if(s.mom){h+='<div class="mom"><span class="eb">Momen berkesan</span><p>'+s.mom+'</p>';
   if(s.ay)h+='<div class="ayat" dir="rtl" lang="ar">'+s.ay[0]+'</div><p class="terj">'+s.ay[1]+'</p>';h+='</div>';}
- if(s.imp){h+='<div class="imp"><span class="eb">Improvisasi, kalau kamu mau</span><ul>';
+ if(s.imp){h+='<div class="imp"><span class="eb">Improvisasi, boleh dipakai boleh tidak</span><ul>';
   s.imp.forEach(function(x){h+='<li>'+x+'</li>';});
-  h+='</ul><p class="impn">Ini di luar naskah. Pilih satu saja, atau lewati. Jangan dibaca, cukup diucapkan kalau suasananya pas.</p></div>';}
+  h+='</ul><p class="impn">Ini di luar naskah utama. Pilih satu saja, atau lewati. Jangan dibaca dari layar, cukup diucapkan kalau suasananya pas.</p></div>';}
  if(s.br)h+='<div class="brg"><span class="eb">Ucapkan ini sambil ganti ke slide '+(s.n+1)+'</span><q>'+s.br[0]+'</q><em>'+s.br[1]+'</em></div>';
  h+='<button class="mk" data-ok="'+s.n+'"><span class="d"></span><span class="w"></span></button>';
  return h+'</aside></div></article>';}
@@ -890,7 +902,9 @@ function show(id,push){
  if(cur==="kilat")kilatDraw();
  if(cur==="video"){if(!document.querySelector("#vlist .vid"))drawVideos();}else{stopVideo();}
  var fno=document.getElementById("fxNo");if(fno)fno.textContent=SN[cur]?("Slide "+SN[cur].n+" dari 10"):"Naskah";
- markOk();stats();window.scrollTo(0,0);
+ markOk();stats();
+ try{window.scrollTo(0,0);}catch(e){}
+ setTimeout(function(){window.scrollTo(0,0);},0);
  if(push!==false&&location.hash!=="#"+cur){try{location.hash=cur;}catch(e){}}
  drawer();}
 function step(d){var i=ORDER.indexOf(cur)+d;if(i>=0&&i<ORDER.length)show(ORDER[i]);}
