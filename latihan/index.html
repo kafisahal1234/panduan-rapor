@@ -1450,17 +1450,31 @@ function tulisProfil(nama,d){
   lsSet(kunci(n),JSON.stringify(k));}
  lsSet(KWHO,n);
  return n;}
-function bersihHash(){try{history.replaceState(null,"",location.pathname+location.search);}catch(e){location.hash="";}}
+function bersihHash(){try{history.replaceState(null,"",location.pathname+location.search);}catch(e){try{location.hash="";}catch(e2){}}}
 (function(){ /* pindahkan data versi lama ke satu profil */
  try{var lama=lsGet(KBASE);
   if(lama&&!daftarSantri().length){var x=JSON.parse(lama);
    if(x&&typeof x==="object"&&x.isi&&Object.keys(x.isi).length){
     var nm=(x.isi.nama||"").trim()||"Naskah lama";tulisProfil(nm,x);}
    lsDel(KBASE);}}catch(e){}})();
-SANTRI=lsGet(KWHO)||"";
-if(SANTRI){var _p=samakan(SANTRI);
- if(_p)SANTRI=_p;else{var _L=daftarSantri();_L.push(SANTRI);simpanDaftar(_L);}
- muatSantri(SANTRI);}
+var VERSI="v13";
+/* nama ikut di alamat website, supaya tidak bergantung pada penyimpanan peramban */
+function namaDariURL(){
+ try{var m=location.search.match(/[?&]s=([^&]*)/);
+  return m?decodeURIComponent(m[1].replace(/\+/g," ")).trim().slice(0,40):"";}catch(e){return "";}}
+function pasangURL(n){
+ try{var q=location.search.replace(/([?&])s=[^&]*/,"$1").replace(/[?&]$/,"");
+  if(n){q=(q&&q!=="?")?(q+"&s="+encodeURIComponent(n)):("?s="+encodeURIComponent(n));}
+  history.replaceState(null,"",location.pathname+(q||"")+location.hash);}catch(e){}}
+(function(){
+ var nu=namaDariURL();
+ if(nu){var pp=samakan(nu);
+  if(pp)SANTRI=pp;else{SANTRI=nu;var LL=daftarSantri();LL.push(nu);simpanDaftar(LL);}
+  muatSantri(SANTRI);lsSet(KWHO,SANTRI);return;}
+ SANTRI=lsGet(KWHO)||"";
+ if(SANTRI){var _p=samakan(SANTRI);
+  if(_p)SANTRI=_p;else{var _L=daftarSantri();_L.push(SANTRI);simpanDaftar(_L);}
+  muatSantri(SANTRI);pasangURL(SANTRI);}})();
 document.documentElement.setAttribute("data-t",S.t);
 
 function baris(t){
@@ -2452,8 +2466,9 @@ function mulaiDengan(n){
  muatSantri(nm);
  if(!ada&&!(S.isi.nama||"").trim()){S.isi.nama=nm.split(" ")[0];}
  save();
- bersihHash();
+ pasangURL(nm);
  if(ada){location.reload();return;}
+ pasangURL(nm);
  var g=document.getElementById("gate");if(g)g.parentNode.removeChild(g);
  terapkanKeHalaman();
  say("Siap, "+nm.split(" ")[0]+"! Naskahmu disimpan dengan namamu.");
@@ -2525,7 +2540,8 @@ function bukaTur(){
   w.remove();lsSet(KTUR,"1");
   say("Kalau lupa, buka menu Bingung? Baca ini.");}
  gambar();}
-function gantiSantri(){lsSet(KWHO,"");bersihHash();location.reload();}
+function gantiSantri(){lsSet(KWHO,"");SANTRI="";pasangURL("");
+ try{location.replace(location.pathname+location.search);}catch(e){location.reload();}}
 /* ---- layar bawa naskah ---- */
 function isiBawa(){
  var out=document.getElementById("bwOut");if(!out)return;
