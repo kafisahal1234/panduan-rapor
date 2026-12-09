@@ -196,6 +196,12 @@ align-items:center;justify-content:center;text-decoration:none;font-size:11px}
 .rt i{font-style:normal;font:700 10px var(--ff);letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin-right:3px}
 .rt button{border:1px solid var(--ln);border-radius:999px;padding:6px 11px;font:700 11.5px var(--ff);color:var(--mut)}
 .rt button.on{background:var(--pg2);border-color:var(--ln2);color:var(--ink)}
+.vs{display:inline-flex;align-items:center;gap:6px}
+.vs i{font-style:normal;font:700 10px var(--ff);letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.vs select{max-width:210px;border:1px solid var(--ln);background:var(--pg2);color:var(--ink);
+border-radius:999px;padding:6px 10px;font:700 11.5px var(--ff);cursor:pointer}
+.vs select:hover{border-color:var(--ln2)}
+.vtip{flex-basis:100%;display:none;font-style:normal;font:600 11.5px/1.5 var(--ff);color:var(--ylw);margin-top:-2px}
 .st.now{background:var(--sel);border-radius:6px;box-shadow:0 0 0 5px var(--sel)}
 .sec .st.now{background:color-mix(in srgb, var(--tea) 24%, transparent);box-shadow:0 0 0 5px color-mix(in srgb, var(--tea) 24%, transparent)}
 .gy{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin-top:18px}
@@ -346,7 +352,7 @@ display:flex;align-items:center;justify-content:center;font-size:11px}
 
 <style>
 body.fx #bar,body.fx #nav .rd,body.fx #ticks,body.fx .add,body.fx .mom,body.fx .brg,
-body.fx .t9,body.fx .mk,body.fx .why,body.fx .rt,body.fx .gy em{display:none!important}
+body.fx .t9,body.fx .mk,body.fx .why,body.fx .rt,body.fx .gy em,body.fx .vs,body.fx .vtip{display:none!important}
 body.fx .top{display:flex!important;opacity:.75;margin-bottom:4px}
 body.fx .sl h2{display:block!important;font-size:22px;margin-top:8px;opacity:.85}
 body.fx .sec{display:block!important}
@@ -711,68 +717,152 @@ var GAYA={a:{n:"Santun agamis",c:"var(--tea)",k:"Banyak syukur dan doa. Paling p
 /* Daftar video. Untuk mengganti, tukar saja kode id-nya dengan kode di tautan YouTube
    (bagian setelah watch?v=). g:"ps" masuk kelompok public speaking, g:"pr" cara presentasi. */
 
-/* ---- suara: baca naskah kalimat per kalimat ---- */
-var VO={box:null,parts:[],i:0,lang:"en-US",rate:0.92,play:false};
+/* ---- suara: pembaca naskah ---- */
+var VO={play:false,antre:[],kode:"en"};
+var VSET={};try{VSET=JSON.parse(localStorage.getItem("suara-rapor")||"{}");}catch(e){VSET={};}
+function simpanSuara(){try{localStorage.setItem("suara-rapor",JSON.stringify(VSET));}catch(e){}}
 function suaraAda(){return typeof speechSynthesis!=="undefined"&&typeof SpeechSynthesisUtterance!=="undefined";}
-function pilihSuara(lang){
- var all=[];try{all=speechSynthesis.getVoices()||[];}catch(e){return null;}
- var dua=lang.slice(0,2).toLowerCase();
- var cal=all.filter(function(v){return (v.lang||"").toLowerCase().replace("_","-").indexOf(dua)===0;});
- if(!cal.length) return null;
- function nilai(v){var n=(v.name||"");var s=0;
-  if(/natural|neural/i.test(n))s+=6; if(/google/i.test(n))s+=4; if(/online/i.test(n))s+=3;
-  if(!v.localService)s+=2; if(/microsoft/i.test(n))s+=1;
-  if(/zira|david|compact|espeak/i.test(n))s-=2; return s;}
- cal.sort(function(a,b){return nilai(b)-nilai(a);});
- return cal[0];}
+function nilaiSuara(v,kode){
+ var n=(v.name||""),L=(v.lang||"").toLowerCase().replace("_","-"),s=0;
+ if(/natural|neural/i.test(n))s+=40;
+ if(/google/i.test(n))s+=22;
+ if(/online/i.test(n))s+=12;
+ if(v.localService===false)s+=8;
+ if(kode==="en"){
+  if(L.indexOf("en-gb")===0)s+=16; else if(L.indexOf("en-us")===0)s+=9;
+  else if(L.indexOf("en-au")===0||L.indexOf("en-ie")===0)s+=5; else s-=4;
+  if(/sonia|ryan|libby|thomas|oliver|serena|kate|daniel/i.test(n))s+=8;
+  if(/aria|guy|jenny|emma|andrew|brian|ava/i.test(n))s+=6;
+  if(/zira|david|mark|hazel|alex|fred|victoria/i.test(n))s-=6;
+  if(/en-in|india/i.test(L+n))s-=12;
+ }else{
+  if(L.indexOf("id-id")===0||L.indexOf("id")===0)s+=6;
+  if(/gadis|ardi/i.test(n))s+=12;
+  if(/damayanti/i.test(n))s+=4;
+  if(/andika/i.test(n))s-=8;
+ }
+ if(/compact|espeak|eloquence|novelty/i.test(n))s-=25;
+ return s;}
+function daftarSuara(kode){
+ var all=[];try{all=speechSynthesis.getVoices()||[];}catch(e){return [];}
+ var c=all.filter(function(v){var L=(v.lang||"").toLowerCase().replace("_","-");
+  return kode==="id" ? L.indexOf("id")===0 : L.indexOf("en")===0;});
+ c.sort(function(a,b){return nilaiSuara(b,kode)-nilaiSuara(a,kode);});
+ return c;}
+function suaraTerpilih(kode){
+ var L=daftarSuara(kode);if(!L.length)return null;
+ if(VSET[kode])for(var i=0;i<L.length;i++)if((L[i].voiceURI||L[i].name)===VSET[kode])return L[i];
+ return L[0];}
+function suaraHalus(v){return !!v&&(/natural|neural|google/i.test(v.name||"")||v.localService===false);}
+function namaRingkas(v){return (v.name||"").replace(/^Microsoft\s+/i,"").replace(/\s*-\s*.*$/,"").replace(/\s*\(.*?\)\s*$/,"").trim()||v.name;}
+function isiPilihanSuara(){
+ if(!suaraAda())return;
+ var sels=document.querySelectorAll("[data-vsel]");
+ for(var j=0;j<sels.length;j++){(function(sel){
+  var kode=sel.getAttribute("data-vsel"),L=daftarSuara(kode),cur=suaraTerpilih(kode),h="";
+  if(!L.length){h='<option value="">belum ada</option>';}
+  else{for(var i=0;i<L.length;i++){var v=L[i],id=(v.voiceURI||v.name);
+   h+='<option value="'+id.replace(/"/g,"&quot;")+'"'+(cur&&id===(cur.voiceURI||cur.name)?" selected":"")+'>'+
+      (suaraHalus(v)?"★ ":"")+namaRingkas(v)+" · "+v.lang+'</option>';}}
+  sel.innerHTML=h;
+  var tip=sel.closest(".aud").querySelector(".vtip");
+  if(tip){
+   if(!L.length)tip.textContent=(kode==="id"?"Peramban ini belum punya suara Bahasa Indonesia.":"Peramban ini belum punya suara Bahasa Inggris.");
+   else if(!suaraHalus(cur))tip.textContent="Suara di peramban ini masih versi standar. Buka halaman ini di Microsoft Edge untuk suara yang jauh lebih halus.";
+   else tip.textContent="";
+   tip.style.display=tip.textContent?"block":"none";}
+ })(sels[j]);}}
+function bacaNode(el){
+ var out="";
+ for(var i=0;i<el.childNodes.length;i++){var n=el.childNodes[i];
+  if(n.nodeType===3){out+=n.nodeValue;continue;}
+  if(n.nodeType!==1)continue;
+  if(n.className&&(" "+n.className+" ").indexOf(" isi ")>-1){
+   var v=(n.textContent||"").trim();out+=(v||n.getAttribute("data-ph")||"");continue;}
+  out+=bacaNode(n);}
+ return out;}
+var KATA_EN={the:1,is:1,are:1,am:1,was:1,were:1,my:1,this:1,that:1,want:1,thank:1,thanks:1,for:1,and:1,to:1,of:1,you:1,your:1,will:1,have:1,has:1,been:1,present:1,introduce:1,grade:1,years:1,old:1,best:1,try:1,support:1,supporting:1,praying:1,attention:1,mom:1,dad:1,me:1,myself:1,let:1,all:1,about:1,journal:1,semester:1,today:1,name:1,start:1,learning:1,results:1,with:1,also:1,more:1,very:1,next:1,always:1};
+function adaKataEN(t){var w=t.toLowerCase().replace(/[\u2019\u02BC']/g,"").split(/[^a-z]+/);
+ for(var i=0;i<w.length;i++)if(KATA_EN[w[i]])return true;return false;}
+var RE_AR=/(assalamu|alaikum|warahmatullah|wabarakatuh|alhamdulillah|rabbil|alamin|shalatu|wassalamu|asyrafil|anbiya|mursalin|shahbihi|ajma|amma ba|bismillah|barakallah|jazakum|insya ?allah|allahumma|aamiin|subhanallah|masya ?allah)/i;
+function potongTeks(card){
+ var sp=[].slice.call(card.querySelectorAll(".st"));
+ if(!sp.length){var p=card.querySelector(".say");if(p)sp=[p];}
+ var blok=[],buf="",nodes=[],bar=false;
+ sp.forEach(function(n){
+  var t=bacaNode(n).replace(/\s+/g," ").trim();if(!t)return;
+  var ar=RE_AR.test(t)&&!adaKataEN(t);
+  if(buf&&(ar!==bar||(buf.length+t.length)>150)){blok.push({t:buf,n:nodes,ar:bar});buf="";nodes=[];}
+  if(!buf)bar=ar;
+  buf=buf?buf+" "+t:t;nodes.push(n);});
+ if(buf)blok.push({t:buf,n:nodes,ar:bar});
+ return blok;}
 function stopSuara(){
+ VO.play=false;VO.antre=[];
  try{speechSynthesis.cancel();}catch(e){}
- VO.play=false;
- document.querySelectorAll(".st.now").forEach(function(x){x.classList.remove("now");});
- document.querySelectorAll(".aud.on").forEach(function(x){x.classList.remove("on");
-  var l=x.querySelector(".lbl"); if(l) l.textContent="Dengarkan";});}
-function bacaDari(i){
- if(!VO.play||i>=VO.parts.length){ stopSuara(); return; }
- VO.i=i;
- document.querySelectorAll(".st.now").forEach(function(x){x.classList.remove("now");});
- var node=VO.parts[i]; node.classList.add("now");
- try{node.scrollIntoView({block:"center",behavior:"smooth"});}catch(e){}
- var u=new SpeechSynthesisUtterance(node.textContent.replace(/\s+/g," ").trim());
- u.lang=VO.lang; u.rate=VO.rate; u.pitch=1;
- var v=pilihSuara(VO.lang); if(v) u.voice=v;
- u.onend=function(){ if(VO.play) setTimeout(function(){bacaDari(i+1);},180); };
- u.onerror=function(){ stopSuara(); };
- try{speechSynthesis.speak(u);}catch(e){stopSuara();}}
+ var a=document.querySelectorAll(".now");for(var i=0;i<a.length;i++)a[i].classList.remove("now");
+ var b=document.querySelectorAll(".aud.on");
+ for(var k=0;k<b.length;k++){b[k].classList.remove("on");
+  var l=b[k].querySelector(".lbl");if(l)l.textContent="Dengarkan";}}
+function jalankan(blok,v,rate){
+ VO.play=true;
+ var vId=suaraTerpilih("id");
+ blok.forEach(function(b,idx){
+  var vv=(b.ar&&vId)?vId:v;
+  var u=new SpeechSynthesisUtterance(b.t);
+  u.voice=vv;u.lang=vv.lang;u.rate=rate;u.pitch=1;u.volume=1;
+  u.onstart=function(){
+   if(!VO.play)return;
+   var a=document.querySelectorAll(".now");for(var i=0;i<a.length;i++)a[i].classList.remove("now");
+   b.n.forEach(function(n){n.classList.add("now");});
+   try{b.n[0].scrollIntoView({block:"center",behavior:"smooth"});}catch(e){}};
+  if(idx===blok.length-1)u.onend=function(){stopSuara();};
+  u.onerror=function(){stopSuara();};
+  try{speechSynthesis.speak(u);}catch(e){}});}
 document.addEventListener("click",function(e){
  var b=e.target.closest("[data-spk]");if(!b)return;
- var wrap=b.closest(".aud"), card=wrap.previousElementSibling;
+ var wrap=b.closest(".aud"),card=wrap.previousElementSibling;
  var sudah=wrap.classList.contains("on");
- stopSuara();
- if(sudah) return;
- if(!suaraAda()){ say("Peramban ini belum mendukung pembaca suara"); return; }
- VO.parts=[].slice.call(card.querySelectorAll(".st"));
- if(!VO.parts.length){ var pq=card.querySelector(".say"); if(pq) VO.parts=[pq]; }
- if(!VO.parts.length) return;
- VO.lang=b.getAttribute("data-spk")==="id"?"id-ID":"en-US";
- VO.rate=parseFloat(wrap.getAttribute("data-rate")||"0.92");
- VO.play=true; wrap.classList.add("on");
- var l=wrap.querySelector(".lbl"); if(l) l.textContent="Berhenti";
- bacaDari(0);});
+ stopSuara();if(sudah)return;
+ if(!suaraAda()){say("Peramban ini belum mendukung pembaca suara");return;}
+ var kode=b.getAttribute("data-spk");
+ var v=suaraTerpilih(kode);
+ if(!v){say(kode==="id"?"Belum ada suara Bahasa Indonesia di peramban ini":"Belum ada suara Bahasa Inggris di peramban ini");return;}
+ var blok=potongTeks(card);if(!blok.length)return;
+ wrap.classList.add("on");
+ var l=wrap.querySelector(".lbl");if(l)l.textContent="Berhenti";
+ jalankan(blok,v,parseFloat(wrap.getAttribute("data-rate")||"0.95"));});
 document.addEventListener("click",function(e){
  var r=e.target.closest("[data-rate-set]");if(!r)return;
- var wrap=r.closest(".aud"), v=r.getAttribute("data-rate-set");
+ var wrap=r.closest(".aud"),v=r.getAttribute("data-rate-set");
  wrap.setAttribute("data-rate",v);
  wrap.querySelectorAll("[data-rate-set]").forEach(function(x){x.classList.toggle("on",x===r);});
- if(VO.play){VO.rate=parseFloat(v);try{speechSynthesis.cancel();}catch(e2){}
-  VO.play=true;setTimeout(function(){bacaDari(VO.i);},120);}});
-if(suaraAda()){ try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=function(){};}catch(e){} }
+ document.querySelectorAll(".aud").forEach(function(x){
+  x.setAttribute("data-rate",v);
+  x.querySelectorAll("[data-rate-set]").forEach(function(y){y.classList.toggle("on",y.getAttribute("data-rate-set")===v);});});
+ if(VO.play&&wrap.classList.contains("on")){
+  var card=wrap.previousElementSibling,kode=wrap.querySelector("[data-spk]").getAttribute("data-spk");
+  var vo=suaraTerpilih(kode),blok=potongTeks(card);
+  try{speechSynthesis.cancel();}catch(e2){}
+  wrap.classList.add("on");var l=wrap.querySelector(".lbl");if(l)l.textContent="Berhenti";
+  setTimeout(function(){jalankan(blok,vo,parseFloat(v));},140);}});
+document.addEventListener("change",function(e){
+ var sel=e.target.closest("[data-vsel]");if(!sel)return;
+ var kode=sel.getAttribute("data-vsel");
+ VSET[kode]=sel.value;simpanSuara();stopSuara();isiPilihanSuara();
+ var v=suaraTerpilih(kode);
+ if(v){var u=new SpeechSynthesisUtterance(kode==="id"?"Assalamualaikum, begini suara saya.":"Assalamualaikum. This is how I sound.");
+  u.voice=v;u.lang=v.lang;u.rate=0.95;try{speechSynthesis.speak(u);}catch(err){}}});
+if(suaraAda()){try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=function(){isiPilihanSuara();};}catch(e){}}
 function audBar(lang){
- return '<div class="aud" data-rate="0.92">'+
+ return '<div class="aud" data-rate="0.95">'+
   '<button data-spk="'+lang+'"><s>▶</s><span class="lbl">Dengarkan</span></button>'+
   '<span class="rt"><i>Kecepatan</i>'+
-  '<button data-rate-set="0.75">Pelan</button>'+
-  '<button data-rate-set="0.92" class="on">Normal</button>'+
-  '<button data-rate-set="1.1">Cepat</button></span></div>';}
+  '<button data-rate-set="0.8">Pelan</button>'+
+  '<button data-rate-set="0.95" class="on">Normal</button>'+
+  '<button data-rate-set="1.12">Cepat</button></span>'+
+  '<label class="vs"><i>Suara</i><select data-vsel="'+lang+'"></select></label>'+
+  '<em class="vtip"></em></div>';}
 
 var VIDEOS=[
  {id:"Yqdhd3a8TFY",g:"ps",t:"Cara mengatasi gugup saat berbicara",ch:"Satu Persen",
@@ -1278,6 +1368,7 @@ document.addEventListener("click",function(e){var b=e.target.closest("[data-k]")
   say(CHEER[Math.floor(Math.random()*CHEER.length)]);paintLevel();paintTicks();kilatNext();}});
 
 drawer();
+isiPilihanSuara();setTimeout(isiPilihanSuara,500);setTimeout(isiPilihanSuara,1600);
 window.addEventListener("hashchange",function(){show((location.hash||"#mulai").slice(1),false);});
 show((location.hash||"#mulai").slice(1),false);
 })();
