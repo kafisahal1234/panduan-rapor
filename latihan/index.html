@@ -23,7 +23,7 @@ body{background:var(--pg);color:var(--ink);font:400 16px/1.55 var(--ff);
 -webkit-text-size-adjust:100%;overflow-x:hidden;-webkit-font-smoothing:antialiased}
 h1,h2{font-family:var(--fh);font-weight:800;margin:0;line-height:1.16;letter-spacing:-.01em}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
-.eb{font:700 10px/1 "Plus Jakarta Sans",sans-serif;letter-spacing:.15em;text-transform:uppercase}
+.eb{font:700 10px/1.5 var(--ff);letter-spacing:.14em;text-transform:uppercase;display:inline-block}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -173,19 +173,22 @@ padding-left:12px;border-left:1px solid var(--ln)}
 .top .dur{font:700 11px var(--ff);color:var(--mut);flex:none}
 .sl h2{font-size:26px;margin:14px 0 0;letter-spacing:-.03em;text-wrap:balance}
 .why{margin:10px 0 0;font-size:14.5px;line-height:1.6;color:var(--mut);max-width:62ch;border-left:3px solid var(--c);padding-left:13px}
-.gy{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin-top:16px}
+.gy{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin-top:18px}
 .gy button{border:1.5px solid var(--ln);border-radius:999px;padding:8px 14px;font:700 12.5px var(--ff);color:var(--mut)}
 .gy button.on{background:var(--gc);border-color:var(--gc);color:var(--on)}
-.gy em{flex-basis:100%;font-style:normal;font-size:12px;color:var(--mut);line-height:1.45;margin-top:2px}
-.cd{background:var(--cd);color:var(--cdx);border-radius:18px;padding:18px;margin-top:16px;border:1px solid var(--ln);box-shadow:var(--sh)}
+.gy em{flex-basis:100%;font-style:normal;font-size:12.5px;color:var(--mut);line-height:1.5;margin-top:4px}
+.cd{background:var(--cd);color:var(--cdx);border-radius:18px;padding:20px 22px;margin-top:14px;border:1px solid var(--ln);box-shadow:var(--sh)}
 .cd .eb{color:var(--c);filter:saturate(1.3) brightness(.78)}
 
-.say{font-family:Literata,Georgia,serif;font-size:19.5px;line-height:1.68;margin:9px 0 0;letter-spacing:-.004em}
+.say{font-family:Literata,Georgia,serif;font-size:19.5px;line-height:1.62;margin:12px 0 0;letter-spacing:-.004em;text-wrap:pretty}
+.st{display:block}
+.st+.st{margin-top:.52em}
+.sec .st+.st{margin-top:.38em}
 .sec{background:transparent;border:1px dashed var(--ln);box-shadow:none;color:var(--ink)}
 .sec .say{font-size:15.5px;line-height:1.62;color:var(--mut)}
-.arb{font-size:24px;line-height:2;text-align:center;color:var(--cdx);margin:10px 0 0;
-padding:12px 10px;background:var(--sel);border-radius:12px}
-.arx{margin:7px 0 0;font-size:12.5px;line-height:1.5;color:#6A5A3A;text-align:center;font-style:italic}
+.arb{font-size:25px;line-height:2.05;text-align:center;color:var(--cdx);margin:12px 0 0;
+padding:16px 14px 12px;background:var(--sel);border-radius:14px}
+.arx{margin:9px auto 2px;font-size:12.5px;line-height:1.55;color:#6A5A3A;text-align:center;font-style:italic;max-width:52ch}
 html[data-t="d"] .arx{color:var(--mut)}
 .sec .eb{color:var(--mut);filter:none}
 .isi{display:inline;padding:0 2px;border-radius:3px;background:var(--sel);color:#8A5A00;font-weight:600;
@@ -194,8 +197,8 @@ box-shadow:inset 0 -2px 0 var(--ylw);outline:none;cursor:text}
 .isi:focus{background:var(--ylw);color:var(--on)}
 .isi:empty::before{content:attr(data-ph);opacity:.72;font-weight:400;font-style:italic}
 .add b{color:var(--ink)}
-.add{margin-top:12px;display:grid;grid-template-columns:22px 1fr;gap:9px;font-size:13.5px;line-height:1.55;
-color:var(--mut);background:var(--pg2);border-radius:14px;padding:13px}
+.add{margin-top:14px;display:grid;grid-template-columns:22px 1fr;gap:10px;font-size:13.5px;line-height:1.6;
+color:var(--mut);background:var(--pg2);border-radius:14px;padding:14px 15px}
 .add{background:var(--pg2);border:1px solid var(--ln)}
 .add::before{content:"+";width:22px;height:22px;border-radius:7px;background:var(--c);color:var(--on);
 font-weight:800;display:flex;align-items:center;justify-content:center;font-size:14px}
@@ -234,7 +237,7 @@ box-shadow:var(--sh)}
 .imp{margin-top:16px;border:1.5px dashed var(--tea);border-radius:18px;padding:16px}
 .imp .eb{color:var(--tea)}
 .imp ul{margin:10px 0 0;padding-left:18px}
-.imp li{font-size:14px;line-height:1.55;margin:7px 0}
+.imp li{font-size:14px;line-height:1.58;margin:9px 0;padding-left:2px}
 .imp li::marker{color:var(--tea)}
 .impn{margin:11px 0 0;font-size:12.5px;line-height:1.5;color:var(--mut);font-style:italic}
 .drv{margin-top:16px;background:var(--cd);color:var(--cdx);border-radius:18px;padding:18px;
@@ -262,8 +265,8 @@ font:800 11.5px var(--ff);display:flex;align-items:center;justify-content:center
 .brg{margin-top:16px;background:var(--pg2);border-radius:18px;padding:16px;font-size:14px;line-height:1.55}
 .brg{background:var(--pg2);border:1px solid var(--ln)}
 .brg .eb{display:block;margin-bottom:8px;color:var(--c)}
-.brg q{quotes:none}
-.brg em{display:block;color:var(--mut);margin-top:6px;font-size:13px}
+.brg q{quotes:none;display:block;line-height:1.55}
+.brg em{display:block;color:var(--mut);margin-top:7px;font-size:13px;line-height:1.5}
 table.t9{width:100%;border-collapse:collapse;margin-top:14px;font-size:12.5px}
 table.t9 th{text-align:left;padding:8px 7px;background:var(--pg2);color:var(--mut);font:700 9.5px var(--ff);
 letter-spacing:.1em;text-transform:uppercase}
@@ -713,6 +716,16 @@ try{var r=localStorage.getItem(KEY);if(r){var o=JSON.parse(r);if(o&&typeof o==="
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
 document.documentElement.setAttribute("data-t",S.t);
 
+function baris(t){
+ var raw=t.split(/(?<=[.!?])\s+(?=[A-Z\u201C"])/);
+ if(raw.length<2) return '<span class="st">'+t+'</span>';
+ function panjang(x){return x.replace(/\{\{\w+\|([^}]*)\}\}/g,"$1").replace(/&[a-z]+;/g,"'").length;}
+ var out=[],buf="";
+ raw.forEach(function(x){
+  buf = buf ? buf+" "+x : x;
+  if(panjang(buf)>=46){out.push(buf);buf="";}});
+ if(buf){ if(out.length && panjang(buf)<26){out[out.length-1]+=" "+buf;} else {out.push(buf);} }
+ return out.map(function(x){return '<span class="st">'+x+'</span>';}).join("");}
 function blanks(s){return s.replace(/\{\{(\w+)\|([^}]*)\}\}/g,function(m,k,ph){
  return '<span class="isi" contenteditable="true" spellcheck="false" data-k="'+k+'" data-ph="'+ph+'">'+(S.isi[k]||"")+'</span>';});}
 var KEYS=(function(){var ks={};SL.forEach(function(s){
@@ -733,10 +746,10 @@ function card(s){
  if(s.asli){
   h+='<div class="cd"><span class="eb">Ucapkan kalimat ini</span>'+
    (s.ar?'<div class="arb" dir="rtl" lang="ar">'+s.ar[0]+'</div><p class="arx">'+s.ar[1]+'</p>':'')+
-   '<p class="say">'+blanks(s.en)+'</p></div>';
-  h+=gayaBar(s.n)+'<div class="cd sec" data-nas="'+s.n+'"><span class="eb">Versi bahasa Indonesia, pilih gayanya di atas</span><p class="say">'+blanks(NAS[s.n][S.g])+'</p></div>';
+   '<p class="say">'+blanks(baris(s.en))+'</p></div>';
+  h+=gayaBar(s.n)+'<div class="cd sec" data-nas="'+s.n+'"><span class="eb">Versi bahasa Indonesia, pilih gayanya di atas</span><p class="say">'+blanks(baris(NAS[s.n][S.g]))+'</p></div>';
  }else{
-  h+=gayaBar(s.n)+'<div class="cd" data-nas="'+s.n+'"><span class="eb">Ucapkan kalimat ini</span><p class="say">'+blanks(NAS[s.n][S.g])+'</p></div>';
+  h+=gayaBar(s.n)+'<div class="cd" data-nas="'+s.n+'"><span class="eb">Ucapkan kalimat ini</span><p class="say">'+blanks(baris(NAS[s.n][S.g]))+'</p></div>';
   h+='<button class="tg" data-en="'+s.n+'"><i>EN</i><span>Lihat versi English</span></button>';
   h+='<div class="enb hid" data-enb="'+s.n+'"><div class="cd sec"><span class="eb">English script</span><p class="say">'+blanks(s.en)+'</p></div></div>';
  }
@@ -984,7 +997,7 @@ document.addEventListener("click",function(e){
  S.g=b.getAttribute("data-g");save();
  document.querySelectorAll("[data-nas]").forEach(function(box){
   var n=+box.getAttribute("data-nas");
-  box.querySelector(".say").innerHTML=blanks(NAS[n][S.g]);});
+  box.querySelector(".say").innerHTML=blanks(baris(NAS[n][S.g]));});
  document.querySelectorAll(".gy").forEach(function(bar){
   bar.querySelectorAll("[data-g]").forEach(function(x){x.classList.toggle("on",x.getAttribute("data-g")===S.g);});
   bar.querySelector("em").textContent=GAYA[S.g].k;});
@@ -1124,7 +1137,7 @@ function kilatDraw(){var box=document.getElementById("kbox");if(!box)return;
  if(!kShown){h+='<p class="ask">Ucapkan isi slide ini dengan kata-katamu, baru buka naskahnya untuk membandingkan.</p>'+
    '<div class="kr"><button data-k="show">Sudah, buka naskahnya</button><button class="o" data-k="next">Lewati, acak lagi</button></div>';}
  else{h+='<div class="rev"><div class="cd" style="--c:'+pt[1]+'"><span class="eb">Bandingkan dengan ini</span><p class="say">'+
-   blanks(s.asli?s.en:s.id)+'</p></div></div>'+
+   blanks(baris(s.asli?s.en:s.id))+'</p></div></div>'+
    '<div class="kr"><button class="g" data-k="ok">Mirip, saya sudah hafal</button><button class="o" data-k="next">Lewati, acak lagi</button></div>';}
  box.innerHTML=h;}
 function kilatNext(){var n;do{n=1+Math.floor(Math.random()*10);}while(n===kCur&&SL.length>1);
