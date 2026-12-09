@@ -227,6 +227,46 @@ box-shadow:inset 0 -2px 0 var(--ylw);outline:none;cursor:text}
 .sec .isi{background:transparent;box-shadow:inset 0 -2px 0 var(--ylw);color:var(--ylw)}
 .isi:focus{background:var(--ylw);color:var(--on)}
 .isi:empty::before{content:attr(data-ph);opacity:.72;font-weight:400;font-style:italic}
+.isi.blm{background:rgba(239,100,97,.18);box-shadow:inset 0 -2px 0 var(--cor);color:#B03A37}
+.sec .isi.blm{background:rgba(239,100,97,.2);box-shadow:inset 0 -2px 0 var(--cor);color:#FFB0A8}
+.isi.blm:empty::before{opacity:.95}
+.isi.pinjam{background:rgba(47,191,155,.2)!important;box-shadow:inset 0 -2px 0 var(--tea)!important;color:#0E7A64!important}
+.sec .isi.pinjam{color:#8DE8CF!important}
+.isi:focus{background:var(--ylw)!important;color:var(--on)!important;box-shadow:none!important}
+/* halaman Isian saya */
+.ibar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:16px 0 18px;padding:14px 16px;
+border-radius:16px;background:var(--pg2);border:1.5px solid var(--ln)}
+.ibx{display:flex;align-items:baseline;gap:7px;flex:none}
+.ibx b{font:800 26px var(--fh);color:var(--tea)}
+.ibx span{font:700 12px var(--ff);color:var(--mut)}
+.ibr{flex:1;min-width:140px;height:9px;border-radius:5px;background:var(--ln);overflow:hidden}
+.ibr i{display:block;height:100%;width:0;border-radius:5px;background:linear-gradient(90deg,var(--tea),var(--ylw));transition:width .4s}
+.igrp{margin-bottom:14px;border:1.5px solid var(--ln);border-radius:16px;overflow:hidden;background:var(--pg2)}
+.igh{display:flex;align-items:center;gap:9px;padding:11px 14px;background:rgba(47,191,155,.1);border-bottom:1.5px solid var(--ln)}
+.igh s{text-decoration:none;font-size:16px;line-height:1}
+.igh b{font:800 12.5px var(--ff);color:var(--ink)}
+.igh span{font:600 12.5px var(--ff);color:var(--mut);flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.igh .igo{font:800 11px var(--ff);color:var(--tea);text-decoration:none;border:1px solid var(--ln2);
+border-radius:999px;padding:5px 10px;white-space:nowrap}
+.igh .igo:hover{background:var(--tea);color:var(--on);border-color:var(--tea)}
+.igb{padding:10px 14px 14px}
+.ir{display:grid;grid-template-columns:185px 1fr;gap:12px;align-items:center;padding:7px 0;border-bottom:1px dashed var(--ln)}
+.igb .ir:last-child{border-bottom:0}
+.irl{font:700 12.5px var(--ff);color:var(--mut);display:flex;align-items:center;gap:6px}
+.ir.kosong .irl{color:var(--cor)}
+.ir.kosong .irl::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--cor);flex:none;
+animation:pl 1.9s ease-in-out infinite}
+.ir:not(.kosong) .irl::before{content:"\2713";color:var(--tea);font-weight:800;font-size:12px;flex:none}
+.iren{font-style:normal;font:800 9px var(--ff);letter-spacing:.08em;background:var(--blu);color:#fff;border-radius:4px;padding:2px 4px}
+.irw{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.irw input{flex:1;min-width:150px;box-sizing:border-box;background:var(--pg);border:1.5px solid var(--ln2);
+border-radius:10px;padding:9px 12px;color:var(--ink);font:600 13.5px var(--ff)}
+.irw input:focus{outline:0;border-color:var(--ylw)}
+.ir.kosong .irw input{border-color:rgba(239,100,97,.55)}
+.irc{flex:none;border:1px solid var(--ln2);background:transparent;color:var(--blu);border-radius:999px;
+padding:7px 11px;font:700 11px var(--ff);white-space:nowrap}
+.irc:hover{background:var(--blu);color:#fff;border-color:var(--blu)}
+@media(max-width:760px){.ir{grid-template-columns:1fr;gap:5px}.irl{font-size:11.5px}}
 .add b{color:var(--ink)}
 .add{margin-top:14px;display:grid;grid-template-columns:22px 1fr;gap:10px;font-size:13.5px;line-height:1.6;
 color:var(--mut);background:var(--pg2);border-radius:14px;padding:14px 15px}
@@ -1161,6 +1201,15 @@ H+='<section class="scr" id="tanya"><article class="sl" style="--c:var(--tea)">'
 H+='<section class="scr" id="ceklis"><article class="sl" style="--c:var(--cor)">'+
 '<div class="top"><span class="part">Persiapan</span></div><h2>Checklist sebelum hari H</h2><div id="cl"></div>'+
 '<p style="margin-top:22px;font-family:Literata,serif;font-size:14.5px;line-height:1.6;color:var(--mut);text-align:center">Bukan sekadar membawa rapor, tetapi membawa kesadaran: siapa aku, apa yang harus kuperbaiki, dan ke mana aku bertumbuh.</p></article></section>';
+H+='<section class="scr" id="isian"><article class="sl" style="--c:var(--tea)">'+
+'<div class="top"><span class="part">Isian saya</span><span class="sno" id="isNama"></span></div>'+
+'<h2>Semua kolom naskahmu</h2>'+
+'<p class="why">Di sini semua kolom kosong terkumpul jadi satu, tidak perlu menyusuri sepuluh slide. Yang kamu ketik di sini langsung masuk ke naskah, dan ikut terbaca waktu ditekan Dengarkan.</p>'+
+'<div class="ibar"><div class="ibx"><b id="isTerisi">0</b><span id="isTotal">dari 0 kolom terisi</span></div>'+
+'<div class="ibr"><i id="isFill"></i></div>'+
+'<button class="bwb pri" id="isLompat">Lompat ke kolom kosong pertama</button></div>'+
+'<div id="isiList"></div>'+
+'</article></section>';
 H+='<section class="scr" id="bawa"><article class="sl" style="--c:var(--lav)">'+
 '<div class="top"><span class="part">Naskah saya</span><span class="sno" id="bwNama"></span></div>'+
 '<h2>Bawa naskahmu ke komputer lain</h2>'+
@@ -1195,13 +1244,13 @@ CHK.forEach(function(c,i){var b=document.createElement("button");b.className="ch
  b.onclick=function(){S.chk[i]=!S.chk[i];save();d();stats();};d();cl.appendChild(b);});
 
 var ORDER=["mulai"];SL.forEach(function(s){ORDER.push("s"+s.n);});
-ORDER.push("selesai","kumpul","video","kilat","lencana","contoh","tips","tanya","ceklis","bawa");
+ORDER.push("selesai","kumpul","video","kilat","lencana","contoh","tips","tanya","ceklis","isian","bawa");
 var SIC={
  1:["\uD83E\uDD32","Salam"],2:["\uD83D\uDCCA","Nilai"],3:["\uD83D\uDCD6","Hafalan"],
  4:["\uD83D\uDD4C","Ibadah"],5:["\uD83C\uDF31","Adab"],6:["\uD83D\uDCA1","Skill"],
  7:["\uD83E\uDDED","Refleksi"],8:["\uD83C\uDFC6","Syukur"],9:["\uD83C\uDFAF","Target"],
  10:["\uD83E\uDD1D","Penutup"]};
-var NAMES={mulai:"Mulai",bawa:"Bawa naskah ke komputer lain",selesai:"Latihan selesai",kumpul:"Kumpulkan PPT ke Drive",video:"Cara presentasi, ada videonya",kilat:"Latihan kilat",lencana:"Lencana kamu",contoh:"Contoh slide jadi",tips:"Tips tampil percaya diri",
+var NAMES={mulai:"Mulai",isian:"Isian saya, semua kolom naskah",bawa:"Bawa naskah ke komputer lain",selesai:"Latihan selesai",kumpul:"Kumpulkan PPT ke Drive",video:"Cara presentasi, ada videonya",kilat:"Latihan kilat",lencana:"Lencana kamu",contoh:"Contoh slide jadi",tips:"Tips tampil percaya diri",
  tanya:"Jika orang tua bertanya",ceklis:"Checklist sebelum hari H"};
 SL.forEach(function(s){NAMES["s"+s.n]=s.n+". "+s.t;});
 var SN={};SL.forEach(function(s){SN["s"+s.n]=s;});
@@ -1252,6 +1301,7 @@ function show(id,push){
   if(tt>30){S.runs++;markDay();if(!S.best||tt<S.best)S.best=tt;save();confetti(44);say("Satu putaran selesai, "+fmt(tt*1000));}}
  if(cur==="kilat")kilatDraw();
  if(cur==="bawa")isiBawa();
+ if(cur==="isian")gambarIsian();
 stopSuara();
  if(cur==="video"){if(!document.querySelector("#vlist .vid"))drawVideos();}else{stopVideo();}
  var fno=document.getElementById("fxNo");if(fno)fno.textContent=SN[cur]?("Slide "+SN[cur].n+" dari 10"):"Naskah";
@@ -1273,7 +1323,13 @@ document.addEventListener("click",function(e){
  var t=e.target.closest("[data-en]");if(t){S.en=!S.en;save();
   var n=t.getAttribute("data-en"),bx=document.querySelector('[data-enb="'+n+'"]');
   bx.classList.toggle("hid",!S.en);t.lastElementChild.textContent=S.en?"Sembunyikan versi English":"Lihat versi English";return;}
- var k=e.target.closest("[data-ok]");if(k){var m=k.getAttribute("data-ok");S.ok[m]=!S.ok[m];
+ var k=e.target.closest("[data-ok]");if(k){var m=k.getAttribute("data-ok");
+  if(!S.ok[m]){var sec=document.getElementById("s"+m),blm=0;
+   if(sec)[].forEach.call(sec.querySelectorAll(".isi[data-k]"),function(sp){if(!(sp.textContent||"").trim())blm++;});
+   if(blm&&k.getAttribute("data-warn")!==m){k.setAttribute("data-warn",m);
+    say("Masih ada "+blm+" kolom kosong di slide ini. Tekan sekali lagi kalau tetap mau ditandai lancar.");
+    setTimeout(function(){k.removeAttribute("data-warn");},7000);return;}}
+  k.removeAttribute("data-warn");S.ok[m]=!S.ok[m];
   if(S.ok[m]){markDay();var nOk=0;SL.forEach(function(z){if(S.ok[z.n])nOk++;});
    if(TONGGAK[nOk]){confetti(nOk>=10?60:34);say(TONGGAK[nOk]);}
    else{confetti();say(CHEER[Math.floor(Math.random()*CHEER.length)]);}}
@@ -1294,7 +1350,9 @@ document.addEventListener("touchend",function(e){
 
 document.addEventListener("input",function(e){var el=e.target;
  if(!el.classList||!el.classList.contains("isi"))return;
- S.isi[el.getAttribute("data-k")]=el.textContent.trim();save();});
+ var k=el.getAttribute("data-k");S.isi[k]=el.textContent.trim();save();
+ var inp=document.querySelector('[data-ik="'+k+'"]');if(inp&&inp.value!==S.isi[k])inp.value=S.isi[k];
+ if(typeof tandaiIsian==="function"){pinjamEN();tandaiIsian();}});
 document.addEventListener("blur",function(e){var el=e.target;
  if(!el.classList||!el.classList.contains("isi"))return;
  var k=el.getAttribute("data-k"),v=S.isi[k]||"";
@@ -1306,6 +1364,7 @@ var SESI=[["selesai","Hasil","\u25C9","var(--ylw)"],["kumpul","Kumpulkan","\u219
  ["lencana","Lencana","\u2605","var(--lav)"],["contoh","Contoh","\u25A3","var(--pnk)"],
  ["tips","Tips","\u2691","var(--ylw)"],["tanya","Tanya","?","var(--tea)"],
  ["ceklis","Checklist","\u2713","var(--cor)"],
+ ["isian","Isian saya","\u270E","var(--tea)"],
  ["bawa","Bawa naskah","\u21C4","var(--lav)"]];
 function drawer(){
  var c=counts();
@@ -1491,6 +1550,102 @@ document.addEventListener("click",function(e){var b=e.target.closest("[data-k]")
  else if(a==="ok"){S.ok[kCur]=true;S.kil++;markDay();save();confetti(20);
   say(CHEER[Math.floor(Math.random()*CHEER.length)]);paintLevel();paintTicks();kilatNext();}});
 
+/* ---- halaman Isian saya ---- */
+var ISIPETA=(function(){
+ var pakai={},peta=[];
+ SL.forEach(function(sl){
+  var sec=document.getElementById("s"+sl.n);if(!sec)return;
+  var baris=[];
+  [].forEach.call(sec.querySelectorAll(".isi[data-k]"),function(sp){
+   var k=sp.getAttribute("data-k");if(pakai[k])return;pakai[k]=1;
+   baris.push({k:k,ph:sp.getAttribute("data-ph")||k});});
+  if(baris.length)peta.push({n:sl.n,t:sl.t,b:baris});});
+ return peta;})();
+var LBL={
+ nama:"Nama kamu",umur:"Umur",kelas:"Kelas",
+ nf:"Nilai Fiqih",ni:"Nilai IT",ne:"Nilai Bahasa Inggris",nk:"Nilai Pendidikan Karakter",
+ mapel:"Pelajaran yang harus diperbaiki",sebab:"Penyebab nilai itu kurang",
+ juz:"Jumlah juz hafalan sekarang",
+ dulu:"Kebiasaan dulu",kini:"Kebiasaan sekarang",sikap:"Situasi yang mengubah sikapmu",
+ duluE:"Kebiasaan dulu",kiniE:"Kebiasaan sekarang",sikapE:"Situasi tadi",
+ proyek:"Nama proyek atau karya",peran:"Peranmu di proyek itu",sulit:"Kesulitan yang kamu hadapi",
+ solusi:"Caramu mengatasinya",skill:"Kemampuan yang kamu dapat",
+ peranE:"Peranmu di proyek itu",sulitE:"Kesulitan yang kamu hadapi",solusiE:"Caramu mengatasinya",skillE:"Kemampuan yang kamu dapat",
+ k1:"Kekuatan 1",k2:"Kekuatan 2",k3:"Kekuatan 3",t1:"Tantangan 1",t2:"Tantangan 2",hambat:"Kebiasaan yang menghambat",
+ k1E:"Kekuatan 1",k2E:"Kekuatan 2",k3E:"Kekuatan 3",t1E:"Tantangan 1",t2E:"Tantangan 2",hambatE:"Kebiasaan yang menghambat",
+ prestasi:"Prestasi yang diraih",capaian:"Capaian pribadi",momen:"Momen paling berkesan",ustaz:"Nama ustaz atau musyrif",
+ prestasiE:"Prestasi yang diraih",capaianE:"Capaian pribadi",momenE:"Momen paling berkesan",
+ target:"Target semester depan",langkah:"Langkah harian untuk target itu",
+ teman:"Teman untuk evaluasi mingguan",bantu:"Orang yang dimintai bantuan kalau mentok",
+ targetE:"Target semester depan",langkahE:"Langkah harian untuk target itu",
+ t9a:"Tabel \u00b7 Al-Qur'an \u00b7 Sekarang",t9b:"Tabel \u00b7 Al-Qur'an \u00b7 Target",
+ t9c:"Tabel \u00b7 Akademik \u00b7 Sekarang",t9d:"Tabel \u00b7 Akademik \u00b7 Target",
+ t9e:"Tabel \u00b7 Ibadah \u00b7 Sekarang",t9f:"Tabel \u00b7 Ibadah \u00b7 Target",
+ t9g:"Tabel \u00b7 Adab \u00b7 Sekarang",t9h:"Tabel \u00b7 Adab \u00b7 Target",
+ t9i:"Tabel \u00b7 IT dan English \u00b7 Sekarang",t9j:"Tabel \u00b7 IT dan English \u00b7 Target"};
+function labelIsi(k,ph){return LBL[k]||ph||k;}
+function indukEN(k){return (/E$/.test(k)&&k.length>1)?k.slice(0,-1):null;}
+function adaInduk(k){var i=indukEN(k);return (i&&document.querySelector('.isi[data-k="'+i+'"]'))?i:null;}
+function isiKe(k,v){
+ S.isi[k]=String(v||"").trim();save();
+ [].forEach.call(document.querySelectorAll('.isi[data-k="'+k+'"]'),function(sp){
+  if(sp.textContent!==S.isi[k])sp.textContent=S.isi[k];});
+ var inp=document.querySelector('[data-ik="'+k+'"]');
+ if(inp&&inp.value!==S.isi[k])inp.value=S.isi[k];
+ pinjamEN();tandaiIsian();stats();}
+function pinjamEN(){ /* kolom English kosong meminjam jawaban Indonesia, biar tidak terbaca kata petunjuk */
+ [].forEach.call(document.querySelectorAll(".isi[data-k]"),function(sp){
+  var k=sp.getAttribute("data-k"),ind=adaInduk(k);if(!ind)return;
+  var kosong=!(sp.textContent||"").trim(),pin=(S.isi[ind]||"").trim();
+  if(kosong&&pin){sp.setAttribute("data-ph",pin);sp.classList.add("pinjam");}
+  else{sp.setAttribute("data-ph",sp.getAttribute("data-ph0")||sp.getAttribute("data-ph"));sp.classList.remove("pinjam");}});}
+(function(){[].forEach.call(document.querySelectorAll(".isi[data-k]"),function(sp){
+ if(!sp.getAttribute("data-ph0"))sp.setAttribute("data-ph0",sp.getAttribute("data-ph")||"");});})();
+function gambarIsian(){
+ var box=document.getElementById("isiList");if(!box)return;
+ var h="";
+ ISIPETA.forEach(function(g){
+  var ic=(typeof SIC!=="undefined"&&SIC[g.n])?SIC[g.n][0]:"";
+  h+='<div class="igrp"><div class="igh"><s>'+ic+'</s><b>Slide '+g.n+'</b><span>'+esc(g.t)+'</span>'+
+     '<a href="#s'+g.n+'" class="igo">buka slide</a></div><div class="igb">';
+  g.b.forEach(function(r){
+   var ind=adaInduk(r.k);
+   h+='<label class="ir" data-ir="'+r.k+'"><span class="irl">'+esc(labelIsi(r.k,r.ph))+(ind?' <i class="iren">EN</i>':'')+'</span>'+
+      '<span class="irw"><input data-ik="'+r.k+'" maxlength="140" autocomplete="off" spellcheck="false" placeholder="'+esc(r.ph)+'" value="'+esc(S.isi[r.k]||"")+'">'+
+      (ind?'<button type="button" class="irc" data-salin="'+r.k+'" title="Salin jawaban Indonesia sebagai bahan awal">salin dari Indonesia</button>':'')+
+      '</span></label>';});
+  h+='</div></div>';});
+ box.innerHTML=h;tandaiIsian();}
+function tandaiIsian(){
+ var total=0,isi=0;
+ ISIPETA.forEach(function(g){g.b.forEach(function(r){total++;
+  var ada=!!(S.isi[r.k]||"").trim();if(ada)isi++;
+  var row=document.querySelector('[data-ir="'+r.k+'"]');
+  if(row)row.classList.toggle("kosong",!ada);});});
+ var e=document.getElementById("isTerisi");if(e)e.textContent=isi;
+ e=document.getElementById("isTotal");if(e)e.textContent="dari "+total+" kolom terisi";
+ e=document.getElementById("isFill");if(e)e.style.width=(total?Math.round(isi/total*100):0)+"%";
+ e=document.getElementById("isNama");if(e)e.textContent=SANTRI?("Naskah milik "+SANTRI):"";
+ [].forEach.call(document.querySelectorAll(".isi[data-k]"),function(sp){
+  sp.classList.toggle("blm",!(sp.textContent||"").trim());});}
+document.addEventListener("input",function(e){
+ var i=e.target.closest&&e.target.closest("[data-ik]");if(!i)return;
+ isiKe(i.getAttribute("data-ik"),i.value);});
+document.addEventListener("click",function(e){
+ var b=e.target.closest&&e.target.closest("[data-salin]");if(!b)return;
+ e.preventDefault();
+ var k=b.getAttribute("data-salin"),ind=adaInduk(k);if(!ind)return;
+ var v=(S.isi[ind]||"").trim();
+ if(!v){say("Jawaban Indonesia-nya belum diisi");return;}
+ isiKe(k,v);say("Tersalin. Sekarang ubah jadi kalimat Inggrismu sendiri");
+ var inp=document.querySelector('[data-ik="'+k+'"]');if(inp){inp.focus();inp.select();}});
+(function(){var b=document.getElementById("isLompat");if(!b)return;
+ b.onclick=function(){
+  var t=null;
+  ISIPETA.forEach(function(g){g.b.forEach(function(r){if(!t&&!(S.isi[r.k]||"").trim())t=r.k;});});
+  if(!t){say("Semua kolom sudah terisi, masya Allah");return;}
+  var inp=document.querySelector('[data-ik="'+t+'"]');
+  if(inp){try{inp.scrollIntoView({block:"center",behavior:"smooth"});}catch(e){}inp.focus();}};})();
 /* ---- gerbang: siapa yang latihan ---- */
 function esc(t){return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
 var KODE_MASUK=(function(){var m=(location.hash||"").match(/^#kode=(.+)$/);return m?bukaKode(m[1]):null;})();
@@ -1549,7 +1704,7 @@ drawer();
 isiPilihanSuara();setTimeout(isiPilihanSuara,500);setTimeout(isiPilihanSuara,1600);
 window.addEventListener("hashchange",function(){show((location.hash||"#mulai").slice(1),false);});
 show((location.hash||"#mulai").slice(1),false);
-isiBawa();
+isiBawa();pinjamEN();gambarIsian();
 if(!SANTRI||KODE_MASUK)bikinGate();
 })();
 </script>
