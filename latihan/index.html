@@ -169,6 +169,7 @@ background:var(--ylw);color:var(--on);border-radius:16px;padding:17px 18px 17px 
     <span class="chip">Kampung Qur'an Al Muawanah</span>
     <h1>Naskah <em>Presentasi</em> Rapor</h1>
     <p class="lede">Sepuluh slide, sekitar 12 menit bicara. Isi bagian kosongnya dengan datamu sendiri, latih sampai lancar, lalu tampil tanpa membaca layar.</p>
+    <div class="guru sapa" id="sapaHome"></div>
     <div class="apaini">
       <div class="aih"><span class="ai1">?</span><b>Website ini buat apa, sih?</b></div>
       <p>Hari Sabtu kamu akan berdiri di depan Ayah dan Bunda, menjelaskan rapormu sendiri. Bukan membaca, tapi <b>bercerita</b>. Website ini tempat kamu menyiapkan dan melatih apa yang akan kamu ucapkan, kalimat per kalimat, sampai hafal.</p>
@@ -278,10 +279,8 @@ justify-content:center;background:var(--lav);color:#fff;font-size:15px}
 display:flex;align-items:flex-end;justify-content:center;padding:26px 16px}
 .turbox{width:100%;max-width:560px;background:var(--pg2);border:1.5px solid var(--ln2);border-radius:22px;
 padding:20px 22px;box-shadow:0 18px 50px rgba(0,0,0,.5);display:grid;grid-template-columns:48px 1fr;gap:14px}
-.turbox>.gav{width:48px;height:48px}
-.turbox>.gav .ey{top:18px;width:6px;height:7px}
-.turbox>.gav .ey.ki{left:13px}.turbox>.gav .ey.ka{right:13px}
-.turbox>.gav .mo{top:28px}
+.turbox{grid-template-columns:62px 1fr}
+.turbox>.gav{width:62px;height:78px}
 .turtx b{display:block;font:800 19px var(--fh);color:var(--ink);margin-bottom:5px}
 .turtx p{margin:0;font:600 14px/1.65 var(--ff);color:var(--mut)}
 .turft{grid-column:1 / -1;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:4px}
@@ -312,28 +311,49 @@ justify-content:center;background:var(--ln);font-size:12px}
 .cd.pilih .st.pick{background:rgba(47,191,155,.22);box-shadow:inset 3px 0 0 var(--tea);padding-left:7px}
 .cd.sec.pilih .st.pick{background:rgba(47,191,155,.2)}
 /* balon pemandu */
-.guru{display:grid;grid-template-columns:44px 1fr;gap:13px;align-items:start;margin:16px 0 4px;padding:14px 16px;
+.guru{display:grid;grid-template-columns:74px 1fr;gap:14px;align-items:start;margin:16px 0 4px;padding:14px 16px 16px;
 border-radius:18px;background:linear-gradient(118deg,rgba(245,166,35,.16),rgba(140,125,240,.13));
 border:1.5px solid var(--ln2);position:relative;overflow:hidden}
 .guru::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--ylw)}
 .guru.beres{background:linear-gradient(118deg,rgba(47,191,155,.18),rgba(79,168,224,.12))}
 .guru.beres::before{background:var(--tea)}
-.gav{position:relative;width:46px;height:46px;border-radius:50%;flex:none;
-background:linear-gradient(145deg,#FFD88A,var(--ylw));box-shadow:var(--sh);
-animation:gbob 4.2s ease-in-out infinite}
-.gav .ey{position:absolute;top:17px;width:6px;height:7px;border-radius:50%;background:#3A2405;
-animation:gkedip 5.1s infinite}
-.gav .ey.ki{left:12px}.gav .ey.ka{right:12px}
-.gav .mo{position:absolute;left:50%;top:26px;width:16px;height:8px;margin-left:-8px;
-border-bottom:2.5px solid #3A2405;border-radius:0 0 16px 16px}
-.gav.senang{background:linear-gradient(145deg,#8DEBD0,var(--tea))}
-.gav.senang .mo{height:10px;width:20px;margin-left:-10px;border-bottom-width:3px}
-@keyframes gbob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-3px) rotate(-2deg)}}
-@keyframes gkedip{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.12)}}
-.guru.bicara .gav{animation:gbic .42s ease-in-out infinite}
-.guru.bicara .gav .mo{animation:gmul .42s ease-in-out infinite}
-@keyframes gbic{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
-@keyframes gmul{0%,100%{height:8px}50%{height:13px;border-radius:0 0 18px 18px}}
+.gav{position:relative;width:74px;height:92px;flex:none;overflow:visible}
+.gav svg{width:100%;height:100%;display:block;overflow:visible;animation:gbob 4.4s ease-in-out infinite;transform-origin:60px 140px}
+.gav .kulit{fill:#F6C99A}
+.gav .baju{fill:#2FBF9B}
+.gav .kerah{fill:#fff;opacity:.92}
+.gav .peci{fill:#17283D}
+.gav .alis{stroke:#3A2405;stroke-width:2.6;fill:none;stroke-linecap:round}
+.gav .mata{fill:#2A1A05;transform-origin:center;animation:gkedip 5.4s infinite}
+.gav .mata.ka{animation-delay:.06s}
+.gav .pipi{fill:#F09A8E;opacity:.45}
+.gav .senyum{stroke:#3A2405;stroke-width:2.8;fill:none;stroke-linecap:round}
+.gav .bibir{fill:#6B3B2A;opacity:0}
+.gav .bay{fill:rgba(0,0,0,.22)}
+.gav.senang .baju{fill:#F5A623}
+.gav.senang .senyum{d:path("M48 71 Q60 84 72 71")}
+@keyframes gbob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-4px) rotate(-1.6deg)}}
+@keyframes gkedip{0%,91%,100%{transform:scaleY(1)}94%{transform:scaleY(.1)}}
+.guru.bicara .gav svg{animation:gbic .5s ease-in-out infinite}
+.guru.bicara .gav .senyum{opacity:0}
+.guru.bicara .gav .bibir{opacity:1;animation:gmul .34s ease-in-out infinite}
+@keyframes gbic{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-3px) rotate(1.4deg)}}
+@keyframes gmul{0%,100%{ry:2;cy:75}50%{ry:6;cy:76}}
+@media(prefers-reduced-motion:reduce){.gav svg,.gav .mata{animation:none}}
+.guru.sapa{margin:20px 0 0;background:linear-gradient(118deg,rgba(47,191,155,.16),rgba(79,168,224,.12));
+border-color:var(--ln2)}
+.guru.sapa::before{background:var(--tea)}
+.guru.sapa .gnm{color:var(--tea)}
+.guru.sapa .gbtn{background:var(--tea)}
+.gsw{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--ln2);background:transparent;
+color:var(--mut);border-radius:999px;padding:8px 14px 8px 8px;font:700 11.8px var(--ff)}
+.gsw s{width:30px;height:17px;border-radius:999px;background:var(--ln);position:relative;
+text-decoration:none;transition:background .18s;flex:none}
+.gsw s::after{content:"";position:absolute;top:2.5px;left:3px;width:12px;height:12px;border-radius:50%;
+background:var(--mut);transition:transform .18s,background .18s}
+.gsw.on{color:var(--ink);border-color:var(--tea)}
+.gsw.on s{background:var(--tea)}
+.gsw.on s::after{transform:translateX(13px);background:var(--on)}
 .gnm{display:block;font:800 9.8px var(--ff);letter-spacing:.11em;text-transform:uppercase;
 color:var(--ylw);margin-bottom:3px}
 .guru.beres .gnm{color:var(--tea)}
@@ -357,9 +377,7 @@ font:800 13px var(--ff);text-decoration:none;background:var(--ylw);color:var(--o
 font-style:normal;font-size:11px;background:var(--pg2);border:1px solid var(--ln);color:var(--mut)}
 .gdots i.on{background:var(--tea);border-color:var(--tea);color:var(--on)}
 .gdots em{font-style:normal;font:800 11px var(--ff);color:var(--mut);margin-left:3px}
-@media(max-width:620px){.guru{grid-template-columns:40px 1fr;gap:10px}.gav{width:40px;height:40px}
-.gav .ey{top:14px;width:5px;height:6px}.gav .ey.ki{left:10px}.gav .ey.ka{right:10px}
-.gav .mo{top:22px;width:14px;margin-left:-7px}}
+@media(max-width:620px){.guru{grid-template-columns:54px 1fr;gap:10px}.gav{width:54px;height:68px}}
 /* halaman misi */
 .micd{margin:16px 0 14px;padding:16px 18px;border-radius:20px;color:#fff;
 background:linear-gradient(120deg,#8C7DF0,#4FA8E0 55%,#2FBF9B);box-shadow:0 6px 22px rgba(79,168,224,.3)}
@@ -1672,7 +1690,8 @@ H+='<section class="scr" id="panduan"><article class="sl" style="--c:var(--lav)"
 H+='<section class="scr" id="misi"><article class="sl" style="--c:var(--ylw)">'+
 '<div class="top"><span class="part">Misi latihan</span><span class="sno" id="miNama"></span></div>'+
 '<h2>Jalan menuju hari Sabtu</h2>'+
-'<p class="why">Sepuluh slide, empat misi tiap slide. Kerjakan berurutan, jangan lompat. Aku temani dari slide satu sampai selesai.</p>'+
+'<p class="why">Sepuluh slide. Empat misi tiap slide. Kerjakan urut ya, jangan lompat \u2014 nanti kamu sendiri yang bingung. Aku temani dari slide satu sampai beres.</p>'+
+'<div class="guru sapa"></div>'+
 '<div id="miCd" class="micd"></div>'+
 '<div class="mibar"><div class="mibx"><b id="miN">0</b><span>dari 40 misi selesai</span></div>'+
 '<div class="mibr"><i id="miFill"></i></div>'+
@@ -1785,7 +1804,10 @@ function show(id,push){
  if(cur==="bawa")isiBawa();
  if(cur==="isian")gambarIsian();
  if(cur==="misi"){gambarMisi();paintMiCd();}
- if(/^s\d+$/.test(cur))gambarGuru();
+ if(/^s\d+$/.test(cur)){gambarGuru();
+  if(INTERAKSI&&bacakanOtomatis())setTimeout(function(){
+   var bx=document.querySelector("#"+cur+" .guru");if(bx)ucapGuru(bx);},260);}
+ if(cur==="mulai"||cur==="misi")gambarSapa();
 stopSuara();
  if(cur==="video"){if(!document.querySelector("#vlist .vid"))drawVideos();}else{stopVideo();}
  var fno=document.getElementById("fxNo");if(fno)fno.textContent=SN[cur]?("Slide "+SN[cur].n+" dari 10"):"Naskah";
@@ -2237,21 +2259,81 @@ function tandaiMisi(n,k){
  mSt(n)[k]=true;save();
  var m=null;MISI.forEach(function(x){if(x.k===k)m=x;});
  say("Misi selesai: "+(m?m.t:"")+" · slide "+n);confetti(26);
- gambarGuru();gambarMisi();drawer();
+ gambarGuru();gambarMisi();gambarSapa();drawer();
  if(misiDone(n)===4)setTimeout(function(){confetti(48);say("Slide "+n+" tuntas empat misi. Masya Allah.");},700);}
 var GURU_NAMA="Kaafi";
 function panggil(){var n=(SANTRI||"").split(" ")[0];return n||"kamu";}
 function salamWaktu(){var j=new Date().getHours();
  if(j<10)return "Selamat pagi";if(j<15)return "Selamat siang";if(j<18)return "Selamat sore";return "Selamat malam";}
-var PUJI=["Bagus, {n}.","Mantap!","Terus begitu, {n}.","Alhamdulillah, maju lagi.","Nah, itu baru {n}.","Keren, lanjut."];
+var PUJI=["Nah, begitu dong {n}.","Mantap!","Terus, jangan berhenti.","Alhamdulillah, maju lagi.","Nah, itu baru {n}.","Keren. Lanjut.","Sip, satu lagi beres.","Bagus. Tahan terus ya."];
 function puji(){return PUJI[Math.floor(Math.random()*PUJI.length)].replace("{n}",panggil());}
-function wajahGuru(kelas){return '<div class="gav '+(kelas||"")+'"><i class="ey ki"></i><i class="ey ka"></i><i class="mo"></i></div>';}
+function wajahGuru(kelas){
+ return '<div class="gav '+(kelas||"")+'" aria-hidden="true"><svg viewBox="0 0 120 150">'+
+ '<ellipse class="bay" cx="60" cy="146" rx="40" ry="9"/>'+
+ '<path class="baju" d="M18 150 Q18 108 44 100 L60 110 L76 100 Q102 108 102 150 Z"/>'+
+ '<path class="kerah" d="M44 100 L60 110 L76 100 L68 98 L60 104 L52 98 Z"/>'+
+ '<rect class="kulit" x="51" y="84" width="18" height="18" rx="7"/>'+
+ '<ellipse class="kulit kup" cx="29" cy="62" rx="6" ry="8"/>'+
+ '<ellipse class="kulit kup" cx="91" cy="62" rx="6" ry="8"/>'+
+ '<ellipse class="kulit" cx="60" cy="58" rx="31" ry="33"/>'+
+ '<path class="peci" d="M31 40 Q60 10 89 40 Q60 30 31 40 Z"/>'+
+ '<rect class="peci" x="29" y="38" width="62" height="9" rx="4"/>'+
+ '<path class="alis" d="M42 46 Q49 42 56 46"/>'+
+ '<path class="alis" d="M64 46 Q71 42 78 46"/>'+
+ '<ellipse class="mata ki" cx="49" cy="57" rx="4.2" ry="5.2"/>'+
+ '<ellipse class="mata ka" cx="71" cy="57" rx="4.2" ry="5.2"/>'+
+ '<ellipse class="pipi" cx="40" cy="68" rx="6" ry="4"/>'+
+ '<ellipse class="pipi" cx="80" cy="68" rx="6" ry="4"/>'+
+ '<path class="senyum" d="M50 72 Q60 81 70 72"/>'+
+ '<ellipse class="bibir" cx="60" cy="75" rx="7" ry="2"/>'+
+ '</svg></div>';}
 var TEKSGURU={
- isi:["Ada {x} kolom yang belum diisi di slide ini.","Naskahmu belum jadi naskahmu sendiri kalau kolomnya masih kosong. Isi dulu, baru latihan bicara."],
- dengar:["Sekarang dengarkan dulu.","Tekan Dengarkan, lalu ikuti jedanya. Perhatikan di mana suaranya berhenti sebentar — di situ kamu juga harus berhenti."],
- baca:["Giliranmu bicara.","Tekan tombol di bawah, lalu baca keras naskahnya. Target slide ini {d}. Jangan dibisikkan, keluarkan suaranya."],
- ok:["Hampir tuntas.","Coba sekali lagi tanpa melihat layar. Kalau sudah bisa, tandai lancar di kanan bawah."],
- beres:["Slide ini tuntas.","Empat misi selesai. Lanjut ke slide berikutnya, atau ulangi kalau masih mau memperhalus."]};
+ isi:["Nah, ini dulu.","Jujur ya, masih ada {x} kolom kosong di slide ini. Naskahnya belum jadi punyamu kalau masih bolong. Isi dulu, baru kita latihan bicara."],
+ dengar:["Dengerin dulu, baru tirukan.","Tekan Dengarkan. Perhatikan di mana suaranya berhenti sebentar \u2014 di situ kamu juga berhenti. Itu rahasianya biar tidak kedengaran lagi membaca."],
+ baca:["Sekarang giliranmu.","Tekan tombolnya, terus baca keras. Target slide ini {d}. Jangan dibisikkan ya, keluarkan suaranya. Salah tidak apa-apa, ini masih latihan."],
+ ok:["Sedikit lagi.","Coba sekali lagi tanpa lihat layar. Kalau sudah bisa, tandai lancar. Kalau belum, ulang saja \u2014 tidak ada yang buru-buru."],
+ beres:["Slide ini beres.","Empat misi selesai, rapi. Lanjut slide berikutnya, atau ulang lagi kalau mau lebih halus."]};
+var KSUARA="kaafi-bacakan";var INTERAKSI=false;
+document.addEventListener("click",function(){INTERAKSI=true;},true);
+document.addEventListener("keydown",function(){INTERAKSI=true;},true);
+function bacakanOtomatis(){return lsGet(KSUARA)==="1";}
+function ucapGuru(box){
+ if(!box||!suaraAda())return;
+ var jb=box.querySelector(".gtx b"),pp=box.querySelector(".gtx p");
+ if(!jb||!pp)return;
+ var v=suaraTerpilih("id");if(!v)return;
+ stopSuara();VO.play=true;
+ var u=new SpeechSynthesisUtterance(jb.textContent+". "+pp.textContent);
+ u.voice=v;u.lang=v.lang;u.rate=1;u.pitch=1.03;
+ box.classList.add("bicara");
+ u.onend=function(){box.classList.remove("bicara");VO.play=false;};
+ u.onerror=function(){box.classList.remove("bicara");VO.play=false;};
+ try{speechSynthesis.speak(u);}catch(e){box.classList.remove("bicara");}}
+function tombolSuara(){
+ return '<button class="gsw'+(bacakanOtomatis()?" on":"")+'" data-gsw="1" title="Kaafi membacakan sendiri tiap kamu buka slide"><s></s>Kaafi bacakan sendiri</button>';}
+document.addEventListener("click",function(e){
+ var b=e.target.closest&&e.target.closest("[data-gsw]");if(!b)return;
+ var on=!bacakanOtomatis();lsSet(KSUARA,on?"1":"0");
+ [].forEach.call(document.querySelectorAll("[data-gsw]"),function(x){x.classList.toggle("on",on);});
+ if(on){say("Mulai sekarang aku bacakan sendiri tiap kamu buka slide.");ucapGuru(b.closest(".guru"));}
+ else{stopSuara();say("Oke, aku diam dulu. Tekan Dengarkan aku kalau butuh.");}});
+function gambarSapa(){
+ var akt=slideAktif(),tot=misiTotal(),ms=HARI_H-new Date();
+ var d=Math.max(0,Math.floor(ms/86400000)),judul,isi;
+ if(tot===0){judul="Assalamualaikum, "+panggil()+"!";
+  isi="Aku Kaafi, yang menemani kamu latihan sampai hari Sabtu. Kita mulai dari slide 1 ya. Pelan-pelan saja, tidak ada yang buru-buru.";}
+ else if(tot>=SL.length*4){judul="Masya Allah, "+panggil()+".";
+  isi="Empat puluh misi tuntas semua. Tinggal dijaga sampai Sabtu. Satu lagi: PPT-nya sudah masuk folder Drive belum?";}
+ else{judul=salamWaktu()+", "+panggil()+"!";
+  isi="Kamu sudah sampai "+tot+" dari 40 misi, sekarang giliran slide "+akt+". "+
+   (d<=0?"Hari ini hari H. Tarik napas, kamu sudah siap.":(d<=1?"Besok hari H. Malam ini satu putaran penuh saja, lalu tidur cukup.":"Tinggal "+d+" hari lagi. Ayo, sedikit lagi."));}
+ [].forEach.call(document.querySelectorAll(".guru.sapa"),function(box){
+  box.className="guru sapa"+(tot>=SL.length*4?" beres":"");
+  box.innerHTML=wajahGuru(tot>=SL.length*4?"senang":"")+
+   '<div class="gtx"><span class="gnm">'+GURU_NAMA+' \u00b7 pemandumu</span>'+
+   '<b>'+judul+'</b><p>'+isi+'</p>'+
+   '<div class="gfoot"><a class="gbtn" href="#s'+akt+'">'+(tot===0?"Mulai dari slide 1":"Lanjut di slide "+akt)+'</a>'+
+   '<button class="gsay" data-gsay="0"><s>\u25B6</s>Dengarkan aku</button>'+tombolSuara()+'</div></div>';});}
 function gambarGuru(){
  var akt=slideAktif();
  SL.forEach(function(sl){
@@ -2273,7 +2355,7 @@ function gambarGuru(){
    '<div class="gtx"><span class="gnm">'+GURU_NAMA+' \u00b7 pemandumu</span>'+
    '<b>'+judul+'</b><p>'+sapa+isi+'</p>'+
    '<div class="gfoot">'+tomb+
-   '<button class="gsay" data-gsay="'+sl.n+'"><s>\u25B6</s>Dengarkan aku</button>'+
+   '<button class="gsay" data-gsay="'+sl.n+'"><s>\u25B6</s>Dengarkan aku</button>'+tombolSuara()+
    '<span class="gdots">'+dots+'<em>'+done+'/4 misi</em></span></div></div>';});}
 document.addEventListener("click",function(e){
  var b=e.target.closest&&e.target.closest("[data-gsay]");if(!b)return;
@@ -2447,7 +2529,7 @@ function terapkanKeHalaman(){
   var v=S.isi[sp.getAttribute("data-k")]||"";if(sp.textContent!==v)sp.textContent=v;});
  try{pinjamEN();}catch(e){}
  try{tandaiIsian();gambarIsian();}catch(e){}
- try{gambarGuru();gambarMisi();}catch(e){}
+ try{gambarGuru();gambarMisi();gambarSapa();}catch(e){}
  try{markOk();paintTicks();stats();paintLevel();}catch(e){}
  try{drawer();isiBawa();paintCD();paintMiCd();}catch(e){}}
 function pesanSimpan(){
@@ -2506,13 +2588,13 @@ function bikinGate(){
  if(bt)bt.onclick=function(){KODE_MASUK=null;bersihHash();if(SANTRI){g.parentNode.removeChild(g);}else{bikinGate();}};}
 /* ---- tur singkat untuk yang baru pertama kali ---- */
 function turLangkah(){return [
- {t:salamWaktu()+", "+panggil()+"! Aku "+GURU_NAMA+".",p:"Aku pemandumu di sini. Website ini bukan buat dibaca-baca saja \u2014 ini tempat kamu latihan sampai benar-benar siap hari Sabtu. Aku temani dari slide satu sampai selesai.",s:""},
- {t:"Mulai dari sini",p:"Menu kuning Misi latihan adalah peta latihanmu. Sepuluh slide, tiap slide ada empat tugas kecil. Kerjakan berurutan, jangan lompat.",s:".tl.mis"},
- {t:"Isi dulu naskahmu",p:"Tulisan bergaris merah di naskah artinya kolom kosong. Klik lalu ketik datamu sendiri. Semua kolom bisa kamu isi sekaligus lewat menu Isi naskahku.",s:".tl[href='#isian']"},
- {t:"Dengarkan, lalu tirukan",p:"Di bawah tiap naskah ada tombol Dengarkan. Website akan membacakannya. Kalimat yang susah bisa kamu klik dan ulang berkali-kali.",s:""},
- {t:"Jangan lupa kumpulkan PPT",p:"Tombol merah di atas layar. Di dalamnya ada nama file yang benar dan link folder Drive kelasmu.",s:".hkum"},
- {t:"Simpan alamat website ini",p:"Supaya besok tidak usah mencari lagi. Di komputer tekan Ctrl dan D lalu Simpan. Di HP tekan tombol Bagikan lalu Tambahkan ke Layar Utama.",s:".smpn"},
- {t:"Kalau bingung, tekan Bingung? Baca ini",p:"Ada di menu paling bawah. Isinya penjelasan semua tombol pakai bahasa gampang. Selamat berlatih "+panggil()+", semoga Ayah Bunda bangga.",s:".tl[href='#panduan']"}];}
+ {t:salamWaktu()+", "+panggil()+"! Aku "+GURU_NAMA+".",p:"Jujur ya, berdiri di depan Ayah dan Bunda itu bikin deg-degan. Makanya ada website ini. Bukan buat dibaca-baca, tapi buat latihan sampai kamu benar-benar siap Sabtu nanti. Aku temani dari slide satu sampai beres.",s:""},
+ {t:"Mulai dari sini",p:"Menu kuning Misi latihan itu peta kamu. Sepuluh slide, tiap slide empat tugas kecil. Kerjakan urut ya, jangan lompat-lompat \u2014 nanti kamu sendiri yang bingung.",s:".tl.mis"},
+ {t:"Isi dulu naskahmu",p:"Tulisan bergaris merah itu artinya masih kosong. Klik, terus ketik datamu sendiri. Malas mencari satu-satu? Buka menu Isi naskahku, semuanya terkumpul di situ.",s:".tl[href='#isian']"},
+ {t:"Dengerin dulu, baru tirukan",p:"Di bawah tiap naskah ada tombol Dengarkan. Nanti dibacakan. Ada kalimat yang lidahmu susah? Klik kalimatnya, terus ulang sampai lancar. Boleh sepuluh kali, tidak ada yang marah.",s:""},
+ {t:"Jangan sampai lupa yang ini",p:"Tombol merah di atas. Isinya nama file yang benar dan link folder Drive kelasmu. Latihanmu sebagus apa pun tidak dihitung kalau PPT-nya belum masuk.",s:".hkum"},
+ {t:"Simpan alamatnya sekarang",p:"Biar besok tidak mencari-cari lagi. Di komputer tekan Ctrl dan D lalu Simpan. Di HP tekan Bagikan lalu Tambahkan ke Layar Utama. Lima detik, selesai.",s:".smpn"},
+ {t:"Bingung? Ada tempatnya",p:"Menu paling bawah, namanya Bingung? Baca ini. Semua tombol dijelaskan pakai bahasa gampang. Sudah, segitu dulu. Selamat latihan "+panggil()+" \u2014 semoga Ayah Bunda bangga Sabtu nanti.",s:".tl[href='#panduan']"}];}
 var KTUR="rapor-tur-selesai";
 function turSudah(){return lsGet(KTUR)==="1";}
 function bukaTur(){
@@ -2560,7 +2642,7 @@ drawer();
 isiPilihanSuara();setTimeout(isiPilihanSuara,500);setTimeout(isiPilihanSuara,1600);
 window.addEventListener("hashchange",function(){show((location.hash||"#mulai").slice(1),false);});
 show((location.hash||"#mulai").slice(1),false);
-isiBawa();pinjamEN();gambarIsian();gambarGuru();gambarMisi();pasangPick();paintMiCd();
+isiBawa();pinjamEN();gambarIsian();gambarGuru();gambarMisi();gambarSapa();pasangPick();paintMiCd();
 if(!SANTRI||KODE_MASUK)bikinGate();
 else{if(!turSudah())setTimeout(bukaTur,650);setTimeout(function(){lsSet("rapor-cek","1");pesanSimpan();},300);}
 })();
