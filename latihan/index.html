@@ -681,6 +681,12 @@ background:linear-gradient(135deg,var(--lav),var(--blu));color:#fff;font:800 16p
 .dwho em{display:block;font-style:normal;font:600 10.5px var(--ff);color:var(--mut);margin-top:1px}
 .dwho button{border:1px solid var(--ln2);border-radius:999px;padding:6px 11px;font:800 11px var(--ff);color:var(--ink);background:var(--pg2)}
 .dwho button:hover{background:var(--lav);border-color:var(--lav);color:#fff}
+#wrnsimpan{position:fixed;left:14px;right:14px;bottom:88px;z-index:240;max-width:520px;margin:0 auto;
+background:var(--cor);color:#fff;border-radius:18px;padding:15px 17px;box-shadow:0 12px 32px rgba(0,0,0,.45)}
+#wrnsimpan b{display:block;font:800 14.5px var(--ff);margin-bottom:5px}
+#wrnsimpan span{display:block;font:600 12.8px/1.6 var(--ff);color:rgba(255,255,255,.94)}
+#wrnsimpan button{margin-top:11px;background:#fff;color:var(--cor);border-radius:999px;
+padding:8px 18px;font:800 12.5px var(--ff)}
 #gate{position:fixed;inset:0;z-index:200;background:var(--pg);overflow-y:auto;display:flex;
 align-items:center;justify-content:center;padding:28px 18px}
 #gate .gin{width:100%;max-width:520px;text-align:center}
@@ -984,8 +990,8 @@ var GAYA={a:{n:"Santun agamis",c:"var(--tea)",k:"Banyak syukur dan doa. Paling p
 
 /* ---- suara: pembaca naskah ---- */
 var VO={play:false,antre:[],kode:"en"};
-var VSET={};try{VSET=JSON.parse(localStorage.getItem("suara-rapor")||"{}");}catch(e){VSET={};}
-function simpanSuara(){try{localStorage.setItem("suara-rapor",JSON.stringify(VSET));}catch(e){}}
+var VSET={};try{VSET=JSON.parse(lsGet("suara-rapor")||"{}");}catch(e){VSET={};}
+function simpanSuara(){lsSet("suara-rapor",JSON.stringify(VSET));}
 function suaraAda(){return typeof speechSynthesis!=="undefined"&&typeof SpeechSynthesisUtterance!=="undefined";}
 function nilaiSuara(v,kode){
  var n=(v.name||""),L=(v.lang||"").toLowerCase().replace("_","-"),s=0;
@@ -1261,22 +1267,42 @@ var CHK=["Jurnal refleksi 8 pertanyaan sudah diisi dengan kalimat sendiri",
 "File PPT sudah diunggah ke folder Drive kelas, namanya sudah benar",
 "Seragam rapi, laptop atau proyektor sudah dicoba satu hari sebelumnya"];
 
+/* ---- penyimpanan tahan banting: localStorage -> cookie -> memori ---- */
+var MEM={},SIMPAN_OK=true,SIMPAN_CEK=false;
+function ckSet(k,v){try{if(v.length>3600)return false;
+ document.cookie=encodeURIComponent(k)+"="+encodeURIComponent(v)+";path=/;max-age=31536000;SameSite=Lax";
+ return ckGet(k)===v;}catch(e){return false;}}
+function ckGet(k){try{var n=encodeURIComponent(k).replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+ var m=document.cookie.match("(^|;\\s*)"+n+"=([^;]*)");return m?decodeURIComponent(m[2]):null;}catch(e){return null;}}
+function lsSet(k,v){
+ v=String(v);var ok=false;
+ try{localStorage.setItem(k,v);ok=(localStorage.getItem(k)===v);}catch(e){ok=false;}
+ MEM[k]=v;
+ if(!ok){if(!ckSet(k,v)){SIMPAN_OK=false;}}
+ SIMPAN_CEK=true;return ok;}
+function lsGet(k){
+ try{var v=localStorage.getItem(k);if(v!==null&&v!==undefined)return v;}catch(e){}
+ var c=ckGet(k);if(c!==null)return c;
+ return (k in MEM)?MEM[k]:null;}
+function lsDel(k){try{localStorage.removeItem(k);}catch(e){}
+ try{document.cookie=encodeURIComponent(k)+"=;path=/;max-age=0";}catch(e){}
+ delete MEM[k];}
 /* ---- naskah per santri: satu PC bisa dipakai banyak santri ---- */
 var KBASE="naskah-rapor-v3",KWHO="rapor-santri-aktif",KLIST="rapor-santri-daftar";
 var SANTRI="",S=kosongS();
 function kosongS(){return {isi:{},chk:{},ok:{},t:"l",en:false,runs:0,days:[],best:0,kil:0,g:"a",m:{},pick:{}};}
 function kunci(n){return KBASE+"::"+n.toLowerCase();}
-function daftarSantri(){try{var a=JSON.parse(localStorage.getItem(KLIST)||"[]");return Array.isArray(a)?a:[];}catch(e){return [];}}
-function simpanDaftar(a){try{localStorage.setItem(KLIST,JSON.stringify(a));}catch(e){}}
+function daftarSantri(){try{var a=JSON.parse(lsGet(KLIST)||"[]");return Array.isArray(a)?a:[];}catch(e){return [];}}
+function simpanDaftar(a){lsSet(KLIST,JSON.stringify(a));}
 function samakan(n){var L=daftarSantri();for(var i=0;i<L.length;i++)if(L[i].toLowerCase()===n.toLowerCase())return L[i];return null;}
 function terap(d){var k=kosongS();
  S.isi=d.isi||k.isi;S.chk=d.chk||k.chk;S.ok=d.ok||k.ok;S.t=d.t||k.t;S.en=!!d.en;
  S.runs=d.runs||0;S.days=d.days||[];S.best=d.best||0;S.kil=d.kil||0;S.g=d.g||"a";
  S.m=d.m||{};S.pick=d.pick||{};}
 function muatSantri(n){SANTRI=n;var d=kosongS();
- try{var r=localStorage.getItem(kunci(n));if(r){var x=JSON.parse(r);if(x&&typeof x==="object")d=x;}}catch(e){}
+ try{var r=lsGet(kunci(n));if(r){var x=JSON.parse(r);if(x&&typeof x==="object")d=x;}}catch(e){}
  terap(d);}
-function save(){if(!SANTRI)return;try{localStorage.setItem(kunci(SANTRI),JSON.stringify(S));}catch(e){}}
+function save(){if(!SANTRI)return;lsSet(kunci(SANTRI),JSON.stringify(S));}
 /* kode naskah: dibawa pindah PC lewat link */
 function bungkusKode(){
  var d={v:1,n:SANTRI,isi:S.isi,chk:S.chk,ok:S.ok,g:S.g,runs:S.runs,best:S.best,days:S.days,kil:S.kil,m:S.m,pick:S.pick};
@@ -1293,19 +1319,20 @@ function tulisProfil(nama,d){
  var ada=samakan(n);if(ada)n=ada;else{var L=daftarSantri();L.push(n);simpanDaftar(L);}
  if(d){var k=kosongS();k.isi=d.isi||{};k.chk=d.chk||{};k.ok=d.ok||{};k.g=d.g||"a";
   k.runs=d.runs||0;k.best=d.best||0;k.days=d.days||[];k.kil=d.kil||0;k.m=d.m||{};k.pick=d.pick||{};
-  try{localStorage.setItem(kunci(n),JSON.stringify(k));}catch(e){}}
- try{localStorage.setItem(KWHO,n);}catch(e){}
+  lsSet(kunci(n),JSON.stringify(k));}
+ lsSet(KWHO,n);
  return n;}
 function bersihHash(){try{history.replaceState(null,"",location.pathname+location.search);}catch(e){location.hash="";}}
 (function(){ /* pindahkan data versi lama ke satu profil */
- try{var lama=localStorage.getItem(KBASE);
+ try{var lama=lsGet(KBASE);
   if(lama&&!daftarSantri().length){var x=JSON.parse(lama);
    if(x&&typeof x==="object"&&x.isi&&Object.keys(x.isi).length){
     var nm=(x.isi.nama||"").trim()||"Naskah lama";tulisProfil(nm,x);}
-   localStorage.removeItem(KBASE);}}catch(e){}})();
-try{SANTRI=localStorage.getItem(KWHO)||"";}catch(e){SANTRI="";}
-if(SANTRI&&!samakan(SANTRI))SANTRI="";
-if(SANTRI)muatSantri(SANTRI);
+   lsDel(KBASE);}}catch(e){}})();
+SANTRI=lsGet(KWHO)||"";
+if(SANTRI){var _p=samakan(SANTRI);
+ if(_p)SANTRI=_p;else{var _L=daftarSantri();_L.push(SANTRI);simpanDaftar(_L);}
+ muatSantri(SANTRI);}
 document.documentElement.setAttribute("data-t",S.t);
 
 function baris(t){
@@ -2064,12 +2091,37 @@ document.addEventListener("click",function(e){
 /* ---- gerbang: siapa yang latihan ---- */
 function esc(t){return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
 var KODE_MASUK=(function(){var m=(location.hash||"").match(/^#kode=(.+)$/);return m?bukaKode(m[1]):null;})();
+function terapkanKeHalaman(){
+ [].forEach.call(document.querySelectorAll(".isi[data-k]"),function(sp){
+  var v=S.isi[sp.getAttribute("data-k")]||"";if(sp.textContent!==v)sp.textContent=v;});
+ try{pinjamEN();}catch(e){}
+ try{tandaiIsian();gambarIsian();}catch(e){}
+ try{gambarGuru();gambarMisi();}catch(e){}
+ try{markOk();paintTicks();stats();paintLevel();}catch(e){}
+ try{drawer();isiBawa();paintCD();paintMiCd();}catch(e){}}
+function pesanSimpan(){
+ if(SIMPAN_OK)return;
+ var b=document.getElementById("wrnsimpan");
+ if(!b){b=document.createElement("div");b.id="wrnsimpan";document.body.appendChild(b);}
+ b.innerHTML='<b>Peramban ini tidak bisa menyimpan naskahmu.</b>'+
+  '<span>Isianmu hanya bertahan selama halaman ini terbuka. Biasanya ini terjadi kalau kamu memakai '+
+  'mode Penjelajahan Pribadi di Safari. Tutup mode itu, atau buka di Chrome, lalu masuk lagi.</span>'+
+  '<button id="wrnx">Mengerti</button>';
+ document.getElementById("wrnx").onclick=function(){b.remove();};}
 function mulaiDengan(n){
  n=String(n||"").trim().replace(/\s+/g," ").slice(0,40);
  if(!n){var i=document.getElementById("gnama");if(i){i.focus();i.classList.add("err");}return;}
- var baru=!samakan(n),nm=tulisProfil(n,null);
- if(baru){muatSantri(nm);if(!(S.isi.nama||"").trim()){S.isi.nama=nm.split(" ")[0];save();}}
- bersihHash();location.reload();}
+ var ada=samakan(n),nm=tulisProfil(n,null);
+ muatSantri(nm);
+ if(!ada&&!(S.isi.nama||"").trim()){S.isi.nama=nm.split(" ")[0];}
+ save();
+ bersihHash();
+ if(ada){location.reload();return;}
+ var g=document.getElementById("gate");if(g)g.parentNode.removeChild(g);
+ terapkanKeHalaman();
+ say("Siap, "+nm.split(" ")[0]+"! Naskahmu disimpan dengan namamu.");
+ pesanSimpan();
+ if(!turSudah())setTimeout(bukaTur,500);}
 function bikinGate(){
  var ada=document.getElementById("gate");if(ada)ada.parentNode.removeChild(ada);
  var g=document.createElement("div");g.id="gate";
@@ -2109,7 +2161,7 @@ var TUR=[
  {t:"Jangan lupa kumpulkan PPT",p:"Tombol merah di atas layar. Di dalamnya ada nama file yang benar dan link folder Drive kelasmu.",s:".hkum"},
  {t:"Kalau bingung, tekan Bingung? Baca ini",p:"Ada di menu paling bawah. Isinya penjelasan semua tombol pakai bahasa gampang. Selamat berlatih, semoga Ayah Bunda bangga.",s:".tl[href='#panduan']"}];
 var KTUR="rapor-tur-selesai";
-function turSudah(){try{return localStorage.getItem(KTUR)==="1";}catch(e){return true;}}
+function turSudah(){return lsGet(KTUR)==="1";}
 function bukaTur(){
  var i=0,lama=document.getElementById("tur");if(lama)lama.remove();
  var w=document.createElement("div");w.id="tur";document.body.appendChild(w);
@@ -2131,10 +2183,10 @@ function bukaTur(){
   var pv=document.getElementById("turPrev");if(pv)pv.onclick=function(){i--;gambar();};}
  function tutup(){
   [].forEach.call(document.querySelectorAll(".turhi"),function(x){x.classList.remove("turhi");});
-  w.remove();try{localStorage.setItem(KTUR,"1");}catch(e){}
+  w.remove();lsSet(KTUR,"1");
   say("Kalau lupa, buka menu Bingung? Baca ini.");}
  gambar();}
-function gantiSantri(){try{localStorage.setItem(KWHO,"");}catch(e){}bersihHash();location.reload();}
+function gantiSantri(){lsSet(KWHO,"");bersihHash();location.reload();}
 /* ---- layar bawa naskah ---- */
 function isiBawa(){
  var out=document.getElementById("bwOut");if(!out)return;
@@ -2155,7 +2207,7 @@ window.addEventListener("hashchange",function(){show((location.hash||"#mulai").s
 show((location.hash||"#mulai").slice(1),false);
 isiBawa();pinjamEN();gambarIsian();gambarGuru();gambarMisi();pasangPick();paintMiCd();
 if(!SANTRI||KODE_MASUK)bikinGate();
-else if(!turSudah())setTimeout(bukaTur,650);
+else{if(!turSudah())setTimeout(bukaTur,650);setTimeout(function(){lsSet("rapor-cek","1");pesanSimpan();},300);}
 })();
 </script>
 </body>
