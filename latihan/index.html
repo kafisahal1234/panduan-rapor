@@ -209,14 +209,14 @@ padding-left:12px;border-left:1px solid var(--ln)}
 .sl h2{font-size:26px;margin:14px 0 0;letter-spacing:-.03em;text-wrap:balance}
 .why{margin:10px 0 0;font-size:14.5px;line-height:1.6;color:var(--mut);max-width:62ch;border-left:3px solid var(--c);padding-left:13px}
 .aud{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px}
-.aud>button{display:inline-flex;align-items:center;gap:9px;border-radius:999px;padding:9px 16px 9px 9px;
+.aud .spk{display:inline-flex;align-items:center;gap:9px;border-radius:999px;padding:9px 16px 9px 9px;
 background:var(--tea);color:var(--on);font:800 13px var(--ff);box-shadow:var(--sh);
 transition:transform .16s cubic-bezier(.3,1.4,.5,1)}
-.aud>button:hover{transform:translateY(-2px)}
-.aud>button s{width:24px;height:24px;border-radius:50%;background:rgba(0,0,0,.18);display:flex;
+.aud .spk:hover{transform:translateY(-2px)}
+.aud .spk s{width:24px;height:24px;border-radius:50%;background:rgba(0,0,0,.18);display:flex;
 align-items:center;justify-content:center;text-decoration:none;font-size:11px}
-.aud.on>button{background:var(--cor);color:#fff}
-.aud.on>button s::before{content:""}
+.aud.on .spk{background:var(--cor);color:#fff}
+.aud.on .spk s::before{content:""}
 .rt{display:inline-flex;align-items:center;gap:5px}
 .rt i{font-style:normal;font:700 10px var(--ff);letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin-right:3px}
 .rt button{border:1px solid var(--ln);border-radius:999px;padding:6px 11px;font:700 11.5px var(--ff);color:var(--mut)}
@@ -227,7 +227,60 @@ align-items:center;justify-content:center;text-decoration:none;font-size:11px}
 border-radius:999px;padding:6px 10px;font:700 11.5px var(--ff);cursor:pointer}
 .vs select:hover{border-color:var(--ln2)}
 
-.ptip{flex-basis:100%;display:none;font-style:normal;font:700 11.8px/1.5 var(--ff);color:var(--tea)}
+.ptip{font-style:normal;font:700 11.8px/1.5 var(--ff);color:var(--tea);flex:1;min-width:150px}
+.aud{display:block}
+.arow{display:flex;flex-wrap:wrap;align-items:center;gap:9px;margin-top:9px}
+.arow:first-child{margin-top:0}
+.aud .apil,.aud .aadv{display:none}
+.aud.pil .apil{display:flex}
+.aud.adv .aadv{display:flex}
+.advbtn{display:inline-flex;align-items:center;gap:7px;border:1.5px solid var(--ln2);background:var(--pg2);
+color:var(--mut);border-radius:999px;padding:8px 14px 8px 8px;font:800 12.5px var(--ff)}
+.advbtn s{width:22px;height:22px;border-radius:50%;text-decoration:none;display:flex;align-items:center;
+justify-content:center;background:var(--ln);font-size:12px}
+.advbtn.on{background:var(--blu);border-color:var(--blu);color:#fff}
+.advbtn.on s{background:rgba(255,255,255,.26)}
+.pilbtn:hover,.advbtn:hover{transform:translateY(-2px)}
+.vs i{max-width:none}
+/* halaman panduan */
+.pnd{margin-top:16px}
+.pg{margin-bottom:14px;border:1.5px solid var(--ln);border-radius:18px;overflow:hidden;background:var(--pg2)}
+.pgh{display:flex;align-items:center;gap:10px;padding:12px 15px;background:rgba(140,125,240,.12);border-bottom:1.5px solid var(--ln)}
+.pgh s{width:30px;height:30px;border-radius:10px;text-decoration:none;display:flex;align-items:center;
+justify-content:center;background:var(--lav);color:#fff;font-size:15px}
+.pgh b{font:800 15px var(--fh);color:var(--ink)}
+.pgb{padding:6px 15px 13px}
+.pr{display:grid;grid-template-columns:210px 1fr;gap:14px;padding:10px 0;border-bottom:1px dashed var(--ln)}
+.pgb .pr:last-child{border-bottom:0}
+.prn{font:800 13px var(--ff);color:var(--ylw)}
+.prd{font:600 13.5px/1.62 var(--ff);color:var(--mut)}
+@media(max-width:760px){.pr{grid-template-columns:1fr;gap:3px}}
+/* tur perkenalan */
+#tur{position:fixed;inset:0;z-index:260;background:rgba(5,10,18,.72);backdrop-filter:blur(2px);
+display:flex;align-items:flex-end;justify-content:center;padding:26px 16px}
+.turbox{width:100%;max-width:560px;background:var(--pg2);border:1.5px solid var(--ln2);border-radius:22px;
+padding:20px 22px;box-shadow:0 18px 50px rgba(0,0,0,.5);display:grid;grid-template-columns:48px 1fr;gap:14px}
+.turav{width:48px;height:48px;border-radius:16px;display:flex;align-items:center;justify-content:center;
+font-size:22px;color:var(--on);background:linear-gradient(135deg,#FFC24D,var(--ylw));box-shadow:var(--sh)}
+.turtx b{display:block;font:800 19px var(--fh);color:var(--ink);margin-bottom:5px}
+.turtx p{margin:0;font:600 14px/1.65 var(--ff);color:var(--mut)}
+.turft{grid-column:1 / -1;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:4px}
+.turdot{display:inline-flex;gap:6px}
+.turdot i{width:7px;height:7px;border-radius:50%;background:var(--ln2)}
+.turdot i.on{background:var(--ylw);width:20px;border-radius:4px}
+.turbtn{display:inline-flex;gap:8px;flex-wrap:wrap}
+.turbtn button{border:1.5px solid var(--ln2);background:transparent;color:var(--mut);
+border-radius:999px;padding:9px 16px;font:700 13px var(--ff)}
+.turbtn button:hover{color:var(--ink)}
+.turbtn button.pri{background:var(--ylw);border-color:var(--ylw);color:var(--on);font-weight:800}
+.turhi{position:relative;z-index:270;box-shadow:0 0 0 4px var(--ylw),0 0 0 12px rgba(245,166,35,.28)!important;
+border-radius:16px;animation:turp 1.6s ease-in-out infinite}
+@keyframes turp{50%{box-shadow:0 0 0 4px var(--ylw),0 0 0 18px rgba(245,166,35,.12)}}
+/* kartu menu: nama + penjelasan satu baris */
+#drap a.tl{display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:center;text-align:left}
+#drap a.tl span b{display:block;font:800 13px var(--ff);line-height:1.25}
+#drap a.tl span u{display:block;text-decoration:none;font:600 10.6px/1.35 var(--ff);opacity:.72;margin-top:1px}
+
 .pilbtn{display:inline-flex;align-items:center;gap:7px;border:1.5px solid var(--ln2);background:var(--pg2);
 color:var(--mut);border-radius:999px;padding:8px 14px 8px 8px;font:800 12.5px var(--ff)}
 .pilbtn s{width:22px;height:22px;border-radius:50%;text-decoration:none;display:flex;align-items:center;
@@ -571,9 +624,9 @@ animation:pl 1.9s ease-in-out infinite}
 #drap .pn{position:absolute;top:0;bottom:0;left:0;width:88%;max-width:340px;background:var(--pg);
 overflow-y:auto;padding:16px 14px calc(16px + env(safe-area-inset-bottom))}
 
-.dash{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0 4px}
-.dash .tl{padding:7px 10px 7px 6px;font-size:11.8px;gap:7px;justify-content:flex-start}
-.dash .tl s{width:21px;height:21px;border-radius:7px;font-size:11px}
+.dash{display:grid;grid-template-columns:1fr;gap:6px;margin:8px 0 4px}
+.dash .tl{padding:8px 11px 8px 7px;font-size:11.8px;gap:9px;justify-content:flex-start}
+.dash .tl s{width:26px;height:26px;border-radius:9px;font-size:13px}
 .dash .tl:last-child{grid-column:1 / -1}
 .dash .tl.kum{grid-column:1 / -1;order:-1;padding:10px 12px 10px 8px;font-size:13px;color:#fff;
 background:linear-gradient(118deg,#FF8A5B,var(--cor) 58%,#E0527A);border-color:transparent;
@@ -1093,15 +1146,17 @@ function pasangPick(){
    ls.forEach(function(i){if(sp[i])sp[i].classList.add("pick");});
    var wrap=card.nextElementSibling;
    if(wrap&&wrap.classList.contains("aud")){wrap.classList.add("pil");card.classList.add("pilih");
-    var pb=wrap.querySelector("[data-pilih]");if(pb)pb.classList.add("on");
-    var pt=wrap.querySelector(".ptip");if(pt){pt.textContent="Mode ulang aktif: hanya kalimat bertanda yang dibacakan.";pt.style.display="block";}}});});}
+    var pb=wrap.querySelector("[data-pilih]");if(pb)pb.classList.add("on");}});});}
+document.addEventListener("click",function(e){
+ var b=e.target.closest&&e.target.closest("[data-adv]");if(!b)return;
+ var w=b.closest(".aud"),on=w.classList.toggle("adv");b.classList.toggle("on",on);});
 document.addEventListener("click",function(e){
  var b=e.target.closest&&e.target.closest("[data-pilih]");if(!b)return;
  var wrap=b.closest(".aud"),card=wrap.previousElementSibling;
  var on=wrap.classList.toggle("pil");
  card.classList.toggle("pilih",on);b.classList.toggle("on",on);
  var pt=wrap.querySelector(".ptip");
- if(pt){pt.textContent=on?"Klik kalimat yang mau diulang, lalu tekan Dengarkan.":"";pt.style.display=on?"block":"none";}
+ if(pt)pt.textContent="Klik kalimat yang susah di naskah atas, lalu tekan Dengarkan.";
  if(!on){[].forEach.call(card.querySelectorAll(".st.pick"),function(x){x.classList.remove("pick");});simpanPick(card);}
  stopSuara();});
 document.addEventListener("click",function(e){
@@ -1111,7 +1166,7 @@ document.addEventListener("click",function(e){
  var card=st.closest(".cd");simpanPick(card);
  var wrap=card.nextElementSibling,pt=wrap?wrap.querySelector(".ptip"):null;
  var n=card.querySelectorAll(".st.pick").length;
- if(pt)pt.textContent=n?(n+" kalimat dipilih. Tekan Dengarkan untuk mengulang bagian ini saja."):"Klik kalimat yang mau diulang, lalu tekan Dengarkan.";});
+ if(pt)pt.textContent=n?(n+" kalimat dipilih. Tekan Dengarkan, yang dibacakan hanya itu."):"Klik kalimat yang susah di naskah atas, lalu tekan Dengarkan.";});
 document.addEventListener("click",function(e){
  var u=e.target.closest&&e.target.closest("[data-ulang-set]");if(!u)return;
  var wrap=u.closest(".aud"),v=u.getAttribute("data-ulang-set");
@@ -1128,21 +1183,27 @@ document.addEventListener("change",function(e){
   u.voice=v;u.lang=v.lang;u.rate=0.95;try{speechSynthesis.speak(u);}catch(err){}}});
 if(suaraAda()){try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=function(){isiPilihanSuara();};}catch(e){}}
 function audBar(lang){
+ var ia=(lang==="en"?"bahasa Inggris":"bahasa Indonesia");
  return '<div class="aud" data-rate="0.95" data-ulang="1">'+
-  '<button data-spk="'+lang+'"><s>\u25B6</s><span class="lbl">Dengarkan</span></button>'+
-  '<button class="pilbtn" data-pilih="'+lang+'"><s>\u21BB</s><span>Pilih kalimat</span></button>'+
-  '<span class="rt"><i>Kecepatan</i>'+
-  '<button data-rate-set="0.62">Sangat lambat</button>'+
-  '<button data-rate-set="0.8">Lambat</button>'+
-  '<button data-rate-set="0.95" class="on">Sedang</button>'+
-  '<button data-rate-set="1.14">Cepat</button></span>'+
-  '<span class="rt ul"><i>Ulang</i>'+
-  '<button data-ulang-set="1" class="on">1\u00d7</button>'+
-  '<button data-ulang-set="2">2\u00d7</button>'+
-  '<button data-ulang-set="3">3\u00d7</button>'+
-  '<button data-ulang-set="0">terus</button></span>'+
-  '<label class="vs"><i>Suara</i><select data-vsel="'+lang+'"></select></label>'+
-  '<em class="vtip"></em><em class="ptip"></em></div>';}
+  '<div class="arow">'+
+   '<button class="spk" data-spk="'+lang+'"><s>\u25B6</s><span class="lbl">Dengarkan</span></button>'+
+   '<button class="pilbtn" data-pilih="'+lang+'"><s>\u21BB</s><span>Ulang kalimat yang susah</span></button>'+
+   '<button class="advbtn" data-adv="1"><s>\u2699</s><span>Atur suara</span></button>'+
+  '</div>'+
+  '<div class="arow"><span class="rt"><i>Seberapa pelan?</i>'+
+   '<button data-rate-set="0.62">Sangat lambat</button>'+
+   '<button data-rate-set="0.8">Lambat</button>'+
+   '<button data-rate-set="0.95" class="on">Sedang</button>'+
+   '<button data-rate-set="1.14">Cepat</button></span></div>'+
+  '<div class="arow apil"><em class="ptip">Klik kalimat yang susah di naskah atas, lalu tekan Dengarkan.</em>'+
+   '<span class="rt ul"><i>Diulang berapa kali?</i>'+
+   '<button data-ulang-set="1" class="on">1\u00d7</button>'+
+   '<button data-ulang-set="2">2\u00d7</button>'+
+   '<button data-ulang-set="3">3\u00d7</button>'+
+   '<button data-ulang-set="0">terus</button></span></div>'+
+  '<div class="arow aadv"><label class="vs"><i>Suara pembaca '+ia+'</i><select data-vsel="'+lang+'"></select></label>'+
+   '<em class="vtip"></em></div>'+
+  '</div>';}
 
 var VIDEOS=[
  {id:"Yqdhd3a8TFY",g:"ps",t:"Cara mengatasi gugup saat berbicara",ch:"Satu Persen",
@@ -1298,6 +1359,30 @@ function card(s){
  h+='<button class="mk" data-ok="'+s.n+'"><span class="d"></span><span class="w"></span></button>';
  return h+'</aside></div></article>';}
 
+var PANDUAN=[
+{i:"\u2691",t:"Kalau kamu baru buka pertama kali",b:[
+ ["Mulai dari menu Misi latihan","Itu peta latihanmu. Website akan menuntun slide per slide, kamu tinggal ikut."],
+ ["Balon kuning di atas naskah","Itu aku, pemandumu. Isinya selalu satu hal: apa yang harus kamu kerjakan sekarang di slide ini."],
+ ["Jangan lompat-lompat slide","Selesaikan slide 1 dulu baru slide 2. Kalau lompat, nanti kamu sendiri yang bingung."]]},
+{i:"\u270E",t:"Mengisi naskah",b:[
+ ["Tulisan bergaris kuning di naskah","Itu kolom kosong, bisa kamu klik lalu ketik. Isinya datamu sendiri: nama, nilai, cerita kamu."],
+ ["Kolom yang masih merah","Artinya belum diisi. Yang kuning artinya sudah."],
+ ["Menu Isi naskahku","Semua kolom kosong dari 10 slide dikumpulkan jadi satu halaman, biar tidak capek mencari."],
+ ["Tombol salin dari Indonesia","Ada di kolom bahasa Inggris. Menyalin jawaban Indonesiamu sebagai bahan, lalu kamu ubah sendiri jadi kalimat Inggris."]]},
+{i:"\u25B6",t:"Mendengarkan suara",b:[
+ ["Tombol Dengarkan","Website membacakan naskahnya. Dengarkan jedanya, lalu tirukan."],
+ ["Kecepatan","Sangat lambat sampai cepat. Kalau kalimat Inggrisnya susah, pakai Sangat lambat dulu."],
+ ["Pilih kalimat","Nyalakan, lalu klik kalimat yang susah. Nanti yang dibacakan hanya kalimat itu saja."],
+ ["Ulang 1\u00d7 2\u00d7 3\u00d7 terus","Berapa kali kalimat tadi diulang. Pilih terus kalau mau diulang sampai kamu tekan berhenti."],
+ ["Suaranya kurang enak?","Buka website ini pakai Microsoft Edge, bukan Chrome. Suaranya jauh lebih halus."]]},
+{i:"\u266A",t:"Latihan bicara",b:[
+ ["Mulai baca keras","Tekan, lalu baca naskahnya dengan suara sungguhan. Waktunya dihitung. Tekan lagi kalau sudah selesai."],
+ ["Tandai lancar","Tekan kalau kamu sudah bisa slide itu tanpa melihat layar. Jangan ditekan kalau belum, kamu menipu dirimu sendiri."],
+ ["Mode Fokus","Tombol di kanan atas. Semua hiasan hilang, tinggal naskahnya saja dengan huruf besar. Pakai ini kalau sudah serius latihan."]]},
+{i:"\u2191",t:"Mengumpulkan dan berpindah",b:[
+ ["Kumpulkan PPT","Tombol merah di atas. Isinya nama file yang benar dan link folder Drive kelasmu."],
+ ["Pindah komputer","Kalau besok kamu pakai komputer lain, salin link naskahmu dari sini dan kirim ke WhatsApp-mu sendiri."],
+ ["Tombol Ganti di pojok kiri atas","Kalau komputer ini mau dipakai temanmu. Naskahmu tidak hilang, tinggal pilih namamu lagi nanti."]]}];
 var H="";
 SL.forEach(function(s){H+='<section class="scr" id="s'+s.n+'">'+card(s)+'</section>';});
 
@@ -1383,6 +1468,18 @@ H+='<section class="scr" id="tanya"><article class="sl" style="--c:var(--tea)">'
 H+='<section class="scr" id="ceklis"><article class="sl" style="--c:var(--cor)">'+
 '<div class="top"><span class="part">Persiapan</span></div><h2>Checklist sebelum hari H</h2><div id="cl"></div>'+
 '<p style="margin-top:22px;font-family:Literata,serif;font-size:14.5px;line-height:1.6;color:var(--mut);text-align:center">Bukan sekadar membawa rapor, tetapi membawa kesadaran: siapa aku, apa yang harus kuperbaiki, dan ke mana aku bertumbuh.</p></article></section>';
+H+='<section class="scr" id="panduan"><article class="sl" style="--c:var(--lav)">'+
+'<div class="top"><span class="part">Bingung? Baca ini</span></div>'+
+'<h2>Semua tombol di website ini, bahasa gampang</h2>'+
+'<p class="why">Tidak usah hafal. Baca sekali, nanti juga terbiasa. Kalau lupa, balik ke sini lagi.</p>'+
+'<div class="pnd">'+PANDUAN.map(function(g){
+ return '<div class="pg"><div class="pgh"><s>'+g.i+'</s><b>'+g.t+'</b></div><div class="pgb">'+
+  g.b.map(function(x){return '<div class="pr"><span class="prn">'+x[0]+'</span><span class="prd">'+x[1]+'</span></div>';}).join("")+
+  '</div></div>';}).join("")+'</div>'+
+'<div class="mimore"><span class="eb">Masih bingung?</span>'+
+'<p class="bwn" style="margin-bottom:10px">Mau lihat tur perkenalannya lagi dari awal?</p><button class="bwb pri" id="turLagi">Putar tur perkenalan</button>'+
+'<p class="bwn">Tanya musyrif atau temanmu yang sudah paham. Tidak apa-apa bertanya, itu lebih baik daripada diam dan salah.</p></div>'+
+'</article></section>';
 H+='<section class="scr" id="misi"><article class="sl" style="--c:var(--ylw)">'+
 '<div class="top"><span class="part">Misi latihan</span><span class="sno" id="miNama"></span></div>'+
 '<h2>Jalan menuju hari Sabtu</h2>'+
@@ -1440,13 +1537,13 @@ CHK.forEach(function(c,i){var b=document.createElement("button");b.className="ch
  b.onclick=function(){S.chk[i]=!S.chk[i];save();d();stats();};d();cl.appendChild(b);});
 
 var ORDER=["mulai"];SL.forEach(function(s){ORDER.push("s"+s.n);});
-ORDER.push("misi","selesai","kumpul","video","kilat","lencana","contoh","tips","tanya","ceklis","isian","bawa");
+ORDER.push("misi","panduan","selesai","kumpul","video","kilat","lencana","contoh","tips","tanya","ceklis","isian","bawa");
 var SIC={
  1:["\uD83E\uDD32","Salam"],2:["\uD83D\uDCCA","Nilai"],3:["\uD83D\uDCD6","Hafalan"],
  4:["\uD83D\uDD4C","Ibadah"],5:["\uD83C\uDF31","Adab"],6:["\uD83D\uDCA1","Skill"],
  7:["\uD83E\uDDED","Refleksi"],8:["\uD83C\uDFC6","Syukur"],9:["\uD83C\uDFAF","Target"],
  10:["\uD83E\uDD1D","Penutup"]};
-var NAMES={mulai:"Mulai",misi:"Misi latihan, jalan menuju hari Sabtu",isian:"Isian saya, semua kolom naskah",bawa:"Bawa naskah ke komputer lain",selesai:"Latihan selesai",kumpul:"Kumpulkan PPT ke Drive",video:"Cara presentasi, ada videonya",kilat:"Latihan kilat",lencana:"Lencana kamu",contoh:"Contoh slide jadi",tips:"Tips tampil percaya diri",
+var NAMES={mulai:"Mulai",panduan:"Bingung? Penjelasan semua tombol",misi:"Misi latihan, jalan menuju hari Sabtu",isian:"Isian saya, semua kolom naskah",bawa:"Bawa naskah ke komputer lain",selesai:"Latihan selesai",kumpul:"Kumpulkan PPT ke Drive",video:"Cara presentasi, ada videonya",kilat:"Latihan kilat",lencana:"Lencana kamu",contoh:"Contoh slide jadi",tips:"Tips tampil percaya diri",
  tanya:"Jika orang tua bertanya",ceklis:"Checklist sebelum hari H"};
 SL.forEach(function(s){NAMES["s"+s.n]=s.n+". "+s.t;});
 var SN={};SL.forEach(function(s){SN["s"+s.n]=s;});
@@ -1557,13 +1654,15 @@ document.addEventListener("blur",function(e){var el=e.target;
  document.querySelectorAll('.isi[data-k="'+k+'"]').forEach(function(o){if(o!==el&&o.textContent!==v)o.textContent=v;});
  stats();},true);
 
-var SESI=[["misi","Misi latihan","\u2691","var(--ylw)"],
- ["kumpul","Kumpulkan","\u2191","var(--cor)"],
- ["isian","Isian saya","\u270E","var(--tea)"],
- ["video","Video","\u25B6","var(--blu)"],
- ["tanya","Tanya","?","var(--lav)"],
- ["ceklis","Checklist","\u2713","var(--pnk)"],
- ["bawa","Bawa naskah","\u21C4","var(--blu)"]];
+var SESI=[
+ ["misi","Misi latihan","\u2691","var(--ylw)","Latihan bertahap sampai 10 slide tuntas"],
+ ["isian","Isi naskahku","\u270E","var(--tea)","Semua kolom kosong ada di sini"],
+ ["kumpul","Kumpulkan PPT","\u2191","var(--cor)","Unggah filemu ke folder Drive kelas"],
+ ["video","Video belajar","\u25B6","var(--blu)","Cara bicara di depan orang banyak"],
+ ["tanya","Pertanyaan orang tua","?","var(--lav)","Siap-siap kalau Ayah Bunda bertanya"],
+ ["ceklis","Persiapan hari H","\u2713","var(--pnk)","Yang harus disiapkan sebelum Sabtu"],
+ ["bawa","Pindah komputer","\u21C4","var(--blu)","Bawa naskahmu ke komputer lain"],
+ ["panduan","Bingung? Baca ini","\u2605","var(--lav)","Penjelasan semua tombol"]];
 function drawer(){
  var c=counts();
  var h='<div class="dwho"><s>'+esc((SANTRI||"?").charAt(0).toUpperCase())+'</s>'+
@@ -1575,10 +1674,10 @@ function drawer(){
  h+='<span class="eb">Sesi latihan</span><div class="dash">';
  SESI.forEach(function(x){
   var k=x[0]==="kumpul",mi=x[0]==="misi";
-  var tot=mi?misiTotal():0;
-  h+='<a href="#'+x[0]+'" class="tl'+(x[0]===cur?" cur":"")+(k?" kum":"")+(mi?" mis":"")+'" style="--tc:'+x[3]+'"><s>'+x[2]+'</s>'+
-     (k?'<span><b>Kumpulkan PPT</b><u>Unggah ke folder Drive kelasmu</u></span><em class="dot"></em>':
-      mi?'<span><b>Misi latihan</b><u>'+tot+' dari 40 misi \u00b7 lanjut slide '+slideAktif()+'</u></span><em class="dot"></em>':x[1])+'</a>';});
+  var sub=mi?(misiTotal()+' dari 40 misi \u00b7 lanjut slide '+slideAktif()):x[4];
+  h+='<a href="#'+x[0]+'" class="tl'+(x[0]===cur?" cur":"")+(k?" kum":"")+(mi?" mis":"")+'" style="--tc:'+x[3]+'">'+
+     '<s>'+x[2]+'</s><span><b>'+x[1]+'</b><u>'+sub+'</u></span>'+
+     ((k||mi)?'<em class="dot"></em>':'')+'</a>';});
  h+='</div>';
  h+='<span class="eb">Naskah bicara</span>'+
     '<a href="#mulai" class="nv '+(cur==="mulai"?"cur":"")+'"><s class="dotx"></s><span>Beranda</span></a>';
@@ -1954,6 +2053,7 @@ document.addEventListener("click",function(e){
  if(!v){say("Jawaban Indonesia-nya belum diisi");return;}
  isiKe(k,v);say("Tersalin. Sekarang ubah jadi kalimat Inggrismu sendiri");
  var inp=document.querySelector('[data-ik="'+k+'"]');if(inp){inp.focus();inp.select();}});
+(function(){var t=document.getElementById("turLagi");if(t)t.onclick=function(){bukaTur();};})();
 (function(){var b=document.getElementById("isLompat");if(!b)return;
  b.onclick=function(){
   var t=null;
@@ -2000,6 +2100,40 @@ function bikinGate(){
  if(bp)bp.onclick=function(){tulisProfil(KODE_MASUK.n||"Santri",KODE_MASUK);bersihHash();location.reload();};
  var bt=document.getElementById("gTolak");
  if(bt)bt.onclick=function(){KODE_MASUK=null;bersihHash();if(SANTRI){g.parentNode.removeChild(g);}else{bikinGate();}};}
+/* ---- tur singkat untuk yang baru pertama kali ---- */
+var TUR=[
+ {t:"Halo! Aku pemandumu.",p:"Website ini bukan buat dibaca-baca saja. Ini tempat kamu latihan sampai benar-benar siap hari Sabtu. Aku temani dari awal sampai selesai.",s:""},
+ {t:"Mulai dari sini",p:"Menu kuning Misi latihan adalah peta latihanmu. Sepuluh slide, tiap slide ada empat tugas kecil. Kerjakan berurutan, jangan lompat.",s:".tl.mis"},
+ {t:"Isi dulu naskahmu",p:"Tulisan bergaris merah di naskah artinya kolom kosong. Klik lalu ketik datamu sendiri. Semua kolom bisa kamu isi sekaligus lewat menu Isi naskahku.",s:".tl[href='#isian']"},
+ {t:"Dengarkan, lalu tirukan",p:"Di bawah tiap naskah ada tombol Dengarkan. Website akan membacakannya. Kalimat yang susah bisa kamu klik dan ulang berkali-kali.",s:""},
+ {t:"Jangan lupa kumpulkan PPT",p:"Tombol merah di atas layar. Di dalamnya ada nama file yang benar dan link folder Drive kelasmu.",s:".hkum"},
+ {t:"Kalau bingung, tekan Bingung? Baca ini",p:"Ada di menu paling bawah. Isinya penjelasan semua tombol pakai bahasa gampang. Selamat berlatih, semoga Ayah Bunda bangga.",s:".tl[href='#panduan']"}];
+var KTUR="rapor-tur-selesai";
+function turSudah(){try{return localStorage.getItem(KTUR)==="1";}catch(e){return true;}}
+function bukaTur(){
+ var i=0,lama=document.getElementById("tur");if(lama)lama.remove();
+ var w=document.createElement("div");w.id="tur";document.body.appendChild(w);
+ function sorotEl(sel){
+  [].forEach.call(document.querySelectorAll(".turhi"),function(x){x.classList.remove("turhi");});
+  if(!sel)return;var el=document.querySelector(sel);
+  if(el){el.classList.add("turhi");try{el.scrollIntoView({block:"center",behavior:"smooth"});}catch(e){}}}
+ function gambar(){
+  var t=TUR[i];
+  w.innerHTML='<div class="turbox"><div class="turav">\u2726</div>'+
+   '<div class="turtx"><b>'+t.t+'</b><p>'+t.p+'</p></div>'+
+   '<div class="turft"><span class="turdot">'+TUR.map(function(_,k){return '<i class="'+(k===i?"on":"")+'"></i>';}).join("")+'</span>'+
+   '<span class="turbtn">'+(i>0?'<button id="turPrev">Kembali</button>':'')+
+   '<button id="turSkip">Lewati</button>'+
+   '<button id="turNext" class="pri">'+(i===TUR.length-1?"Siap, mulai!":"Lanjut")+'</button></span></div></div>';
+  sorotEl(t.s);
+  document.getElementById("turNext").onclick=function(){if(i<TUR.length-1){i++;gambar();}else tutup();};
+  document.getElementById("turSkip").onclick=tutup;
+  var pv=document.getElementById("turPrev");if(pv)pv.onclick=function(){i--;gambar();};}
+ function tutup(){
+  [].forEach.call(document.querySelectorAll(".turhi"),function(x){x.classList.remove("turhi");});
+  w.remove();try{localStorage.setItem(KTUR,"1");}catch(e){}
+  say("Kalau lupa, buka menu Bingung? Baca ini.");}
+ gambar();}
 function gantiSantri(){try{localStorage.setItem(KWHO,"");}catch(e){}bersihHash();location.reload();}
 /* ---- layar bawa naskah ---- */
 function isiBawa(){
@@ -2021,6 +2155,7 @@ window.addEventListener("hashchange",function(){show((location.hash||"#mulai").s
 show((location.hash||"#mulai").slice(1),false);
 isiBawa();pinjamEN();gambarIsian();gambarGuru();gambarMisi();pasangPick();paintMiCd();
 if(!SANTRI||KODE_MASUK)bikinGate();
+else if(!turSudah())setTimeout(bukaTur,650);
 })();
 </script>
 </body>
