@@ -821,6 +821,85 @@ details[open] div{animation:bukaTurun .35s cubic-bezier(.22,1.1,.36,1)}
 .sp-peran div, .sp-tempat div{background:var(--surface-2); border-radius:14px; padding:10px 12px; font-size:13.5px; color:var(--ink-2); line-height:1.4}
 
 #srProgram{scroll-margin-top:250px} @media (min-width:900px){ #srProgram{scroll-margin-top:150px} }
+/* ===== Menu & halaman Info Backpacker ===== */
+.menu .menu-bp{position:relative; background:linear-gradient(135deg,#173547,#2A5870); color:#FFD979 !important; font-weight:800; border-color:#173547;
+  box-shadow:0 3px 0 #0B1E29; padding-right:14px}
+.menu .menu-bp em{font-style:normal; display:inline-block; margin-left:5px; font-size:10px; letter-spacing:.06em; background:#F0BD44; color:#173547; padding:2px 6px; border-radius:6px; vertical-align:2px; animation:menuLencana 1.6s ease-in-out infinite}
+.menu .menu-bp.on{background:linear-gradient(135deg,#0E8E55,#2FD08A); color:#fff !important; box-shadow:0 3px 0 #0A5E39; border-color:#0E8E55}
+.bp-hero{display:grid; gap:18px; align-items:center}
+@media (min-width:760px){ .bp-hero{grid-template-columns:1.5fr 1fr} }
+.bp-hero h1 em{font-style:normal; color:var(--hijau)}
+.bp-hero-foto{margin:0; justify-self:center; width:min(260px,70%); transform:rotate(3deg); border-radius:14px; overflow:hidden; box-shadow:0 14px 34px rgba(23,53,71,.28); border:4px solid #fff; animation:chipApung 5s ease-in-out infinite}
+.bp-hero-foto img{display:block; width:100%; height:auto; aspect-ratio:900/1278; background:#173547}
+.bp-nav{display:flex; gap:8px; overflow-x:auto; padding:12px 2px 6px; margin:14px 0 4px; scrollbar-width:none}
+.bp-nav::-webkit-scrollbar{display:none}
+.bp-nav a{flex:none; text-decoration:none; color:var(--ink); background:var(--surface); border:2px solid var(--garis); border-radius:999px; padding:8px 14px; font-weight:800; font-size:14px; box-shadow:0 3px 0 var(--garis-2)}
+.bp-nav a:hover{border-color:var(--hijau)}
+.bp-bag{margin-top:30px; padding-top:22px; border-top:3px dashed var(--garis); scroll-margin-top:250px}
+@media (min-width:900px){ .bp-bag{scroll-margin-top:150px} }
+.bp-bag:first-of-type{border-top:0}
+.bp-bag > h2{margin:0 0 8px}
+.bp-bag > p{color:var(--ink-2); max-width:68ch}
+.bp-status{display:grid; gap:12px; margin-top:16px}
+@media (min-width:640px){ .bp-status{grid-template-columns:1fr 1fr} }
+.bp-status .kartu{margin:0; padding:15px 17px}
+.bp-status b{font-family:var(--ff-j); font-size:16px}
+.bp-status ul{margin:8px 0 0 18px; padding:0; color:var(--ink-2); font-size:14.5px}
+.bp-jelas{border-color:var(--hijau)} .bp-tunggu{border-color:#F0BD44}
+.bp-sim{font-family:var(--ff-b,inherit); font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:.06em; background:#F0BD44; color:#173547; padding:3px 8px; border-radius:6px; vertical-align:3px}
+.bp-rute{list-style:none; margin:6px 0 0; padding:0 0 0 22px; border-left:3px solid var(--hijau)}
+.bp-rute li{position:relative; padding:0 0 14px 4px}
+.bp-rute li::before{content:""; position:absolute; left:-31px; top:3px; width:15px; height:15px; border-radius:50%; background:var(--surface); border:3px solid var(--hijau)}
+.bp-rute b{display:block; font-family:var(--ff-j)}
+.bp-rute span{color:var(--ink-2); font-size:14.5px}
+.bp-biaya{display:grid; gap:8px; margin:6px 0 10px}
+.bp-biaya div{display:grid; grid-template-columns:110px 1fr auto; gap:10px; align-items:center; font-size:14px}
+.bp-biaya i{display:block; height:12px; border-radius:6px; background:var(--surface-2); position:relative; overflow:hidden}
+.bp-biaya i::after{content:""; position:absolute; inset:0 auto 0 0; width:var(--w); background:var(--hijau); border-radius:6px}
+.bp-biaya b{font-variant-numeric:tabular-nums}
+.bp-li{margin:4px 0 0 18px; padding:0}
+.bp-li li{margin-bottom:6px}
+.bp-sr{display:grid; gap:16px; align-items:center}
+@media (min-width:640px){ .bp-sr{grid-template-columns:1fr 1.2fr} }
+.bp-sr .bp-sr-img{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+.bp-sr figure{margin:0; text-align:center; font-weight:800; font-size:13.5px}
+.bp-sr figure img{width:100%; border-radius:14px; background:var(--surface-2); display:block; margin-bottom:5px}
+.bp-sr h3{margin:0 0 6px}
+.bp-sr p{margin:0 0 6px; color:var(--ink-2); font-size:15px}
+/* penampil slide dan halaman buku */
+.pn{margin-top:12px}
+.pn-bingkai{position:relative; border-radius:16px; overflow:hidden; background:#173547; border:2px solid var(--garis); box-shadow:var(--sh); touch-action:pan-y; user-select:none}
+.pn-ppt .pn-bingkai{aspect-ratio:16/9}
+.pn-buku .pn-bingkai{aspect-ratio:900/1278; max-width:min(100%, calc(72vh * .704)); margin:0 auto}
+.pn-bingkai img{position:absolute; inset:0; width:100%; height:100%; object-fit:contain; transition:opacity .25s}
+.pn-bingkai.muat img{opacity:.35}
+.pn-bingkai.muat::after{content:""; position:absolute; left:50%; top:50%; width:34px; height:34px; margin:-17px 0 0 -17px; border-radius:50%; border:4px solid rgba(255,255,255,.3); border-top-color:#FFD979; animation:pnPutar .8s linear infinite}
+@keyframes pnPutar{to{transform:rotate(360deg)}}
+.pn-pan{position:absolute; top:50%; transform:translateY(-50%); width:42px; height:42px; border-radius:50%; border:0; background:rgba(23,53,71,.72); color:#fff; font-size:24px; font-weight:800; cursor:pointer; line-height:1; z-index:2}
+.pn-pan.ki{left:8px} .pn-pan.ka{right:8px}
+.pn-pan[disabled]{opacity:0; pointer-events:none}
+.pn-layar{position:absolute; right:8px; top:8px; border:0; border-radius:10px; background:rgba(23,53,71,.72); color:#fff; font-weight:800; font-size:13px; padding:7px 10px; cursor:pointer; z-index:2}
+.pn-nomor{position:absolute; left:8px; top:8px; background:rgba(23,53,71,.72); color:#fff; border-radius:10px; padding:5px 10px; font-weight:800; font-size:13px; z-index:2}
+.pn-bab{display:flex; gap:7px; overflow-x:auto; padding:10px 2px 4px; scrollbar-width:thin}
+.pn-bab button{flex:none; border:2px solid var(--garis); background:var(--surface); color:var(--ink); border-radius:999px; padding:6px 12px; font-weight:700; font-size:13px; cursor:pointer}
+.pn-bab button.on{background:var(--hijau); border-color:var(--hijau); color:#fff}
+.pn-ket{margin-top:8px; background:var(--surface); border:2px solid var(--garis); border-radius:16px; padding:13px 16px}
+.pn-ket small{display:block; font-weight:800; font-size:11.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--hijau)}
+.pn-ket b{display:block; font-family:var(--ff-j); font-size:17px; margin:2px 0 4px}
+.pn-ket p{margin:0; color:var(--ink-2); font-size:15px}
+.pn-ket details{margin:10px 0 0}
+.pn-ket details div{font-size:14.5px}
+.pn.penuh{position:fixed; inset:0; z-index:200; background:#0B1E29; margin:0; display:flex; flex-direction:column; padding:10px; gap:6px}
+.pn.penuh .pn-bingkai{flex:1; aspect-ratio:auto; max-width:none; width:100%; border:0; border-radius:10px; background:#0B1E29}
+.pn.penuh .pn-ket, .pn.penuh .pn-bab{display:none}
+.pn.penuh .pn-tutup{display:inline-block}
+.pn-tutup{display:none} .pn.penuh .pn-buka{display:none}
+.pn-tip{display:none; margin:8px 0 0; font-size:13px; color:var(--redup)} @media (max-width:700px) and (orientation:portrait){ .pn-tip{display:block} }
+
+.bp-ajak{display:flex; gap:14px; align-items:flex-start; margin-top:26px; border-color:#173547}
+.bp-ajak-ik{flex:none; width:48px; height:48px; border-radius:50%; background:#173547; display:grid; place-items:center; font-size:24px}
+.bp-ajak b{font-family:var(--ff-j); font-size:17px} .bp-ajak p{margin:4px 0 10px; color:var(--ink-2); font-size:15px}
+.sr-banner .btn.bp-tbl{background:transparent; color:#fff; border-color:rgba(255,255,255,.55); box-shadow:none}
 </style>
 </head>
 <body>
@@ -843,6 +922,7 @@ details[open] div{animation:bukaTurun .35s cubic-bezier(.22,1.1,.36,1)}
     <nav class="menu" id="menu" aria-label="Menu">
       <button data-go="beranda" class="on">&#127968; Beranda</button>
       <button data-go="seragam" class="menu-seragam">&#128085; Seragam Backpacker <em>BARU</em></button>
+      <button data-go="backpacker" class="menu-bp">&#127890; Info Backpacker <em>BARU</em></button>
       <button data-go="dasar">&#128218; Belajar</button>
       <button data-go="langkah">&#129522; 10 Misi</button>
       <button data-go="tampilan">&#127912; Tampilan</button>
@@ -1198,11 +1278,176 @@ details[open] div{animation:bukaTurun .35s cubic-bezier(.22,1.1,.36,1)}
   </div>
 </section>
 
+<!-- ============ INFO BACKPACKER ============ -->
+<section class="view" id="v-backpacker">
+  <div class="bp-hero">
+    <div class="bp-hero-teks">
+      <span class="kick">Santri Backpacker 2027</span>
+      <h1>Bawa ransel. <em>Pulang bawa pengalaman.</em> &#127890;</h1>
+      <p class="lead">Semua informasi program ada di sini: ringkasan, presentasi sosialisasi, buku panduan lengkap, dan seragamnya. Semboyannya: <i>&ldquo;Explore the World, Discover Yourself&rdquo;</i>.</p>
+    </div>
+    <figure class="bp-hero-foto"><img src="backpacker/buku/h-01.jpg" alt="Sampul Buku Panduan Santri Backpacker 2027" loading="lazy"></figure>
+  </div>
+
+  <nav class="bp-nav" aria-label="Bagian halaman">
+    <a href="#bpRingkas" data-lompat="bpRingkas">&#128204; Ringkasan</a>
+    <a href="#bpPpt" data-lompat="bpPpt">&#128250; Presentasi</a>
+    <a href="#bpBuku" data-lompat="bpBuku">&#128214; Buku Panduan</a>
+    <a href="#bpSeragam" data-lompat="bpSeragam">&#128085; Seragam</a>
+    <a href="#bpTanya" data-lompat="bpTanya">&#10067; Tanya Jawab</a>
+  </nav>
+
+  <!-- RINGKASAN -->
+  <section class="bp-bag" id="bpRingkas">
+    <h2>&#128204; Ringkasan program</h2>
+    <p>Santri Backpacker adalah perjalanan belajar 7 hari untuk santri kelas 9. Santri <b>merencanakan sendiri</b> perjalanannya dalam kelompok kecil, naik transportasi umum, dan mengerjakan misi di setiap tempat. Setiap kelompok didampingi satu ustaz dari berangkat sampai pulang.</p>
+    <div class="sp-data">
+      <div><span>&#128197;</span><b>11&ndash;17 Januari 2027</b><small>7 hari perjalanan</small></div>
+      <div><span>&#128506;</span><b>Lampung &rarr; Jakarta &rarr; Jogja &rarr; Jakarta &rarr; Lampung</b><small>Rute kota ditetapkan pondok</small></div>
+      <div><span>&#128101;</span><b>Santri kelas 9</b><small>Kelompok kecil, 1 ustaz pendamping tiap kelompok</small></div>
+      <div><span>&#128176;</span><b>Plafon Rp2.500.000</b><small>per santri, rencana kelompok tidak boleh melebihinya</small></div>
+    </div>
+
+    <div class="bp-status">
+      <div class="kartu bp-jelas"><b>&#9989; Yang sudah jelas</b><ul><li>Peserta: santri kelas 9</li><li>Waktu: 11&ndash;17 Januari 2027</li><li>Plafon: Rp2.500.000 per santri</li><li>Batas konfirmasi wali: Senin, 30 November 2026</li></ul></div>
+      <div class="kartu bp-tunggu"><b>&#9203; Menunggu pengumuman panitia</b><ul><li>Jumlah dan susunan kelompok</li><li>Cara dan batas waktu pembayaran</li><li>Daftar barang bawaan resmi</li><li>Harga final saat pemesanan</li></ul></div>
+    </div>
+
+    <h3 class="sp-h">Bedanya dengan studi tour biasa</h3>
+    <div class="sp-banding">
+      <div class="sp-kol"><b>Studi tour biasa</b><ul><li>Disusun panitia atau biro perjalanan</li><li>Naik bus pariwisata yang sudah dipesan</li><li>Santri mengikuti jadwal dan pemandu</li></ul></div>
+      <div class="sp-kol on"><b>Santri Backpacker</b><ul><li>Disusun kelompok santri, dibimbing ustaz</li><li>Naik transportasi umum: bus, kapal feri, kereta</li><li>Santri jadi perencana, bendahara, penunjuk jalan, lalu mengerjakan misi dan laporan</li></ul></div>
+    </div>
+
+    <h3 class="sp-h">Enam hal yang dilatih</h3>
+    <div class="sp-chip"><span>&#129517; Kemandirian</span><span>&#128170; Keberanian &amp; percaya diri</span><span>&#127759; Wawasan &amp; pengalaman</span><span>&#129513; Memecahkan masalah</span><span>&#129309; Persahabatan &amp; kerja sama</span><span>&#9968; Jiwa petualang &amp; ketangguhan</span></div>
+
+    <h3 class="sp-h">Contoh perjalanan 7 hari <small class="bp-sim">simulasi</small></h3>
+    <ol class="bp-rute">
+      <li><b>Hari 1</b><span>Metro &rarr; Bakauheni naik bus, menyeberang ke Merak dengan kapal feri, bus ke Jakarta, lalu bus malam ke Yogyakarta.</span></li>
+      <li><b>Hari 2&ndash;3</b><span>Yogyakarta: Batik Benang Ratu, Keraton, Pondok Krapyak, Lava Tour Merapi, Beringharjo dan Malioboro.</span></li>
+      <li><b>Hari 4</b><span>Kereta api dari Yogyakarta ke Jakarta.</span></li>
+      <li><b>Hari 5&ndash;6</b><span>Jakarta: TMII, Monas, Masjid Istiqlal, Perpustakaan Nasional, Dufan. Malamnya bus pulang ke Metro.</span></li>
+      <li><b>Hari 7</b><span>Tiba kembali di Metro.</span></li>
+    </ol>
+    <p class="sr-catatan">Jadwal ini contoh dari buku panduan. Rencana sebenarnya disusun tiap kelompok, lalu diperiksa dan disetujui panitia.</p>
+
+    <details class="sp-lipat"><summary>Siapa menentukan apa</summary><div>
+      <div class="sp-banding">
+        <div class="sp-kol on"><b>Kelompok santri menentukan</b><ul><li>Moda transportasi</li><li>Penginapan</li><li>Tempat yang dikunjungi</li><li>Pembagian anggaran kelompok</li></ul></div>
+        <div class="sp-kol"><b>Pondok menetapkan batas</b><ul><li>Tanggal dan kota tujuan</li><li>Plafon Rp2.500.000 per santri</li><li>Ustaz pendamping tiap kelompok</li><li>Persetujuan akhir rencana</li></ul></div>
+      </div>
+      <p>Tidak ada pemesanan sebelum rencana kelompok disetujui panitia.</p>
+    </div></details>
+
+    <details class="sp-lipat"><summary>Alur program, 6 tahap</summary><div>
+      <ol class="sp-alur">
+        <li><b>Pembentukan kelompok</b> Santri dibagi ke kelompok kecil, masing-masing dengan satu ustaz.</li>
+        <li><b>Penyusunan rencana</b> Kelompok memilih transportasi, penginapan, dan tempat kunjungan, lalu menyusun jadwal dan RAB.</li>
+        <li><b>Presentasi rencana</b> Rencana dipaparkan ke panitia, diperiksa, diperbaiki, lalu disetujui.</li>
+        <li><b>Pemesanan</b> Santri memesan tiket dan penginapan dengan bimbingan ustaz.</li>
+        <li><b>Perjalanan</b> 7 hari, mengerjakan misi di setiap tempat dan menulis jurnal harian.</li>
+        <li><b>Laporan</b> Sepulang ke pondok, kelompok menyusun laporan dan mempresentasikannya.</li>
+      </ol></div></details>
+
+    <details class="sp-lipat"><summary>Peran bergilir setiap hari</summary><div>
+      <p>Setiap santri memegang satu peran, dan perannya berganti tiap hari. Semua merasakan memimpin, memegang uang, dan menjaga waktu.</p>
+      <div class="sp-peran"><div><b>Ketua</b>Memimpin dan memastikan anggota lengkap</div><div><b>Bendahara</b>Memegang uang dan mencatat pengeluaran</div><div><b>Penunjuk jalan</b>Membaca rute, jadwal, tempat naik dan turun</div><div><b>Dokumentasi</b>Memotret dan mencatat untuk laporan</div><div><b>Penjaga waktu salat</b>Mengingatkan waktu dan mencari tempat salat</div></div>
+    </div></details>
+
+    <details class="sp-lipat"><summary>Pola misi dan contoh tempat</summary><div>
+      <p>Di setiap tempat santri memakai empat langkah: <b>Cari tahu</b>, <b>Tanya</b>, <b>Catat</b>, <b>Ceritakan</b>. Ini <b>contoh simulasi</b> dari buku panduan:</p>
+      <div class="sp-tempat">
+        <div><b>Batik Benang Ratu</b>Wawancara perajin, urutkan tahap membatik</div>
+        <div><b>Keraton Yogyakarta</b>Temukan 5 fakta sejarah dan 1 pelajaran adab</div>
+        <div><b>Pondok Krapyak</b>Tanya jadwal harian dan cara menghafal santri di sana</div>
+        <div><b>Lava Tour Merapi</b>Catat cerita erupsi dan 3 cara menyelamatkan diri</div>
+        <div><b>Beringharjo &amp; Malioboro</b>Belanja oleh-oleh dengan uang terbatas</div>
+        <div><b>TMII</b>Pilih 3 anjungan daerah, catat keunikannya</div>
+        <div><b>Masjid Istiqlal</b>Catat sejarahnya, ikut salat Jumat dengan tertib</div>
+        <div><b>Monas &amp; Perpusnas</b>Catat sejarah kemerdekaan, ringkas 1 buku dalam 3 kalimat</div>
+      </div>
+    </div></details>
+
+    <details class="sp-lipat"><summary>Biaya simulasi Rp2.500.000</summary><div>
+      <div class="bp-biaya">
+        <div><span>Transportasi</span><i style="--w:53.2%"></i><b>Rp1.330.000</b></div>
+        <div><span>Tiket dan kegiatan</span><i style="--w:18.8%"></i><b>Rp470.000</b></div>
+        <div><span>Penginapan</span><i style="--w:16%"></i><b>Rp400.000</b></div>
+        <div><span>Konsumsi</span><i style="--w:12%"></i><b>Rp300.000</b></div>
+      </div>
+      <p><b>Belum termasuk:</b> uang saku pribadi dan oleh-oleh, serta biaya ustaz pendamping (dihitung terpisah oleh pondok).</p>
+      <p><b>Masih perlu dipastikan:</b> sarapan di penginapan, tiket kawasan Ancol di luar tiket Dufan, parkir, tol, dan bensin mobil sewaan di Yogyakarta, serta kontribusi kunjungan ke Pondok Krapyak bila ada.</p>
+      <p class="sr-catatan">Ini perkiraan, bukan harga pasti. Harga yang berlaku adalah harga resmi saat pemesanan.</p>
+    </div></details>
+
+    <details class="sp-lipat"><summary>Pendampingan dan keselamatan</summary><div>
+      <ul class="bp-li">
+        <li>Satu ustaz di setiap kelompok, sejak berangkat sampai pulang, dengan evaluasi harian.</li>
+        <li>Absensi setiap naik, turun, dan berpindah tempat. Santri selalu bersama kelompok dan berjalan berpasangan.</li>
+        <li>Hanya memakai kendaraan dan penginapan resmi.</li>
+        <li>Keselamatan didahulukan daripada jadwal. Jika harus memilih, jadwal yang diubah.</li>
+        <li>Salat berjamaah diatur ustaz pendamping. Halaqah Al-Qur'an dan murojaah tetap berjalan.</li>
+        <li>Ustaz membimbing, bukan mengambil alih.</li>
+      </ul>
+    </div></details>
+
+    <details class="sp-lipat"><summary>Barang bawaan: ringan, perlu, mudah diambil</summary><div>
+      <div class="sp-tempat">
+        <div><b>Pakaian</b>Pakaian harian secukupnya, pakaian salat, jaket, sandal, sepatu</div>
+        <div><b>Ibadah</b>Mushaf kecil, sarung atau sajadah tipis</div>
+        <div><b>Kebersihan</b>Alat mandi, handuk kecil, kantong pakaian kotor</div>
+        <div><b>Kesehatan</b>Obat pribadi, minyak angin, masker</div>
+        <div><b>Belajar</b>Buku jurnal, alat tulis, kartu misi</div>
+        <div><b>Perjalanan</b>Botol minum, jas hujan, tanda pengenal santri</div>
+      </div>
+      <p class="sr-catatan">Ini contoh. Daftar resmi ditetapkan panitia.</p>
+    </div></details>
+  </section>
+
+  <!-- PRESENTASI -->
+  <section class="bp-bag" id="bpPpt">
+    <h2>&#128250; Presentasi sosialisasi</h2>
+    <p>Slide dari Zoom sosialisasi untuk wali santri dan santri kelas 9 (Sabtu, 21 November 2026). Geser atau ketuk panah untuk pindah slide. Penjelasan dari pemateri ada di bawah setiap slide.</p>
+    <div class="pn pn-ppt" id="pnPpt" data-pn="ppt"></div>
+    <p class="pn-tip">&#128241; Tulisan kecil? Tekan <b>Layar penuh</b>, lalu putar HP ke posisi tidur.</p>
+    <div class="btns"><a class="btn btn-s" href="backpacker/presentasi-sosialisasi-santri-backpacker-2027.pdf" target="_blank" rel="noopener">&#11015; Unduh slide (PDF)</a></div>
+  </section>
+
+  <!-- BUKU -->
+  <section class="bp-bag" id="bpBuku">
+    <h2>&#128214; Buku panduan lengkap</h2>
+    <p>53 halaman. Baca langsung di sini per halaman, atau loncat ke bab yang kamu perlukan lewat daftar isi.</p>
+    <div class="pn pn-buku" id="pnBuku" data-pn="buku"></div>
+    <div class="btns"><a class="btn btn-o btn-s" href="backpacker/buku-panduan-santri-backpacker-2027.pdf" target="_blank" rel="noopener">&#11015; Unduh buku panduan (PDF, 4 MB)</a></div>
+  </section>
+
+  <!-- SERAGAM -->
+  <section class="bp-bag" id="bpSeragam">
+    <h2>&#128085; Seragam Backpacker</h2>
+    <div class="kartu bp-sr" id="bpSr"></div>
+  </section>
+
+  <!-- TANYA JAWAB -->
+  <section class="bp-bag" id="bpTanya">
+    <h2>&#10067; Tanya jawab</h2>
+    <details><summary>Siapa yang ikut perjalanan?</summary><div><p>Santri kelas 9. Mereka berjalan dalam kelompok kecil, dan setiap kelompok didampingi satu ustaz. Jumlah dan susunan kelompok ditetapkan panitia.</p></div></details>
+    <details><summary>Saya bukan kelas 9. Boleh ikut memilih seragam?</summary><div><p>Boleh. Polling seragam terbuka untuk siapa saja: santri kelas 7, 8, dan 9, ustaz, dan wali santri. Satu orang satu suara.</p></div></details>
+    <details><summary>Berapa biayanya, dan apa yang belum termasuk?</summary><div><p>Plafonnya Rp2.500.000 per santri. Belum termasuk uang saku pribadi, oleh-oleh, dan biaya ustaz pendamping. Cara dan batas waktu pembayaran diumumkan panitia.</p></div></details>
+    <details><summary>Siapa yang memegang uang perjalanan?</summary><div><p>Kelompok. Bendahara kelompok mencatat setiap pengeluaran, dan catatannya masuk ke laporan. Mengelola uang termasuk bagian dari pelajarannya.</p></div></details>
+    <details><summary>Bagaimana orang tua mendapat kabar?</summary><div><p>Lewat dua grup WhatsApp: grup umum untuk pengumuman panitia, dan grup per kelompok untuk kabar dari ustaz pendamping.</p></div></details>
+    <details><summary>Bagaimana kalau santri punya kondisi kesehatan khusus?</summary><div><p>Obat pribadi dibawa sendiri. Wali diminta memberi tahu ustaz pendamping jika putranya punya kondisi khusus atau obat yang harus diminum teratur.</p></div></details>
+    <details><summary>Bagaimana ibadah selama perjalanan?</summary><div><p>Salat berjamaah diatur ustaz pendamping. Halaqah Al-Qur'an dan murojaah tetap berjalan. Jamak dan qashar mengikuti ketentuan fikih yang dipegang pondok.</p></div></details>
+    <details><summary>Apa yang dikerjakan setelah pulang?</summary><div><p>Kelompok menyusun laporan berisi perbandingan rencana dan kenyataan, catatan keuangan, hasil misi di setiap tempat, dan refleksi tiap anggota. Laporan itu lalu dipresentasikan.</p></div></details>
+    <p class="sr-catatan">Sumber: Buku Panduan dan presentasi sosialisasi Santri Backpacker 2027. Informasi resmi berikutnya disampaikan panitia.</p>
+  </section>
+</section>
+
 <!-- ============ SERAGAM ============ -->
 <section class="view" id="v-seragam">
   <span class="kick">Backpacker Santri 2027</span>
   <h1>Pilih seragam kita! &#128085;</h1>
-  <p class="lead">Ada dua desain jaket varsity hijau-putih untuk program Santri Backpacker 2027. Bagian depannya sama, bedanya ada di <b>punggung</b>. Lihat baik-baik, lalu pilih satu yang paling kamu suka. Info programnya ada di <a href="#srProgram" data-srprog>bagian bawah halaman ini</a>.</p>
+  <p class="lead">Ada dua desain jaket varsity hijau-putih untuk program Santri Backpacker 2027. Bagian depannya sama, bedanya ada di <b>punggung</b>. Lihat baik-baik, lalu pilih satu yang paling kamu suka. Info lengkap programnya ada di menu <a href="#backpacker" data-go="backpacker">Info Backpacker</a>.</p>
   <div class="sr-status" id="srStatus"></div>
   <div class="kartu sr-siapa">
     <span class="sr-siapa-ik">&#128587;</span>
@@ -1229,62 +1474,11 @@ details[open] div{animation:bukaTurun .35s cubic-bezier(.22,1.1,.36,1)}
   </div>
 
   <div class="kartu sr-hasil" id="srHasil" hidden></div>
-  <section class="sr-program" id="srProgram">
-    <span class="kick">Kenalan dengan programnya</span>
-    <h2>Apa itu Santri Backpacker 2027?</h2>
-    <p class="lead">Perjalanan belajar 7 hari untuk santri kelas 9. Santri <b>merencanakan sendiri</b> perjalanannya dalam kelompok kecil, dan setiap kelompok didampingi satu ustaz. Semboyannya: <i>&ldquo;Explore the World, Discover Yourself&rdquo;</i>. Bawa ransel, pulang bawa pengalaman.</p>
-    <div class="sp-data">
-      <div><span>&#128197;</span><b>11&ndash;17 Januari 2027</b><small>7 hari perjalanan</small></div>
-      <div><span>&#128506;</span><b>Lampung &rarr; Jakarta &rarr; Jogja &rarr; Jakarta &rarr; Lampung</b><small>Rute ditetapkan pondok</small></div>
-      <div><span>&#128101;</span><b>Santri kelas 9</b><small>Kelompok kecil, 1 ustaz pendamping tiap kelompok</small></div>
-      <div><span>&#128176;</span><b>Plafon Rp2.500.000</b><small>per santri, rencana kelompok tidak boleh melebihinya</small></div>
-    </div>
-
-    <h3 class="sp-h">Bedanya dengan studi tour biasa</h3>
-    <div class="sp-banding">
-      <div class="sp-kol"><b>Studi tour biasa</b><ul><li>Disusun panitia atau biro</li><li>Naik bus pariwisata</li><li>Santri mengikuti jadwal dan pemandu</li></ul></div>
-      <div class="sp-kol on"><b>Santri Backpacker</b><ul><li>Disusun kelompok santri, dibimbing ustaz</li><li>Naik transportasi umum: bus, kapal, kereta</li><li>Santri jadi perencana, bendahara, penunjuk jalan, dan mengerjakan misi</li></ul></div>
-    </div>
-
-    <h3 class="sp-h">Enam hal yang dilatih</h3>
-    <div class="sp-chip"><span>&#129517; Kemandirian</span><span>&#128170; Keberanian &amp; percaya diri</span><span>&#127759; Wawasan &amp; pengalaman</span><span>&#129513; Memecahkan masalah</span><span>&#129309; Persahabatan &amp; kerja sama</span><span>&#9968; Jiwa petualang &amp; ketangguhan</span></div>
-
-    <details class="sp-lipat" open><summary>Alur program, 6 tahap</summary><div>
-      <ol class="sp-alur">
-        <li><b>Pembentukan kelompok</b> Santri dibagi ke kelompok kecil, masing-masing dengan satu ustaz.</li>
-        <li><b>Penyusunan rencana</b> Kelompok memilih transportasi, penginapan, dan tempat kunjungan, lalu menyusun jadwal dan RAB.</li>
-        <li><b>Presentasi rencana</b> Rencana dipaparkan ke panitia, diperiksa, diperbaiki, lalu disetujui.</li>
-        <li><b>Pemesanan</b> Santri memesan tiket dan penginapan dengan bimbingan ustaz.</li>
-        <li><b>Perjalanan</b> 7 hari, mengerjakan misi di setiap tempat.</li>
-        <li><b>Laporan</b> Sepulang ke pondok, kelompok menyusun laporan dan mempresentasikannya.</li>
-      </ol></div></details>
-
-    <details class="sp-lipat"><summary>Peran bergilir setiap hari</summary><div>
-      <p>Setiap santri memegang satu peran, dan perannya berganti tiap hari. Semua merasakan memimpin, memegang uang, dan menjaga waktu.</p>
-      <div class="sp-peran"><div><b>Ketua</b>Memimpin dan memastikan anggota lengkap</div><div><b>Bendahara</b>Memegang uang dan mencatat pengeluaran</div><div><b>Penunjuk jalan</b>Membaca rute, jadwal, tempat naik dan turun</div><div><b>Dokumentasi</b>Memotret dan mencatat untuk laporan</div><div><b>Penjaga waktu salat</b>Mengingatkan waktu dan mencari tempat salat</div></div>
-    </div></details>
-
-    <details class="sp-lipat"><summary>Contoh tempat dan misinya</summary><div>
-      <p>Ini <b>contoh simulasi</b> dari buku panduan. Rencana sebenarnya disusun tiap kelompok, jadi bisa berbeda.</p>
-      <div class="sp-tempat">
-        <div><b>Batik Benang Ratu</b>Wawancara perajin, urutkan tahap membatik</div>
-        <div><b>Keraton Yogyakarta</b>Temukan 5 fakta sejarah dan 1 pelajaran adab</div>
-        <div><b>Pondok Krapyak</b>Tanya jadwal harian dan cara menghafal santri di sana</div>
-        <div><b>Lava Tour Merapi</b>Catat cerita erupsi dan 3 cara menyelamatkan diri</div>
-        <div><b>Beringharjo &amp; Malioboro</b>Belanja oleh-oleh dengan uang terbatas</div>
-        <div><b>TMII</b>Pilih 3 anjungan daerah, catat keunikannya</div>
-        <div><b>Masjid Istiqlal</b>Catat sejarahnya, ikut salat Jumat dengan tertib</div>
-        <div><b>Monas &amp; Perpusnas</b>Catat sejarah kemerdekaan, ringkas 1 buku</div>
-      </div>
-    </div></details>
-
-    <details class="sp-lipat"><summary>Bawaan: ringan, perlu, mudah diambil</summary><div>
-      <p>Contoh untuk 7 hari (daftar resmi dari panitia): pakaian secukupnya dan jaket, mushaf kecil dan sarung, alat mandi, obat pribadi dan masker, buku jurnal dan alat tulis, botol minum, jas hujan, serta tanda pengenal santri.</p>
-    </div></details>
-
-    <div class="btns"><a class="btn btn-o" href="backpacker/buku-panduan-santri-backpacker-2027.pdf" target="_blank" rel="noopener">&#128214; Baca buku panduan lengkap (PDF, 53 halaman)</a></div>
-    <p class="sr-catatan">Sumber: Buku Panduan Program Santri Backpacker 2027, Panitia Santri Backpacker 2027.</p>
-  </section>
+  <div class="kartu bp-ajak" id="srProgram">
+    <span class="bp-ajak-ik">&#127890;</span>
+    <div><b>Mau tahu programnya?</b><p>Ringkasan Santri Backpacker 2027, presentasi sosialisasi, dan buku panduan lengkap ada di menu <b>Info Backpacker</b>.</p>
+    <button class="btn btn-s" type="button" data-go="backpacker">Buka Info Backpacker &rarr;</button></div>
+  </div>
 </section>
 
 <!-- ============ PEMANTAU (khusus pembimbing, tidak ada di menu) ============ -->
@@ -2328,7 +2522,7 @@ function tampilStep(){
  var pt=$('#progteks'); if(pt) pt.textContent=beres+' dari 10 misi beres';
  rLanjut();
 }
-var VIEW=['beranda','seragam','dasar','langkah','tampilan','prompt','kumpul','pantau'], kini='beranda';
+var VIEW=['beranda','seragam','backpacker','dasar','langkah','tampilan','prompt','kumpul','pantau'], kini='beranda';
 function go(n,noScroll){
  if(VIEW.indexOf(n)<0)n='beranda';
  kini=n;
@@ -2338,6 +2532,7 @@ function go(n,noScroll){
  try{history.replaceState(null,'','#'+n);}catch(e){}
  try{
   if(n==='seragam')rSeragam();
+  if(n==='backpacker')rBackpacker();
   if(n==='pantau')rPantau();
   kabarNanti();
   if(n==='langkah')tampilStep();
@@ -2468,6 +2663,75 @@ var SERAGAM=[
 var SR={pilih:0, kirim:null};
 try{ var srr=JSON.parse(localStorage.getItem(SR_KEY)||'null'); if(srr&&typeof srr==='object'){ SR.pilih=+srr.pilih||0; SR.kirim=srr.kirim||null; } }catch(e){}
 function srSimpan(){ try{ localStorage.setItem(SR_KEY, JSON.stringify(SR)); }catch(e){} }
+
+/* ===== Info Backpacker: penampil slide & buku ===== */
+var BP_SLIDE=[{"b": "Pembuka", "j": "Sosialisasi Program Santri Backpacker 2027", "p": "Buku panduan tetap menjadi pegangan lengkap. Presentasi ini membantu memahami alurnya.", "x": "Malam ini kita akan membicarakan satu program yang insyaAllah menjadi pengalaman berharga bagi santri kelas 9. Namanya Santri Backpacker 2027. Semboyan kecilnya: bawa ransel, pulang bawa pengalaman. Bapak dan Ibu sudah menerima buku panduannya, jadi malam ini kita tidak membacanya halaman demi halaman. Kita akan melihat gambaran besarnya: mengapa program ini ada, bagaimana cara kerjanya, seperti apa perjalanannya, berapa biayanya, dan apa langkah berikutnya."}, {"b": "Konsep", "j": "Perjalanan sebagai ruang belajar", "p": "Yang membedakan bukan tempat yang dikunjungi, melainkan peran santri di dalam perjalanan.", "x": "Santri pertama hanya mengikuti. Jadwal sudah disiapkan, kendaraan sudah dipesan, dan di tempat tujuan ia berjalan di belakang pemandu. Ia pulang membawa foto dan oleh-oleh. Itu tidak salah, tetapi yang ia pelajari terbatas. Santri kedua ikut merencanakan. Ia memilih rute dan kendaraan bersama teman-temannya, menghitung uang kelompok, lalu di tempat tujuan ia bertanya, mencatat, dan menceritakan kembali apa yang ia temukan. Tempatnya sama, tetapi pengalamannya sangat berbeda. Di sinilah arah program kita. Kita ingin santri berada di posisi yang kedua: bukan sekadar ikut, tetapi ikut menyusun dan ikut menanggung hasil keputusannya. Jadi, pengalaman yang dijalani sendiri dapat menjadi sarana pendidikan."}, {"b": "Konsep", "j": "Bukan sekadar studi tour", "p": "Kebersamaan tidak hilang. Bentuknya saja yang berbeda: kelompok kecil yang saling mengenal dan saling menjaga.", "x": "Pertama, siapa yang merencanakan. Pada studi tour biasa, panitia atau biro perjalanan. Pada Santri Backpacker, kelompok santri sendiri, dengan bimbingan ustaz. Kedua, peran santri. Pada studi tour, santri adalah peserta yang mengikuti jadwal. Di sini, santri menjadi perencana, bendahara, dan penunjuk jalan. Ketiga, hasil belajarnya. Studi tour biasanya berkunjung sambil mengikuti pemandu. Santri Backpacker mengerjakan misi di setiap tempat, lalu menyusun laporan dan mempresentasikannya. Kalau dirangkum dalam satu kalimat: Santri Backpacker adalah perjalanan belajar tujuh hari bagi santri kelas 9, yang direncanakan sendiri dalam kelompok kecil dan didampingi ustaz."}, {"b": "Konsep", "j": "Apa yang ingin dibentuk", "p": "Nasihat tetap penting. Pengalaman membuat nasihat itu benar-benar dipraktikkan.", "x": "Kelompok pertama membentuk diri: kemandirian, yaitu mengurus diri, perlengkapan, dan uang sendiri; serta keberanian dan percaya diri untuk mencoba hal baru dan berinteraksi dengan orang lain. Kelompok kedua melatih cara berpikir: wawasan tentang tempat, budaya, sejarah, dan kehidupan masyarakat; serta kemampuan memecahkan masalah, yaitu mengambil keputusan dan mencari jalan keluar saat keadaan tidak sesuai rencana. Kelompok ketiga menguatkan hubungan: persahabatan dan kerja sama dalam ukhuwah, serta jiwa petualang dan ketangguhan, yaitu tidak mudah menyerah dan mampu beradaptasi. Contohnya sederhana. Uang kelompok terbatas. Bendahara bersama teman-temannya harus memilih kendaraan yang hemat tetapi tetap aman, lalu mencatat setiap pengeluaran. Dari satu keputusan kecil itu, tiga hal terlatih sekaligus: kemandirian, pemecahan masalah, dan kerja sama. Inilah inti bagian pertama: karakter dilatih lewat pengalaman, bukan hanya lewat nasihat."}, {"b": "Mekanisme", "j": "Seperti apa bentuk kegiatannya", "p": "Data pokoknya tetap. Rincian harian akan disusun oleh setiap kelompok.", "x": "Pesertanya santri kelas 9. Kegiatannya berlangsung tujuh hari, dengan rencana waktu 11 sampai 17 Januari 2027. Santri tidak berjalan sebagai satu rombongan besar, tetapi dalam kelompok kecil, dan setiap kelompok didampingi seorang ustaz. Rute kotanya ditetapkan pondok: berangkat dari Lampung ke Jakarta, lanjut ke Yogyakarta, kembali ke Jakarta, lalu pulang ke Lampung. Satu hal penting: jadwal di buku panduan adalah simulasi perencanaan. Itu contoh yang kami susun agar Bapak dan Ibu bisa membayangkan perjalanannya. Itu bukan jadwal final, dan belum ada pemesanan apa pun."}, {"b": "Mekanisme", "j": "Santri merencanakan, pondok menetapkan batas", "p": "Bebas memilih, tetapi di dalam batas. Di situlah latihannya.", "x": "Ada empat hal yang ditentukan kelompok santri: moda transportasi, penginapan, tempat yang dikunjungi, dan pembagian anggaran kelompok. Namun semua pilihan itu berada di dalam bingkai yang ditetapkan pondok: tanggal dan kota tujuan, plafon biaya Rp2.500.000 per santri, ustaz pendamping di setiap kelompok, dan persetujuan akhir atas rencana kelompok. Urutannya juga jelas. Kelompok menyusun rencana, mempresentasikannya kepada panitia untuk diperiksa, memperbaikinya bila perlu, dan setelah disetujui barulah boleh memesan. Tidak ada pemesanan sebelum rencana disetujui. Karena itu, wajar jika kendaraan, penginapan, dan sebagian tempat kunjungan bisa berbeda antarkelompok."}, {"b": "Mekanisme", "j": "Setiap santri memiliki peran", "p": "Setiap anggota berperan. Tidak ada yang sekadar ikut.", "x": "Pada simulasi di buku, satu kelompok berisi delapan santri dan satu ustaz pendamping. Jumlah sebenarnya ditetapkan panitia setelah konfirmasi wali masuk. Di dalam kelompok ada lima peran. Ketua memimpin kelompok dan memastikan semua anggota lengkap. Bendahara memegang uang kelompok dan mencatat setiap pengeluaran. Penunjuk jalan membaca rute, jadwal, serta tempat naik dan turun kendaraan. Dokumentasi memotret dan mencatat kegiatan untuk bahan laporan. Penjaga waktu salat mengingatkan waktu salat dan mencari tempat salat. Peran ini berganti setiap hari, sehingga semua santri merasakan memimpin, memegang uang, dan menjaga waktu. Yang hari itu tidak memegang peran tetap ikut mengerjakan misi dan menulis jurnal harian."}, {"b": "Mekanisme", "j": "Dari persiapan sampai laporan", "p": "Setiap tahap punya hasil yang bisa diperiksa, sehingga perkembangan santri terlihat.", "x": "Tahap pertama, pembentukan kelompok: santri dibagi ke dalam kelompok kecil, masing-masing dengan ustaz pendamping. Tahap kedua, penyusunan rencana: kelompok memilih transportasi, penginapan, dan tempat kunjungan, lalu menyusun rencana perjalanan dan RAB. Tahap ketiga, presentasi rencana: rencana dipaparkan kepada panitia, diperiksa, diperbaiki, lalu disetujui. Tiga tahap ini dikerjakan di pondok, sebelum berangkat. Tahap keempat, pemesanan: santri sendiri yang memesan tiket, penginapan, dan transportasi, dengan bimbingan ustaz. Tahap kelima, perjalanan selama tujuh hari, dengan misi di setiap tempat dan jurnal harian. Tahap keenam, laporan: sepulang ke pondok, kelompok menyusun laporan dan mempresentasikan pengalamannya. Jadi perjalanan hanyalah satu dari enam tahap. Persiapan dan laporannya sama pentingnya."}, {"b": "Mekanisme", "j": "Setiap tempat memiliki misi", "p": "Cari tahu, tanya, catat, ceritakan: empat kata yang dibawa santri ke mana pun.", "x": "Misalnya kelompok mengunjungi Keraton Yogyakarta. Misinya: temukan lima fakta sejarah dan satu pelajaran tentang adab. Langkah pertama, cari tahu: santri mengenali sejarah dan cerita keraton dari keterangan yang ada di lokasi. Langkah kedua, tanya: santri bertanya dengan sopan kepada petugas tentang hal yang belum jelas. Di sini keberanian dan adab berbicara dilatih. Langkah ketiga, catat: lima fakta dan satu pelajaran adab ditulis di buku jurnal. Langkah keempat, ceritakan: hasilnya disampaikan kepada kelompok saat evaluasi bersama ustaz. Dengan empat langkah ini, satu kunjungan berubah menjadi pelajaran. Pola yang sama dipakai di setiap tempat. Misinya saja yang menyesuaikan dengan tempat dan kemampuan santri, dan semuanya dibimbing ustaz."}, {"b": "Mekanisme", "j": "Mandiri, tetapi tetap didampingi", "p": "Kemandirian dan pengawasan tidak bertentangan. Keduanya berjalan bersama.", "x": "Pertama, didampingi. Setiap kelompok berjalan bersama seorang ustaz sejak berangkat sampai pulang, dengan evaluasi harian bersama kelompok. Bapak dan Ibu mendapat kabar lewat grup WhatsApp umum dari panitia dan grup kelompok dari ustaz pendamping. Kedua, dijaga. Absensi dilakukan setiap naik, turun, dan berpindah tempat. Santri selalu bersama kelompoknya, berjalan berpasangan, dan hanya memakai kendaraan serta penginapan resmi. Keadaan darurat ditangani ustaz pendamping, dan keselamatan didahulukan daripada jadwal. Jika harus memilih, jadwal yang diubah. Ketiga, dibimbing. Salat berjamaah diatur ustaz, halaqah Al-Qur’an dan murojaah tetap berjalan, dan pemesanan serta misi dikerjakan dengan bimbingan ustaz. Ustaz membimbing, bukan mengambil alih. Jadi santri bisa berlatih mandiri justru karena ada yang menjaga."}, {"b": "Perjalanan", "j": "Perjalanan belajar lintas kota", "p": "Tiga jenis transportasi umum, dua pulau, dan satu kelompok yang mengurus semuanya bersama ustaz.", "x": "Perjalanan dimulai dari Metro. Hari pertama, kelompok naik bus ke Bandar Lampung, lalu ke Pelabuhan Bakauheni. Dari Bakauheni, kelompok menyeberangi Selat Sunda dengan kapal feri menuju Merak. Dari Merak, perjalanan dilanjutkan dengan bus ke Jakarta. Malam itu juga, kelompok naik bus malam ke Yogyakarta dan tiba keesokan harinya. Hari kedua dan ketiga dipakai di Yogyakarta. Hari keempat, kelompok kembali ke Jakarta dengan kereta api. Hari kelima dan keenam di Jakarta. Pada hari keenam malam, kelompok pulang dengan bus ke Metro dan tiba pada hari ketujuh. Perlu diingat, garis di peta ini skematis dan kendaraannya adalah contoh. Setiap kelompok boleh memilih moda yang berbeda selama rencananya disetujui. Di setiap kendaraan pun ada misi: santri mencatat kendaraan, jam, dan ongkos, lalu menulis jurnal perjalanan."}, {"b": "Perjalanan", "j": "Yogyakarta: budaya dan sejarah", "p": "Setiap tempat dipilih karena ada yang bisa dipelajari, dan setiap kunjungan punya misi.", "x": "Yang pertama, budaya dan sejarah. Di Batik Benang Ratu, santri mewawancarai perajin dengan tiga pertanyaan dan mengurutkan tahap membatik. Di Keraton, mereka mencari lima fakta sejarah dan satu pelajaran adab. Di Lava Tour Merapi, mereka mencatat cerita erupsi dari pemandu dan tiga cara menyelamatkan diri. Yang kedua, kehidupan pesantren. Di Pondok Krapyak, santri bertanya tentang jadwal harian dan cara menghafal santri di sana. Mereka melihat langsung bagaimana pesantren lain hidup dan belajar. Yang ketiga, komunikasi dan kemandirian. Di Pasar Beringharjo dan Malioboro, santri berbelanja oleh-oleh dengan uang terbatas dan belajar menawar dengan sopan."}, {"b": "Perjalanan", "j": "Jakarta: mengenal Indonesia", "p": "Senang dan disiplin bisa berjalan bersama.", "x": "Kelompok pertama mengenal Indonesia. Di TMII, santri memilih tiga anjungan daerah dan mencatat keunikannya. Di Monas, mereka mencatat sejarah kemerdekaan. Kelompok kedua tentang ibadah dan ilmu. Di Masjid Istiqlal, santri mencatat sejarah masjid dan mengikuti salat Jumat dengan tertib. Di Perpustakaan Nasional, mereka meringkas satu buku dalam tiga kalimat. Lalu ada Dufan. Ini rekreasi, dan santri boleh menikmatinya. Namun rekreasi pun butuh disiplin: selalu berpasangan dan berkumpul tepat waktu di titik yang ditentukan. Jadi belajar terjadi sepanjang perjalanan, bukan hanya di tempat tujuan: di bus, di kapal, di stasiun, sampai di wahana bermain."}, {"b": "Anggaran", "j": "Bagaimana anggaran dibagi", "p": "Rp2.500.000 adalah batas. Rencana kelompok tidak boleh melebihinya.", "x": "Biaya simulasi terbagi atas empat pos. Pos terbesar adalah transportasi, Rp1.330.000 atau 53,2 persen. Lebih dari separuh, karena perjalanannya menyeberang pulau dan melintasi Pulau Jawa. Konsumsi Rp300.000. Penginapan Rp400.000, dengan memilih penginapan hemat yang satu kamarnya bisa diisi beberapa santri. Tiket wisata dan kegiatan Rp470.000. Totalnya Rp2.500.000 per santri, sama dengan plafon dari pondok. Untuk satu kelompok berisi delapan santri, dananya Rp20.000.000. Kami tegaskan sekali lagi: ini simulasi, bukan harga pasti. Harga yang berlaku adalah harga resmi saat pemesanan."}, {"b": "Anggaran", "j": "Yang termasuk dan perlu diperhatikan", "p": "Kami sampaikan apa adanya, termasuk hal yang masih perlu dipastikan.", "x": "Pertama, anggaran ini bagian dari latihan. Uang perjalanan dipegang kelompok, bendahara mencatat setiap pengeluaran, dan rencananya tidak boleh melebihi plafon. Mengelola uang juga termasuk pelajaran. Kedua, ada yang belum termasuk: uang saku pribadi dan belanja oleh-oleh, serta biaya ustaz pendamping, yang dihitung terpisah oleh pondok. Ketiga, ada yang masih perlu dipastikan sebelum pemesanan: apakah penginapan menyediakan sarapan, tiket masuk kawasan Ancol di luar tiket Dufan, biaya parkir, tol, dan bahan bakar mobil sewaan di Yogyakarta, serta kontribusi kunjungan ke Pondok Krapyak bila ada. Karena itu, angka finalnya mengikuti harga resmi saat pemesanan dan ketetapan panitia."}, {"b": "Persiapan", "j": "Yang perlu disiapkan wali santri", "p": "Dukungan terbesar dari orang tua adalah kepercayaan: biarkan anak merencanakan, mencoba, dan belajar dalam batas yang aman.", "x": "Yang paling utama adalah konfirmasi. Mohon sampaikan apakah putra Bapak dan Ibu IKUT atau TIDAK IKUT kepada Musyrif atau Wali Asrama masing-masing, paling lambat Senin, 30 November 2026. Konfirmasi tetap kami perlukan walaupun tidak ikut, karena dari jumlah peserta itulah panitia membagi kelompok dan menetapkan ustaz pendamping. Selain itu, siapkan izin dan restu untuk putranya, serta keterangan kesehatan. Obat pribadi dibawa sendiri sesuai kebutuhan, dan jika ada kondisi kesehatan khusus, mohon kabari ustaz pendamping. Perlengkapan disiapkan sesuai daftar resmi dari panitia, ditambah uang saku pribadi secukupnya di luar biaya program. Bergabunglah di grup WhatsApp umum dan grup kelompok. Untuk cara dan batas waktu pembayaran, mohon menunggu pengumuman resmi dari panitia."}, {"b": "Persiapan", "j": "Langkah berikutnya", "p": "Informasi berikutnya akan disampaikan resmi oleh panitia.", "x": "Setelah itu panitia menetapkan kelompok dan ustaz pendamping, lalu setiap kelompok menyusun rencana dan RAB. Rencana itu dipresentasikan, lalu diperiksa dan disetujui panitia. Setelah itu barulah masuk persiapan perjalanan, dengan rencana berangkat 11 Januari 2027. Yang sudah jelas saat ini: pesertanya santri kelas 9, rencana waktunya 11 sampai 17 Januari 2027, plafonnya Rp2.500.000 per santri, dan batas konfirmasinya Senin, 30 November 2026. Yang masih menunggu pengumuman panitia: jumlah dan susunan kelompok, cara dan batas waktu pembayaran, daftar barang bawaan resmi, dan harga final saat pemesanan. Jadi, langkah pertama Bapak dan Ibu hanya satu: sampaikan IKUT atau TIDAK IKUT kepada Musyrif atau Wali Asrama paling lambat Senin, 30 November 2026."}, {"b": "Penutup", "j": "Bawa ransel, pulang bawa pengalaman", "p": "Pertanyaan yang belum terjawab malam ini akan kami catat dan jawab melalui panitia.", "x": "Bapak dan Ibu, teman-teman santri: bawa ransel, pulang bawa pengalaman. Santri Backpacker adalah perjalanan belajar yang melatih kemandirian, tanggung jawab, dan kerja sama, sambil tetap menjaga ibadah dan adab. Semoga Allah memudahkan seluruh persiapan, menjaga perjalanan putra-putra kita, dan menjadikannya ilmu yang bermanfaat. Sekarang kami persilakan Bapak dan Ibu menyampaikan pertanyaan atau masukan."}];
+var BP_BAB=[['Sampul',1],['Pengantar & daftar isi',3],['Bab 1 Mengenal Backpacker',6],['Bab 2 Keterampilan',11],['Bab 3 Perjalanan sebagai pendidikan',16],['Bab 4 Ke Santri Backpacker',19],['Bab 5 Program 2027',22],['Bab 6 Kelompok, peran, misi',26],['Bab 7 Pendampingan & ketentuan',31],['Bab 8 Simulasi perjalanan',35],['Bab 9 Simulasi biaya',42],['Bab 10 Peran orang tua',48],['Lampiran',51]];
+var PN={ppt:{i:0,n:BP_SLIDE.length},buku:{i:0,n:53}};
+function dua(n){ return (n<10?'0':'')+n; }
+function pnSrc(k,i){ return k==='ppt' ? 'backpacker/slide/s-'+dua(i+2)+'.jpg' : 'backpacker/buku/h-'+dua(i+1)+'.jpg'; }
+function pnBagian(k,i){
+ if(k==='ppt') return BP_SLIDE[i].b;
+ var b=BP_BAB[0][0]; for(var j=0;j<BP_BAB.length;j++) if(i+1>=BP_BAB[j][1]) b=BP_BAB[j][0]; return b;
+}
+function pnBangun(k){
+ var el=document.querySelector('[data-pn="'+k+'"]'); if(!el||el.dataset.siap) return; el.dataset.siap='1';
+ var bab = k==='ppt'
+  ? ['Pembuka','Konsep','Mekanisme','Perjalanan','Anggaran','Persiapan','Penutup'].map(function(b){ var i=0; while(BP_SLIDE[i].b!==b) i++; return [b,i]; })
+  : BP_BAB.map(function(b){ return [b[0],b[1]-1]; });
+ el.innerHTML='<div class="pn-bingkai muat"><img alt=""><span class="pn-nomor"></span>'+
+  '<button type="button" class="pn-layar" data-pnlayar><span class="pn-buka">&#x26F6; Layar penuh</span><span class="pn-tutup">&#10005; Tutup</span></button>'+
+  '<button type="button" class="pn-pan ki" data-pngeser="-1" aria-label="Sebelumnya">&#8249;</button><button type="button" class="pn-pan ka" data-pngeser="1" aria-label="Berikutnya">&#8250;</button></div>'+
+  '<div class="pn-bab">'+bab.map(function(b){ return '<button type="button" data-pnke="'+b[1]+'">'+esc(b[0])+'</button>'; }).join('')+'</div>'+
+  (k==='ppt'?'<div class="pn-ket"></div>':'');
+ var bg=el.querySelector('.pn-bingkai'), x0=null;
+ bg.querySelector('img').addEventListener('load',function(){ bg.classList.remove('muat'); });
+ bg.addEventListener('pointerdown',function(e){ x0=e.clientX; });
+ bg.addEventListener('pointerup',function(e){ if(x0===null) return; var d=e.clientX-x0; x0=null; if(Math.abs(d)>45) pnGeser(k, d<0?1:-1); });
+ pnTampil(k);
+}
+function pnTampil(k){
+ var el=document.querySelector('[data-pn="'+k+'"]'); if(!el||!el.dataset.siap) return;
+ var s=PN[k], i=s.i, bg=el.querySelector('.pn-bingkai'), img=bg.querySelector('img'), src=pnSrc(k,i);
+ if(img.getAttribute('src')!==src){ bg.classList.add('muat'); img.src=src; }
+ img.alt = k==='ppt' ? 'Slide '+(i+1)+': '+BP_SLIDE[i].j : 'Buku panduan halaman '+(i+1);
+ el.querySelector('.pn-nomor').textContent=(k==='ppt'?'Slide ':'Hal. ')+(i+1)+' / '+s.n;
+ el.querySelector('.ki').disabled = i===0; el.querySelector('.ka').disabled = i===s.n-1;
+ var bag=pnBagian(k,i), bb=el.querySelectorAll('.pn-bab button');
+ for(var j=0;j<bb.length;j++){ var on=bb[j].textContent===bag; bb[j].classList.toggle('on',on); if(on&&bb[j].parentNode.scrollTo){ try{ bb[j].parentNode.scrollTo({left:bb[j].offsetLeft-20,behavior:'smooth'}); }catch(e){} } }
+ if(k==='ppt'){ var d=BP_SLIDE[i];
+  el.querySelector('.pn-ket').innerHTML='<small>'+esc(d.b)+'</small><b>'+esc(d.j)+'</b><p>'+esc(d.p)+'</p>'+
+   '<details><summary>Penjelasan dari pemateri</summary><div><p>'+esc(d.x)+'</p></div></details>'; }
+ [i-1,i+1].forEach(function(j){ if(j>=0&&j<s.n){ var p=new Image(); p.src=pnSrc(k,j); } });
+}
+function pnGeser(k,d){ var s=PN[k], n=Math.max(0,Math.min(s.n-1,s.i+d)); if(n===s.i) return; s.i=n; pnTampil(k); }
+function pnLayar(k){
+ var el=document.querySelector('[data-pn="'+k+'"]'); if(!el) return;
+ var jadi=!el.classList.contains('penuh');
+ el.classList.toggle('penuh',jadi); document.documentElement.style.overflow = jadi?'hidden':'';
+ try{ if(jadi&&el.requestFullscreen) el.requestFullscreen().catch(function(){}); else if(!jadi&&document.fullscreenElement) document.exitFullscreen(); }catch(e){}
+}
+document.addEventListener('fullscreenchange',function(){ if(!document.fullscreenElement){ $$('.pn.penuh').forEach(function(p){ p.classList.remove('penuh'); }); document.documentElement.style.overflow=''; } });
+function rBackpacker(){
+ pnBangun('ppt'); pnBangun('buku');
+ var e=$('#bpSr'); if(!e) return; var sudah=SR.kirim;
+ e.innerHTML='<div class="bp-sr-img">'+SERAGAM.map(function(d){ return '<figure><img src="'+d.belakang+'" alt="Desain '+d.no+' tampak belakang" loading="lazy">Desain '+d.no+' &middot; '+esc(d.n)+'</figure>'; }).join('')+'</div>'+
+  '<div><h3>Jaket varsity hijau-putih</h3><p>Dua desain untuk seragam Santri Backpacker 2027. Bagian depannya sama, bedanya di punggung.</p>'+
+  '<p><b>Siapa saja boleh memilih</b>, tidak harus peserta: santri kelas 7, 8, 9, ustaz, dan wali santri. Satu orang satu suara, pilihan boleh diganti selama polling dibuka.</p>'+
+  (sudah?'<p>Kamu sudah memilih <b>Desain '+sudah.pilihan+'</b> &#10003;</p>':'')+
+  '<div class="btns"><button class="btn" type="button" data-go="seragam">'+(sudah?'Lihat hasil sementara &rarr;':'&#128085; Pilih seragam sekarang &rarr;')+'</button></div></div>';
+}
+document.addEventListener('click',function(e){ var t;
+ if((t=e.target.closest('[data-lompat]'))){ e.preventDefault(); var s=document.getElementById(t.dataset.lompat); if(s) s.scrollIntoView({behavior:'smooth',block:'start'}); return; }
+ if((t=e.target.closest('[data-pngeser]'))){ pnGeser(t.closest('[data-pn]').dataset.pn, +t.dataset.pngeser); return; }
+ if((t=e.target.closest('[data-pnke]'))){ var k=t.closest('[data-pn]').dataset.pn; PN[k].i=+t.dataset.pnke; pnTampil(k); return; }
+ if((t=e.target.closest('[data-pnlayar]'))){ pnLayar(t.closest('[data-pn]').dataset.pn); return; }
+});
+document.addEventListener('keydown',function(e){
+ var p=$('.pn.penuh'); if(p){ var k=p.dataset.pn; if(e.key==='Escape') pnLayar(k); else if(e.key==='ArrowRight') pnGeser(k,1); else if(e.key==='ArrowLeft') pnGeser(k,-1); return; }
+ if(kini==='backpacker' && (e.key==='ArrowRight'||e.key==='ArrowLeft') && !/INPUT|TEXTAREA|SELECT/.test((e.target.tagName||''))) pnGeser('ppt', e.key==='ArrowRight'?1:-1);
+});
+
 function srAktif(){ return /^https:\/\//.test(POLL_URL); }
 
 function rBanner(){
@@ -2475,8 +2739,8 @@ function rBanner(){
  var sudah=SR.kirim;
  e.innerHTML='<div class="kiri"><span class="lbl"><i></i>'+(srAktif()?'Polling dibuka':'Segera dibuka')+'</span>'+
   '<h2>Seragam <em>Backpacker Santri 2027</em>: pilih desain 1 atau 2</h2>'+
-  '<p>'+(sudah? 'Kamu sudah memilih <b>Desain '+sudah.pilihan+'</b> ✓ Ketuk untuk melihat hasil sementara.' : 'Jaket varsity hijau-putih. Siapa saja boleh memilih, tidak harus peserta. Ketuk untuk melihat detail dan info programnya.')+'</p>'+
-  '<button class="btn" type="button" data-go="seragam">'+(sudah?'Lihat hasil &rarr;':'Pilih sekarang &rarr;')+'</button></div>'+
+  '<p>'+(sudah? 'Kamu sudah memilih <b>Desain '+sudah.pilihan+'</b> ✓ Ketuk untuk melihat hasil sementara.' : 'Jaket varsity hijau-putih. Siapa saja boleh memilih, tidak harus peserta. Ketuk untuk melihat detailnya.')+'</p>'+
+  '<div class="btns" style="margin-top:10px"><button class="btn" type="button" data-go="seragam">'+(sudah?'Lihat hasil &rarr;':'Pilih sekarang &rarr;')+'</button><button class="btn btn-s bp-tbl" type="button" data-go="backpacker">&#127890; Info program</button></div></div>'+
   '<div class="sr-thumb">'+SERAGAM.map(function(d){return '<figure class="'+(sudah&&+sudah.pilihan===d.no?'dipilih':'')+'"><img src="'+d.belakang+'" alt="Desain '+d.no+' tampak belakang" loading="lazy"><figcaption>'+d.no+'</figcaption><span class="pg">tampak belakang</span></figure>';}).join('')+'</div>';
 }
 function rSeragam(){
@@ -2632,7 +2896,7 @@ document.addEventListener('keydown',function(e){ if((e.key==='Enter'||e.key===' 
 
 /* ================= KABAR KEHADIRAN + PEMANTAU ================= */
 var KQ_ID=(function(){ try{ var x=localStorage.getItem('kq-id'); if(!x||!/^[a-z0-9-]{6,40}$/i.test(x)){ x='d'+Math.random().toString(36).slice(2,10)+Date.now().toString(36); localStorage.setItem('kq-id',x);} return x; }catch(e){ return 'd'+Math.random().toString(36).slice(2,12); } })();
-var NAMA_HAL={beranda:'Beranda',seragam:'Seragam',dasar:'Belajar',langkah:'10 Misi',tampilan:'Tampilan',prompt:'Prompt',kumpul:'Kumpul'};
+var NAMA_HAL={beranda:'Beranda',seragam:'Seragam',backpacker:'Info Backpacker',dasar:'Belajar',langkah:'10 Misi',tampilan:'Tampilan',prompt:'Prompt',kumpul:'Kumpul'};
 function halamanKini(){ return kini==='langkah'? 'Misi '+(S.step||1) : (NAMA_HAL[kini]||kini); }
 function siapaAku(){ return { nama: v('nama').trim()||(SR.kirim&&SR.kirim.nama)||'', kelas: v('kelas').trim()||(SR.kirim&&SR.kirim.kelas)||'' }; }
 var kabarTerakhir=0, kabarT=null;
