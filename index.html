@@ -1027,6 +1027,24 @@ details[open] div{animation:bukaTurun .35s cubic-bezier(.22,1.1,.36,1)}
 .mqx-t{font-size:13.5px;font-weight:700;margin:12px 0 2px}
 .mqx-kosong{font-size:14px;color:var(--redup)}
 .mqx .btns{margin-top:10px}
+
+.menu .menu-nilai{position:relative; background:linear-gradient(135deg,#0F8A66,#19B386); color:#fff !important; font-weight:800; box-shadow:0 3px 0 #0A5E46; animation:nrDenyut 2.4s ease-in-out infinite}
+.menu .menu-nilai.on{background:linear-gradient(135deg,#0A6E51,#0F8A66)}
+.menu .menu-nilai em{font-style:normal; font-size:10.5px; background:#FFD979; color:#173547; padding:1px 6px; border-radius:999px; margin-left:5px; vertical-align:2px}
+@keyframes nrDenyut{0%,100%{box-shadow:0 3px 0 #0A5E46,0 0 0 0 rgba(25,179,134,.55)}50%{box-shadow:0 3px 0 #0A5E46,0 0 0 8px rgba(25,179,134,0)}}
+.nr-banner{display:flex; gap:16px; align-items:flex-start; width:100%; text-align:left; cursor:pointer; margin:0 0 22px; padding:18px; border-radius:24px; border:3px solid #FFD979;
+  background:radial-gradient(circle at 92% 0%,#1FC694,#0F8A66 55%,#0A5E46); color:#fff; box-shadow:0 18px 36px -22px rgba(10,94,70,.9); font-family:var(--ff); transition:transform .2s}
+.nr-banner:active{transform:scale(.98)}
+.nr-ikon{flex:0 0 auto; width:58px; height:58px; border-radius:18px; background:rgba(255,255,255,.18); display:grid; place-items:center; font-size:32px}
+.nr-isi{display:grid; gap:5px}
+.nr-lbl{font-size:12.5px; font-weight:800; color:#FFD979}
+.nr-isi b{font-family:var(--ff-j); font-size:clamp(21px,5vw,27px); line-height:1.15}
+.nr-ket{font-size:14.5px; line-height:1.45; color:#E4F6EF}
+.nr-tbl{justify-self:start; margin-top:6px; background:#FFD979; color:#173547; font-weight:800; font-family:var(--ff-j); padding:9px 18px; border-radius:999px; box-shadow:0 3px 0 #B88A1E}
+.nr-cara{display:grid; grid-template-columns:repeat(3,1fr); gap:8px; list-style:none; counter-reset:c; padding:0; margin:14px 0 16px}
+.nr-cara li{counter-increment:c; background:var(--surface); border:2px solid var(--garis); border-radius:16px; padding:10px; font-size:13.5px; line-height:1.3}
+.nr-cara li::before{content:counter(c); display:grid; place-items:center; width:26px; height:26px; border-radius:50%; background:var(--hijau); color:#fff; font-weight:800; margin-bottom:6px}
+@media (prefers-reduced-motion:reduce){.menu .menu-nilai{animation:none}}
 </style>
 </head>
 <body>
@@ -1064,6 +1082,7 @@ details[open] div{animation:bukaTurun .35s cubic-bezier(.22,1.1,.36,1)}
     </div>
     <nav class="menu" id="menu" aria-label="Menu">
       <button data-go="beranda" class="on">&#127968; Beranda</button>
+      <button data-go="nilai" class="menu-nilai">&#128202; Nilai Rapor <em>BARU</em></button>
       <button data-go="seragam" class="menu-seragam">&#128085; Seragam Backpacker <em>BARU</em></button>
       <button data-go="backpacker" class="menu-bp">&#127890; Info Backpacker <em>BARU</em></button>
       <button data-go="dasar">&#128218; Belajar</button>
@@ -1080,9 +1099,37 @@ details[open] div{animation:bukaTurun .35s cubic-bezier(.22,1.1,.36,1)}
 
 <main>
 
+<!-- ============ NILAI RAPOR (dari MuawanahQu) ============ -->
+<section class="view" id="v-nilai">
+  <span class="kick">Langsung dari MuawanahQu</span>
+  <h1>Nilai rapormu</h1>
+  <p class="lead" style="margin-top:8px">Semua angka di sini diambil dari aplikasi pondok, sama dengan rapor yang nanti dibagikan. Kalau ustadz memperbarui nilai, di sini ikut berubah.</p>
+  <ol class="nr-cara"><li><b>Pilih kelasmu</b></li><li><b>Pilih namamu</b></li><li><b>Lihat nilai, hafalan, dan mutaba'ahmu</b></li></ol>
+  <div class="kartu mqr">
+    <div class="duo">
+        <div class="field" style="margin:0"><label>Kelas</label><select class="inp" data-mqr="kelas"><option value="">Memuat&hellip;</option></select></div>
+        <div class="field" style="margin:0"><label>Nama panggilan</label><select class="inp" data-mqr="nama" disabled><option value="">Pilih kelas dulu</option></select></div>
+      </div>
+      <p class="mqr-ket" data-mqr="ket"></p>
+  </div>
+  <div class="mqx" data-mqx="nilai" hidden></div>
+  <div class="mqx" data-mqx="hafalan" hidden></div>
+  <div class="mqx" data-mqx="ibadah" hidden></div>
+  <div class="tip tip-h" data-mqr="ajak" hidden><b>Sudah ketemu nilaimu?</b> Pakai angka ini untuk PPT rapormu. Di Misi 2 dan 3 ada tombol <b>Salin angka ke isian</b>.
+    <div class="btns" style="margin-top:10px"><button type="button" class="btn btn-s" data-mqr="kemisi">Lanjut ke Misi 2</button></div></div>
+  <p class="mqr-ket">Nama tidak ada atau angkanya keliru? Sampaikan ke wali asrama atau guru mapelmu.</p>
+</section>
+
 <!-- ============ BERANDA ============ -->
 <section class="view on" id="v-beranda">
-  <div class="sr-banner" id="srBanner" role="button" tabindex="0" aria-label="Buka polling seragam Backpacker Santri 2027"></div>
+  <button type="button" class="nr-banner" data-go="nilai" aria-label="Buka menu Nilai Rapor">
+    <span class="nr-ikon" aria-hidden="true">&#128202;</span>
+    <span class="nr-isi"><span class="nr-lbl">Baru &middot; langsung dari aplikasi pondok</span>
+      <b>Cari nilai rapormu di sini</b>
+      <span class="nr-ket">Nilai IT, Bahasa Inggris, Fiqih, Karakter, nilai akhir, hafalan, target juz, dan mutaba'ah. Pilih kelas dan namamu, tanpa perlu tanya ustadz.</span>
+      <span class="nr-tbl">Lihat nilaiku</span></span>
+  </button>
+    <div class="sr-banner" id="srBanner" role="button" tabindex="0" aria-label="Buka polling seragam Backpacker Santri 2027"></div>
   <div id="lanjutkan"></div>
   <div class="hero">
     <div>
@@ -1236,14 +1283,14 @@ details[open] div{animation:bukaTurun .35s cubic-bezier(.22,1.1,.36,1)}
     <span class="kick">Misi 1 &middot; Slide 1 &middot; 30 detik</span>
     <h1>Sampul dan identitas</h1>
     <div class="tugas"><b>Yang muncul di slide ini</b><ul><li>Judul buatanmu, nama, kelas, dan fotomu.</li></ul></div>
-    <div class="kartu mqr" id="mqr">
+    <div class="kartu mqr">
       <h3>&#128202; Nilai rapormu dari MuawanahQu</h3>
-      <span class="hint">Pilih kelas dan namamu. Nilai, hafalan, dan mutaba'ahmu muncul di misi berikutnya, selalu yang terbaru.</span>
+      <span class="hint">Pilih kelas dan namamu. Nilai, hafalan, dan mutaba'ahmu muncul di Misi 2, 3, dan 4. Bisa juga dilihat di menu <a href="#nilai" data-go="nilai"><b>Nilai Rapor</b></a>.</span>
       <div class="duo">
-        <div class="field" style="margin:0"><label for="mqrKelas">Kelas</label><select class="inp" id="mqrKelas"><option value="">Memuat&hellip;</option></select></div>
-        <div class="field" style="margin:0"><label for="mqrNama">Nama panggilan</label><select class="inp" id="mqrNama" disabled><option value="">Pilih kelas dulu</option></select></div>
+        <div class="field" style="margin:0"><label>Kelas</label><select class="inp" data-mqr="kelas"><option value="">Memuat&hellip;</option></select></div>
+        <div class="field" style="margin:0"><label>Nama panggilan</label><select class="inp" data-mqr="nama" disabled><option value="">Pilih kelas dulu</option></select></div>
       </div>
-      <p class="mqr-ket" id="mqrKet"></p>
+      <p class="mqr-ket" data-mqr="ket"></p>
     </div>
     
     <div class="kartu">
@@ -2750,7 +2797,7 @@ function tampilStep(){
  var pt=$('#progteks'); if(pt) pt.textContent=beres+' dari 10 misi beres';
  rLanjut();
 }
-var VIEW=['beranda','seragam','backpacker','dasar','langkah','tampilan','prompt','kumpul','pantau'], kini='beranda';
+var VIEW=['beranda','nilai','seragam','backpacker','dasar','langkah','tampilan','prompt','kumpul','pantau'], kini='beranda';
 function go(n,noScroll){
  if(VIEW.indexOf(n)<0)n='beranda';
  kini=n;
@@ -3536,57 +3583,56 @@ el.querySelector("b").textContent=d;el.querySelector("i").textContent=(d===0?"ha
 (function(){
 "use strict";
 var URL='https://firestore.googleapis.com/v1/projects/muawanahku-15687/databases/(default)/documents/mk_raporPublik?pageSize=400&key=AIzaSyAlbrPGcntByPXrXrT9IYZNs58R3p61bZ8';
-var KEY='kq-mqr', L=[], pilih='';
+var KEY='kq-mqr', L=[], pilih='', kelasPilih='', gagal=false, muat=true;
 try{pilih=localStorage.getItem(KEY)||'';}catch(e){}
-function $(q){return document.querySelector(q);} function $$(q){return [].slice.call(document.querySelectorAll(q));}
+function $$(q){return [].slice.call(document.querySelectorAll(q));}
 function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 function urutKelas(a,b){return String(a).localeCompare(String(b),'id',{numeric:true});}
 function ambil(){
   return fetch(URL,{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).then(function(j){
     L=(j.documents||[]).map(function(x){var f=x.fields||{},d={};try{d=JSON.parse((f.d||{}).stringValue||'{}');}catch(e){}d.id=x.name.split('/').pop();d.k=(f.k||{}).stringValue||d.k;return d;})
       .sort(function(a,b){return urutKelas(a.k,b.k)||String(a.p).localeCompare(String(b.p),'id');});
-    isiKelas(); gambar();
-  }).catch(function(){var k=$('#mqrKet'); if(k) k.textContent='Nilai belum bisa dimuat. Periksa internet, lalu buka lagi halaman ini.'; var s=$('#mqrKelas'); if(s) s.innerHTML='<option value="">Belum termuat</option>';});
+    gagal=false; muat=false; var me=saya(); if(me) kelasPilih=me.k; gambarPilih(); gambar();
+  }).catch(function(){ gagal=true; muat=false; gambarPilih(); gambar(); });
 }
 function saya(){for(var i=0;i<L.length;i++) if(L[i].id===pilih) return L[i]; return null;}
-function isiKelas(){
-  var sk=$('#mqrKelas'), sn=$('#mqrNama'); if(!sk) return;
+function gambarPilih(){
   var ks=[]; L.forEach(function(x){if(ks.indexOf(x.k)<0) ks.push(x.k);});
-  var me=saya(), kSel=me?me.k:(sk.value||'');
-  sk.innerHTML='<option value="">Pilih kelas</option>'+ks.map(function(k){return '<option'+(k===kSel?' selected':'')+' value="'+esc(k)+'">Kelas '+esc(k)+'</option>';}).join('');
-  isiNama(kSel);
+  $$('[data-mqr="kelas"]').forEach(function(sk){
+    sk.innerHTML=muat?'<option value="">Memuat&hellip;</option>':(gagal?'<option value="">Belum termuat</option>':(!ks.length?'<option value="">Belum ada data</option>':'<option value="">Pilih kelas</option>'+ks.map(function(k){return '<option'+(k===kelasPilih?' selected':'')+' value="'+esc(k)+'">Kelas '+esc(k)+'</option>';}).join('')));
+  });
+  $$('[data-mqr="nama"]').forEach(function(sn){
+    if(!kelasPilih){sn.disabled=true; sn.innerHTML='<option value="">Pilih kelas dulu</option>'; return;}
+    sn.disabled=false;
+    sn.innerHTML='<option value="">Pilih namamu</option>'+L.filter(function(x){return x.k===kelasPilih;}).map(function(x){return '<option'+(x.id===pilih?' selected':'')+' value="'+x.id+'">'+esc(x.p)+'</option>';}).join('');
+  });
 }
-function isiNama(k){
-  var sn=$('#mqrNama'); if(!sn) return;
-  if(!k){sn.disabled=true; sn.innerHTML='<option value="">Pilih kelas dulu</option>'; return;}
-  sn.disabled=false;
-  sn.innerHTML='<option value="">Pilih namamu</option>'+L.filter(function(x){return x.k===k;}).map(function(x){return '<option'+(x.id===pilih?' selected':'')+' value="'+x.id+'">'+esc(x.p)+'</option>';}).join('');
-}
-function angka(v){return v==null||v===''?null:Number(v);}
 function nilaiKotak(nama,v,huruf,lemah){
-  return '<div class="mqx-n'+(v==null?' kosong':'')+(lemah?' lemah':'')+'"><span>'+esc(nama)+'</span><em>'+(v==null?'Belum ada':v)+'</em>'+(huruf?'<i>'+esc(huruf)+'</i>':'')+'</div>';
+  return '<div class="mqx-n'+(v==null||v===''?' kosong':'')+(lemah?' lemah':'')+'"><span>'+esc(nama)+'</span><em>'+(v==null||v===''?'Belum ada':esc(v))+'</em>'+(huruf?'<i>'+esc(huruf)+'</i>':'')+'</div>';
 }
 function daftar(a){return '<ul class="mqx-l">'+a.map(function(x){var h=x[1]||'';return '<li><span>'+esc(x[0])+'</span><b class="'+(h?h:'k')+'">'+(h||'&ndash;')+'</b></li>';}).join('')+'</ul>';}
 function kepala(d,judul){return '<div class="mqx-h"><b>'+judul+'</b><small>'+esc(d.p)+' &middot; Kelas '+esc(d.k)+'</small></div>';}
 function gambar(){
-  var d=saya(), ket=$('#mqrKet');
-  if(ket) ket.textContent=d?('Tersambung: '+d.p+', kelas '+d.k+'. Lihat nilaimu di Misi 2, 3, dan 4.'):(L.length?'':'');
+  var d=saya();
+  $$('[data-mqr="ket"]').forEach(function(k){ k.textContent=gagal?'Nilai belum bisa dimuat. Periksa internet, lalu buka lagi halaman ini.':(d?('Tersambung: '+d.p+', kelas '+d.k+'.'):(!muat&&!L.length?'Data nilai belum dikirim dari aplikasi pondok. Coba lagi nanti.':'')); });
+  $$('[data-mqr="ajak"]').forEach(function(a){ a.hidden=!d; });
   $$('[data-mqx]').forEach(function(el){
     if(!d){el.hidden=true; el.innerHTML=''; return;}
-    el.hidden=false; var j=el.dataset.mqx, m=d.m||[], ada=m.filter(function(x){return x[1]!=null;});
+    el.hidden=false; var j=el.dataset.mqx, m=d.m||[], ada=m.filter(function(x){return x[1]!=null;}), diMisi=!!el.closest('#v-langkah');
     if(j==='nilai'){
       var min=ada.length?Math.min.apply(null,ada.map(function(x){return x[1];})):null;
       el.innerHTML=kepala(d,'Nilai rapormu')+(ada.length?'':'<p class="mqx-kosong">Nilai akhir belum keluar. Nanti muncul sendiri di sini.</p>')
         +'<div class="mqx-g">'+m.map(function(x){return nilaiKotak(x[0],x[1],x[2],ada.length>1&&x[1]===min);}).join('')+'</div>'
         +'<div class="mqx-g" style="margin-top:8px">'+nilaiKotak('Rata-rata',d.r,'')+nilaiKotak('Kehadiran kelas',d.hk==null?null:d.hk+'%','')+'</div>'
-        +'<div class="btns"><button type="button" class="btn btn-s" data-mqx-isi="nilai">Salin angka ke isian</button></div>';
+        +(ada.length>1?'<p class="mqx-t" style="font-weight:600">Kotak bergaris merah = nilaimu yang paling rendah.</p>':'')
+        +(diMisi?'<div class="btns"><button type="button" class="btn btn-s" data-mqx-isi="nilai">Salin angka ke isian</button></div>':'');
     } else if(j==='hafalan'){
       var t=d.t||{};
       el.innerHTML=kepala(d,'Hafalanmu')+'<div class="mqx-g">'+nilaiKotak('Awal semester',t.awal,'')+nilaiKotak('Sekarang',t.kini,'')
         +nilaiKotak('Hafalan baru semester ini',t.baru,'')+nilaiKotak('Target semester',(t.target||2)+' juz',(t.pct!=null?t.pct+'% tercapai':''))
         +nilaiKotak('Nilai ujian tahfidz',t.nilai,'')+nilaiKotak('Kehadiran halaqah',d.hh==null?null:d.hh+'%','')+'</div>'
         +(t.tasmi?'<p class="mqx-t">Tasmi\' yang sudah lulus: Juz '+esc(t.tasmi)+'</p>':'')
-        +'<div class="btns"><button type="button" class="btn btn-s" data-mqx-isi="hafalan">Salin angka ke isian</button></div>';
+        +(diMisi?'<div class="btns"><button type="button" class="btn btn-s" data-mqx-isi="hafalan">Salin angka ke isian</button></div>':'');
     } else {
       el.innerHTML=kepala(d,'Mutaba\'ah ibadah &amp; adab')+'<p class="mqx-kosong" style="margin:0">A Istimewa &middot; B Baik &middot; C Cukup &middot; D Perlu bimbingan</p>'
         +'<p class="mqx-t">Ibadah</p>'+daftar(d.ib||[])+'<p class="mqx-t">Adab</p>'+daftar(d.ad||[]);
@@ -3595,18 +3641,21 @@ function gambar(){
 }
 function isi(key,val){ if(val==null||val==='') return; var el=document.querySelector('[data-s="'+key+'"]'); if(!el) return; el.value=String(val); el.dispatchEvent(new Event('input',{bubbles:true})); }
 document.addEventListener('change',function(e){
-  if(e.target.id==='mqrKelas'){ pilih=''; try{localStorage.removeItem(KEY);}catch(er){} isiNama(e.target.value); gambar(); }
-  else if(e.target.id==='mqrNama'){ pilih=e.target.value; try{ if(pilih) localStorage.setItem(KEY,pilih); else localStorage.removeItem(KEY);}catch(er){}
-    var d=saya(); if(d){ var n=$('[data-s="kelas"]'); if(n&&!n.value) isi('kelas',d.k); if(d.sem){var sm=$('[data-s="semester"]'); if(sm&&!sm.value) isi('semester',d.sem);} } gambar(); }
+  var t=e.target, jn=t.dataset&&t.dataset.mqr;
+  if(jn==='kelas'){ kelasPilih=t.value; pilih=''; try{localStorage.removeItem(KEY);}catch(er){} gambarPilih(); gambar(); }
+  else if(jn==='nama'){ pilih=t.value; try{ if(pilih) localStorage.setItem(KEY,pilih); else localStorage.removeItem(KEY);}catch(er){}
+    var d=saya(); if(d){ var n=document.querySelector('[data-s="kelas"]'); if(n&&!n.value) isi('kelas',d.k); var sm=document.querySelector('[data-s="semester"]'); if(d.sem&&sm&&!sm.value) isi('semester',d.sem); }
+    gambarPilih(); gambar(); }
 });
 document.addEventListener('click',function(e){
+  if(e.target.closest('[data-mqr="kemisi"]')){ try{ var st=JSON.parse(localStorage.getItem('kq-rapor-v6')||'{}'); st.step=2; localStorage.setItem('kq-rapor-v6',JSON.stringify(st)); }catch(er){} location.hash='#langkah'; location.reload(); return; }
   var b=e.target.closest('[data-mqx-isi]'); if(!b) return; var d=saya(); if(!d) return;
   if(b.dataset.mqxIsi==='nilai'){ var m={}; (d.m||[]).forEach(function(x){m[x[0]]=x[1];});
     isi('nFiqih',m['Fiqih']); isi('nIT',m['IT']); isi('nIng',m['Bahasa Inggris']); isi('nKar',m['Pendidikan Karakter']); isi('rata',d.r); if(d.hk!=null) isi('hadir','Kehadiran kelas '+d.hk+'%'); }
   else { var t=d.t||{}; isi('hafAwal',t.awal); isi('hafAkhir',t.kini); isi('hafTarget','Target '+(t.target||2)+' juz, tercapai '+(t.baru||'0 hal')); }
   b.textContent='Tersalin ✓';
 });
-ambil();
+gambarPilih(); ambil();
 document.addEventListener('visibilitychange',function(){ if(!document.hidden) ambil(); });
 })();
 </script>
