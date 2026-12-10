@@ -717,6 +717,12 @@ box-shadow:0 3px 0 rgba(4,10,18,.4)}
 .dash .tl.kum u{display:block;text-decoration:none;font:700 10.2px var(--ff);opacity:.9;letter-spacing:.02em}
 .dash .tl.kum:hover{background:linear-gradient(118deg,#FF9A6E,#F07070 58%,#EC6189)}
 .dash .tl.kum .dot{top:7px;right:8px;background:#FFD66B;box-shadow:0 0 0 2px rgba(255,255,255,.35)}
+.dash .tl.pp{grid-column:1 / -1;order:-2;padding:12px 12px 12px 8px;font-size:13px;color:#fff;
+background:linear-gradient(118deg,#2563EB,#0EA5E9 60%,#06B6D4);border-color:transparent;box-shadow:0 3px 0 rgba(4,10,18,.4);animation:ppDenyut 2.6s ease-in-out infinite}
+.dash .tl.pp s{width:27px;height:27px;font-size:14px;background:rgba(255,255,255,.26);color:#fff}
+.dash .tl.pp b{display:block;font:800 14px var(--ff)}
+.dash .tl.pp u{display:block;text-decoration:none;font:700 10.5px var(--ff);opacity:.95;letter-spacing:.02em}
+@keyframes ppDenyut{0%,100%{box-shadow:0 3px 0 rgba(4,10,18,.4),0 0 0 0 rgba(14,165,233,.5)}50%{box-shadow:0 3px 0 rgba(4,10,18,.4),0 0 0 7px rgba(14,165,233,0)}}
 .dash .tl:hover{transform:none}
 .dtile{display:flex!important;flex-direction:row;align-items:center;gap:8px!important;padding:8px 9px!important;
 border-radius:12px;background:var(--pg2);border:1.5px solid transparent;text-decoration:none;position:relative}
@@ -857,6 +863,19 @@ font:700 11px ui-monospace,monospace;color:var(--ink)}
 .smpb{margin-top:11px;background:var(--tea);color:var(--on);border-radius:999px;
 padding:9px 17px;font:800 12.5px var(--ff);box-shadow:var(--sh)}
 .smpb:hover{transform:translateY(-2px)}
+.pptlt{margin-top:16px;border:2px solid #0EA5E9;background:linear-gradient(160deg,rgba(14,165,233,.14),transparent 60%)}
+.pptlt{color:#EAF2FA}
+.pptlt .plh > b{display:block;font:800 17px var(--ff);margin:2px 0 4px;color:#fff}
+.pptlt .bwn b{color:#fff}
+.plt-tb{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 6px}
+.plts{border:1.5px solid var(--ln);border-radius:14px;padding:10px 12px;margin-top:10px;transition:border-color .2s,background .2s}
+.plts.now{border-color:#0EA5E9;background:rgba(14,165,233,.12)}
+.pltk{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.pltk b{font:800 14px var(--ff);color:#fff} .pltk em{font-style:normal;font:700 11px var(--ff);padding:2px 8px;border-radius:999px;background:rgba(255,214,107,.2);color:#FFD66B}
+.pltk .plb{margin-left:auto;border:0;border-radius:999px;padding:6px 12px;font:800 12.5px var(--ff);background:#0EA5E9;color:#fff;cursor:pointer}
+.pltx p{margin:3px 0;font-size:15.5px;line-height:1.5;color:#F4F8FC}
+.plth{display:none;font-size:13.5px;color:#BFE6F7;font-style:italic}
+.plts.tutup .pltx{display:none} .plts.tutup .plth{display:block}
 #wrnsimpan{position:fixed;left:14px;right:14px;bottom:88px;z-index:240;max-width:520px;margin:0 auto;
 background:var(--cor);color:#fff;border-radius:18px;padding:15px 17px;box-shadow:0 12px 32px rgba(0,0,0,.45)}
 #wrnsimpan b{display:block;font:800 14.5px var(--ff);margin-bottom:5px}
@@ -1477,7 +1496,7 @@ function samakan(n){var L=daftarSantri();for(var i=0;i<L.length;i++)if(L[i].toLo
 function terap(d){var k=kosongS();
  S.isi=d.isi||k.isi;S.chk=d.chk||k.chk;S.ok=d.ok||k.ok;S.t=d.t||k.t;S.en=!!d.en;
  S.runs=d.runs||0;S.days=d.days||[];S.best=d.best||0;S.kil=d.kil||0;S.g=d.g||"a";
- S.m=d.m||{};S.pick=d.pick||{};}
+ S.m=d.m||{};S.pick=d.pick||{};S.pptTeks=d.pptTeks||null;S.pptNama=d.pptNama||"";}
 function muatSantri(n){SANTRI=n;var d=kosongS();
  try{var r=lsGet(kunci(n));if(r){var x=JSON.parse(r);if(x&&typeof x==="object")d=x;}}catch(e){}
  terap(d);}
@@ -1591,7 +1610,7 @@ var PANDUAN=[
 {i:"\u270E",t:"Mengisi naskah",b:[
  ["Tulisan bergaris kuning di naskah","Itu kolom kosong, bisa kamu klik lalu ketik. Isinya datamu sendiri: nama, nilai, cerita kamu."],
  ["Kolom yang masih merah","Artinya belum diisi. Yang kuning artinya sudah."],
- ["Menu Isi naskahku","Semua kolom kosong dari 10 slide dikumpulkan jadi satu halaman, biar tidak capek mencari."],
+ ["Menu Unggah PPT-ku","Pilih file PPT-mu. Kolom naskah terisi otomatis, lalu kamu bisa latihan dari tulisan PPT-mu sendiri: dengarkan, tirukan, tutup teks sampai hafal."],
  ["Tombol salin dari Indonesia","Ada di kolom bahasa Inggris. Menyalin jawaban Indonesiamu sebagai bahan, lalu kamu ubah sendiri jadi kalimat Inggris."]]},
 {i:"\u25B6",t:"Mendengarkan suara",b:[
  ["Tombol Dengarkan","Website membacakan naskahnya. Dengarkan jedanya, lalu tirukan."],
@@ -1699,9 +1718,9 @@ H+='<section class="scr" id="pantau"><article class="sl" style="--c:var(--cor)">
 '<div id="pantauIsi"></div>'+
 '</article></section>';
 H+='<section class="scr" id="ppt"><article class="sl" style="--c:var(--blu)">'+
-'<div class="top"><span class="part">Baca PPT-ku</span></div>'+
-'<h2>Punya PPT? Biar aku yang baca</h2>'+
-'<p class="why">Unggah file PPT-mu di sini. Aku baca isinya, lalu kolom yang bisa kupastikan akan terisi sendiri. Sisanya kutampilkan supaya kamu tinggal salin, tidak perlu mengetik ulang.</p>'+
+'<div class="top"><span class="part">Unggah PPT-ku</span></div>'+
+'<h2>Cukup unggah PPT-mu, sisanya otomatis</h2>'+
+'<p class="why">Tidak perlu mengetik naskah. Pilih file PPT-mu, lalu aku isi kolom naskah secara otomatis dan kubuatkan <b>latihan dari tulisan PPT-mu sendiri</b>: dengarkan tiap slide, tirukan, lalu tutup teksnya sampai hafal. Ingat, <b>slide 1&ndash;4 pakai Bahasa Inggris</b>.</p>'+
 '<div class="apaini" style="margin-top:18px"><div class="aih"><span class="ai1">?</span><b>Apa yang akan terjadi?</b></div>'+
 '<div class="aig"><div class="aii"><s>1</s><b>Aku buka filemu</b><u>Dibaca di komputermu sendiri. Tidak dikirim ke internet, tidak disimpan.</u></div>'+
 '<div class="aii"><s>2</s><b>Aku ambil tulisannya</b><u>Semua kalimat di tiap slide PPT-mu kukumpulkan.</u></div>'+
@@ -1710,9 +1729,9 @@ H+='<section class="scr" id="ppt"><article class="sl" style="--c:var(--blu)">'+
 '<p class="aif">Tidak semua bisa kutebak. Itu wajar, tiap PPT ditulis beda-beda. Yang penting kamu tidak perlu mengetik ulang.</p></div>'+
 '<div class="cd sec pptbox"><span class="eb">Pilih filemu</span>'+
 '<p class="pptn">File tidak dikirim ke mana pun. Dibaca langsung di komputermu ini, lalu dilupakan.</p>'+
-'<label class="pptpick"><input type="file" id="pptFile" accept=".pptx"><span><s>\u2191</s>Pilih file PPT (.pptx)</span></label>'+
+'<label class="pptpick"><input type="file" id="pptFile" accept=".pptx"><span><s>\u2191</s>Unggah PPT-ku (.pptx)</span></label>'+
 '<p class="pptn" id="pptSt">Belum ada file dipilih.</p></div>'+
-'<div id="pptHasil"></div>'+
+'<div id="pptLatih"></div><div id="pptHasil"></div>'+
 '</article></section>';
 H+='<section class="scr" id="panduan"><article class="sl" style="--c:var(--lav)">'+
 '<div class="top"><span class="part">Bingung? Baca ini</span></div>'+
@@ -1790,7 +1809,7 @@ var SIC={
  4:["\uD83D\uDD4C","Ibadah"],5:["\uD83C\uDF31","Adab"],6:["\uD83D\uDCA1","Skill"],
  7:["\uD83E\uDDED","Refleksi"],8:["\uD83C\uDFC6","Syukur"],9:["\uD83C\uDFAF","Target"],
  10:["\uD83E\uDD1D","Penutup"]};
-var NAMES={mulai:"Mulai",pantau:"Pantauan latihan santri",ppt:"Baca PPT-ku, isi kolom otomatis",panduan:"Bingung? Penjelasan semua tombol",misi:"Misi latihan, jalan menuju hari Sabtu",isian:"Isian saya, semua kolom naskah",bawa:"Bawa naskah ke komputer lain",selesai:"Latihan selesai",kumpul:"Kumpulkan PPT ke Drive",video:"Cara presentasi, ada videonya",kilat:"Latihan kilat",lencana:"Lencana kamu",contoh:"Contoh slide jadi",tips:"Tips tampil percaya diri",
+var NAMES={mulai:"Mulai",pantau:"Pantauan latihan santri",ppt:"Unggah PPT-ku, naskah otomatis",panduan:"Bingung? Penjelasan semua tombol",misi:"Misi latihan, jalan menuju hari Sabtu",isian:"Isian saya, semua kolom naskah",bawa:"Bawa naskah ke komputer lain",selesai:"Latihan selesai",kumpul:"Kumpulkan PPT ke Drive",video:"Cara presentasi, ada videonya",kilat:"Latihan kilat",lencana:"Lencana kamu",contoh:"Contoh slide jadi",tips:"Tips tampil percaya diri",
  tanya:"Jika orang tua bertanya",ceklis:"Checklist sebelum hari H"};
 SL.forEach(function(s){NAMES["s"+s.n]=s.n+". "+s.t;});
 var SN={};SL.forEach(function(s){SN["s"+s.n]=s;});
@@ -1910,9 +1929,8 @@ document.addEventListener("blur",function(e){var el=e.target;
  stats();},true);
 
 var SESI=[
+ ["ppt","Unggah PPT-ku","\u2912","var(--blu)","Naskah terisi otomatis + latihan dari PPT-mu"],
  ["misi","Misi latihan","\u2691","var(--ylw)","Latihan bertahap sampai 10 slide tuntas"],
- ["isian","Isi naskahku","\u270E","var(--tea)","Semua kolom kosong ada di sini"],
- ["ppt","Baca PPT-ku","\u2912","var(--blu)","Punya PPT? Kolom diisi otomatis"],
  ["kumpul","Kumpulkan PPT","\u2191","var(--cor)","Unggah filemu ke folder Drive kelas"],
  ["video","Video belajar","\u25B6","var(--blu)","Cara bicara di depan orang banyak"],
  ["tanya","Pertanyaan orang tua","?","var(--lav)","Siap-siap kalau Ayah Bunda bertanya"],
@@ -1929,9 +1947,9 @@ function drawer(){
   '<div class="dh2"><b>'+c.ok+'</b> dari 10 slide lancar</div></div>';
  h+='<span class="eb">Sesi latihan</span><div class="dash">';
  SESI.forEach(function(x){
-  var k=x[0]==="kumpul",mi=x[0]==="misi";
+  var k=x[0]==="kumpul",mi=x[0]==="misi",pp=x[0]==="ppt";
   var sub=mi?(misiTotal()+' dari 40 misi \u00b7 lanjut slide '+slideAktif()):x[4];
-  h+='<a href="#'+x[0]+'" class="tl'+(x[0]===cur?" cur":"")+(k?" kum":"")+(mi?" mis":"")+'" style="--tc:'+x[3]+'">'+
+  h+='<a href="#'+x[0]+'" class="tl'+(x[0]===cur?" cur":"")+(k?" kum":"")+(mi?" mis":"")+(pp?" pp":"")+'" style="--tc:'+x[3]+'">'+
      '<s>'+x[2]+'</s><span><b>'+x[1]+'</b><u>'+sub+'</u></span>'+
      ((k||mi)?'<em class="dot"></em>':'')+'</a>';});
  h+='</div>';
@@ -2214,15 +2232,16 @@ function gambarHasilPPT(baris,tebak){
   h+='<p class="bwn">Belum ada kolom yang bisa kupastikan dari PPT-mu. Itu wajar — tiap PPT ditulis beda-beda. '+
      'Tapi semua tulisan di PPT-mu sudah kuambil, ada di bawah. Tinggal kamu salin ke kolom yang pas.</p>';
  }else{
-  h+='<p class="bwn">Ini yang kutemukan. Periksa dulu, kalau sudah benar tekan tombolnya.</p><div class="pptl">';
+  kunci.forEach(function(k){ isiKe(k,tebak[k]); });
+  h+='<p class="bwn">&#10003; <b>'+kunci.length+' kolom naskah sudah terisi otomatis</b> dari PPT-mu. Kalau ada yang salah, ubah langsung di slide latihannya.</p><div class="pptl">';
   kunci.forEach(function(k){
    h+='<div class="pptrow"><span class="pl">'+esc(labelIsi(k,k))+'</span>'+
       '<span class="pv">'+esc(tebak[k])+'</span>'+
-      '<button class="pptb" data-pakai="'+k+'">Pakai</button></div>';});
-  h+='</div><button class="bwb pri" id="pptAll" style="margin-top:12px">Pakai semua '+kunci.length+' isian ini</button>';}
+      '<button class="pptb ok" disabled>Terisi &#10003;</button></div>';});
+  h+='</div>';}
  h+='</div>';
  h+='<div class="cd sec pptr" style="margin-top:14px"><span class="eb">Semua tulisan di PPT-mu</span>'+
-    '<p class="bwn">Buka menu Isi naskahku di sebelah, lalu salin kalimat dari sini ke kolom yang cocok.</p>';
+    '<p class="bwn">Kalau ada kalimat yang ingin dimasukkan ke naskah, pilih kolomnya di sebelah kalimat itu. Tidak wajib.</p>';
  baris.forEach(function(sl,i){
   var bersih=sl.filter(function(t){return t.length>2&&!/^[\u00d7\u2039\u203a\u2022\s\u00b7|]+$/.test(t);});
   if(!bersih.length)return;
@@ -2254,7 +2273,8 @@ document.addEventListener("change",function(e){
    var tebak=tebakIsi(baris);
    st.textContent="Terbaca "+baris.length+" slide dari "+file.name+".";
    gambarHasilPPT(baris,tebak);
-   say("PPT terbaca. Periksa hasilnya di bawah.");});
+   S.pptTeks=baris; S.pptNama=file.name; save(); gambarLatihPPT(true);
+   say("PPT terbaca. Naskah terisi otomatis, ayo latihan dari PPT-mu.");});
  }).catch(function(err){
   st.textContent=err&&err.message?err.message:"File tidak bisa dibaca. Pastikan ini file .pptx yang utuh.";});});
 document.addEventListener("click",function(e){
@@ -2267,19 +2287,62 @@ document.addEventListener("click",function(e){
  var t=window.__pptTebak||{},n=0;
  Object.keys(t).forEach(function(k){isiKe(k,t[k]);n++;});
  [].forEach.call(document.querySelectorAll("[data-pakai]"),function(x){x.textContent="Sudah dipakai";x.classList.add("ok");x.disabled=true;});
- say(n+" kolom terisi dari PPT-mu. Periksa lagi di Isi naskahku ya.");});
+ say(n+" kolom terisi dari PPT-mu.");});
 document.addEventListener("change",function(e){
  var sel=e.target.closest&&e.target.closest(".pisel");if(!sel||!sel.value)return;
  var row=sel.closest(".ppti"),teks=row.querySelector(".pit").textContent.trim();
  isiKe(sel.value,teks);
  row.classList.add("dipakai");
- say("Masuk ke kolom "+labelIsi(sel.value,sel.value)+". Periksa lagi di Isi naskahku.");
+ say("Masuk ke kolom "+labelIsi(sel.value,sel.value)+".");
  sel.value="";});
 document.addEventListener("click",function(e){
  var b=e.target.closest&&e.target.closest("[data-salinteks]");if(!b)return;
  var t=b.getAttribute("data-salinteks");
  try{navigator.clipboard.writeText(t).then(function(){say("Tersalin. Tempel di kolom yang cocok.");},
   function(){say("Salin manual: "+t.slice(0,40));});}catch(err){say("Salin manual dari tulisan di atas");}});
+
+/* ---- latihan dari tulisan PPT santri sendiri ---- */
+var PLT={tutup:false};
+function bahasaInggris(t){ var w=(t.toLowerCase().match(/[a-z']+/g)||[]); if(w.length<2) return false;
+ var en=/^(i|my|me|the|and|is|am|are|was|for|of|to|in|this|that|with|it|a|an|good|thank|you|we|our|name|from|have|has|got|must|will|be|but|most|them|they|grade|class|student|school|about|today|parents|mother|father|hello|assalamualaikum)$/;
+ var n=w.filter(function(x){ return en.test(x); }).length; return n/w.length>=0.25; }
+function bersihPPT(sl){ var out=[];
+ (sl||[]).forEach(function(t){ t=String(t).trim();
+  if(/^\d{1,3}([.,]\d+)?$/.test(t)){ if(out.length && +t.replace(',','.')>=10) out[out.length-1]+=' '+t; return; }
+  if(t.length>2 && !/^[×‹›•\s·|]+$/.test(t)) out.push(t); });
+ return out; }
+function gambarLatihPPT(baru){
+ var box=document.getElementById("pptLatih"); if(!box) return;
+ var B=S.pptTeks; if(!B||!B.length){ box.innerHTML=""; return; }
+ var h='<div class="cd pptlt"><div class="plh"><span class="eb">Latihan dari PPT-ku</span>'+
+  '<b>'+esc(S.pptNama||"PPT-mu")+'</b><p class="bwn">Tekan <b>Dengarkan</b>, tirukan sampai lancar. Sudah lancar? Tekan <b>Tutup teks</b> dan coba ucapkan tanpa melihat. Slide 1&ndash;4 pakai Bahasa Inggris.</p>'+
+  '<div class="plt-tb"><button class="bwb pri" data-plt="semua">&#9654; Dengarkan semua</button><button class="bwb" data-plt="tutup">'+(PLT.tutup?'&#128065; Tampilkan teks':'&#128584; Tutup teks (uji hafalan)')+'</button><button class="bwb" data-plt="stop">&#9632; Berhenti</button></div></div>';
+ B.forEach(function(sl,i){ var L=bersihPPT(sl); if(!L.length) return;
+  var en=i<4||bahasaInggris(L.join(" "));
+  h+='<div class="plts'+(PLT.tutup?' tutup':'')+'" data-pls="'+i+'"><div class="pltk"><b>Slide '+(i+1)+'</b><em>'+(en?'English':'Indonesia')+'</em>'+
+   '<button class="plb" data-plt="slide" data-i="'+i+'">&#9654; Dengarkan</button></div>'+
+   '<div class="pltx">'+L.map(function(t){ return '<p>'+esc(t)+'</p>'; }).join("")+'</div><div class="plth">Teks ditutup. Ucapkan dari ingatanmu, lalu tekan Dengarkan untuk mencocokkan.</div></div>'; });
+ h+='</div>'; box.innerHTML=h;
+ if(baru){ try{ box.scrollIntoView({behavior:"smooth",block:"start"}); }catch(e){} }
+}
+function ucapPPT(daftar){
+ try{ speechSynthesis.cancel(); }catch(e){}
+ var vEn=suaraTerpilih("en"), vId=suaraTerpilih("id");
+ daftar.forEach(function(it){ var u=new SpeechSynthesisUtterance(it.t), v=it.en?vEn:vId; if(v){ u.voice=v; u.lang=v.lang; } else u.lang=it.en?"en-US":"id-ID"; u.rate=0.9;
+  u.onstart=function(){ [].forEach.call(document.querySelectorAll(".plts.now"),function(x){ x.classList.remove("now"); }); var el=document.querySelector('.plts[data-pls="'+it.i+'"]'); if(el){ el.classList.add("now"); try{ el.scrollIntoView({block:"center",behavior:"smooth"}); }catch(e){} } };
+  try{ speechSynthesis.speak(u); }catch(e){} });
+}
+document.addEventListener("click",function(e){
+ var b=e.target.closest&&e.target.closest("[data-plt]"); if(!b) return;
+ var a=b.getAttribute("data-plt"), B=S.pptTeks||[];
+ if(a==="tutup"){ PLT.tutup=!PLT.tutup; gambarLatihPPT(); return; }
+ if(a==="stop"){ try{ speechSynthesis.cancel(); }catch(er){} [].forEach.call(document.querySelectorAll(".plts.now"),function(x){ x.classList.remove("now"); }); return; }
+ var idx = a==="slide" ? [+b.getAttribute("data-i")] : B.map(function(_,i){ return i; });
+ var daftar=[]; idx.forEach(function(i){ var L=bersihPPT(B[i]); if(!L.length) return; var en=i<4||bahasaInggris(L.join(" ")); L.forEach(function(t){ daftar.push({t:t,en:en,i:i}); }); });
+ if(daftar.length) ucapPPT(daftar); });
+setTimeout(function(){ try{ gambarLatihPPT(); }catch(e){} },300);
+window.addEventListener('hashchange',function(){ if(/^#ppt/.test(location.hash)) setTimeout(function(){ try{ gambarLatihPPT(); }catch(e){} },60); });
+setTimeout(function(){ if(/^#ppt/.test(location.hash)) try{ gambarLatihPPT(); }catch(e){} },1500);
 /* ---- mesin misi: website jadi pemandu ---- */
 var MISI=[
  {k:"isi",t:"Lengkapi kolom",i:"✎"},
@@ -2741,7 +2804,7 @@ function bikinGate(){
 function turLangkah(){return [
  {t:salamWaktu()+", "+panggil()+"! Aku "+GURU_NAMA+".",p:"Jujur ya, berdiri di depan Ayah dan Bunda itu bikin deg-degan. Makanya ada website ini. Bukan buat dibaca-baca, tapi buat latihan sampai kamu benar-benar siap Sabtu nanti. Aku temani dari slide satu sampai beres.",s:""},
  {t:"Mulai dari sini",p:"Menu kuning Misi latihan itu peta kamu. Sepuluh slide, tiap slide empat tugas kecil. Kerjakan urut ya, jangan lompat-lompat \u2014 nanti kamu sendiri yang bingung.",s:".tl.mis"},
- {t:"Isi dulu naskahmu",p:"Tulisan bergaris merah itu artinya masih kosong. Klik, terus ketik datamu sendiri. Malas mencari satu-satu? Buka menu Isi naskahku, semuanya terkumpul di situ.",s:".tl[href='#isian']"},
+ {t:"Unggah PPT-mu dulu",p:"Tidak perlu mengetik naskah. Tekan Unggah PPT-ku, pilih file PPT-mu, lalu kolom naskah terisi sendiri dan latihan dari PPT-mu siap.",s:".tl[href='#ppt']"},
  {t:"Dengerin dulu, baru tirukan",p:"Di bawah tiap naskah ada tombol Dengarkan. Nanti dibacakan. Ada kalimat yang lidahmu susah? Klik kalimatnya, terus ulang sampai lancar. Boleh sepuluh kali, tidak ada yang marah.",s:""},
  {t:"Jangan sampai lupa yang ini",p:"Tombol merah di atas. Isinya nama file yang benar dan link folder Drive kelasmu. Latihanmu sebagus apa pun tidak dihitung kalau PPT-nya belum masuk.",s:".hkum"},
  {t:"Simpan alamatnya sekarang",p:"Biar besok tidak mencari-cari lagi. Di komputer tekan Ctrl dan D lalu Simpan. Di HP tekan Bagikan lalu Tambahkan ke Layar Utama. Lima detik, selesai.",s:".smpn"},
@@ -2801,7 +2864,7 @@ window.KQ_KABARI=function(m){ try{ say(m); }catch(e){} };
 window.KQ_SIBUK=function(){ return !!(window.KQ_LAPTOP_BUKA&&window.KQ_LAPTOP_BUKA()); };
 })();
 /* ===== Pembaruan otomatis tanpa kehilangan isian ===== */
-var BUILD_SITUS='20261210-204141';
+var BUILD_SITUS='20261210-204509';
 window.KQ_BUILD=function(){ return BUILD_SITUS; };
 (function(){
  var URLV=(/\/latihan\//.test(location.pathname)?'../':'')+'versi.json', baru=null, gerak=Date.now(), jalan=false;
