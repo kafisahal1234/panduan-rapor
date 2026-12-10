@@ -3822,7 +3822,7 @@ window.KQ_SIBUK=function(){ var a=$('#ajak'); if(window.KQ_LAPTOP_BUKA&&window.K
  },700);
 }catch(e){} })();
 /* ===== Pembaruan otomatis tanpa kehilangan isian ===== */
-var BUILD_SITUS='20261210-212758';
+var BUILD_SITUS='20261210-212811';
 window.KQ_BUILD=function(){ return BUILD_SITUS; };
 (function(){
  var URLV=(/\/latihan\//.test(location.pathname)?'../':'')+'versi.json', baru=null, gerak=Date.now(), jalan=false;
@@ -4006,14 +4006,14 @@ document.addEventListener('visibilitychange',function(){ if(!document.hidden) am
 </div></div>
 <script>
 (function(){
- var BATAS=Date.parse('2026-12-10T21:45:00+07:00'), MULAI=Date.parse('2026-12-10T19:50:00+07:00'), AKHIR=Date.parse('2026-12-10T21:50:00+07:00');
+ var BATAS=Date.parse('2026-12-10T21:45:00+07:00'), MULAI=Date.parse('2026-12-10T19:50:00+07:00'), AKHIR=Date.parse('2026-12-10T22:00:00+07:00');
  var bar=document.getElementById('kqLapBar'), pop=document.getElementById('kqLap'); if(!bar||!pop) return;
  var JADWAL=(function(){ var L=[], d0=Date.parse('2026-12-10T00:00:00+07:00'), m=function(x){ L.push(d0+x*60000); }, i;
   for(i=20*60;i<=21*60;i+=15) m(i);           /* 20.00-21.00 tiap 15 menit */
   m(21*60+10); m(21*60+20);                   /* 21.00-21.30 tiap 10 menit */
-  for(i=21*60+30;i<21*60+40;i+=2) m(i);       /* 21.30-21.40 tiap 2 menit (21.40-21.50 pop-up menetap) */
+  for(i=21*60+30;i<21*60+40;i+=2) m(i);       /* 21.30-21.40 tiap 2 menit (21.40-22.00 pop-up menetap) */
   return L; })();
- /* setelah 21.40 pop-up menetap sampai 21.50 */
+ /* setelah 21.40 pop-up menetap sampai 22.00 */
  var tutupT=0, NOTIF_SUDAH={}, TERAKHIR_UCAP=0;
  JADWAL.sort(function(a,b){ return a-b; });
  var judulAsli=document.title, kedip=null, sudahAwal=false;
@@ -4148,7 +4148,7 @@ document.addEventListener('visibilitychange',function(){ if(!document.hidden) am
 <button type="button" id="kqTokohMini" hidden aria-label="Buka pengingat"></button>
 <script>
 (function(){
- var MULAI=Date.parse('2026-12-10T19:55:00+07:00'), AKHIR=Date.parse('2026-12-10T21:50:30+07:00');
+ var MULAI=Date.parse('2026-12-10T19:55:00+07:00'), AKHIR=Date.parse('2026-12-10T22:00:30+07:00');
  var box=document.getElementById('kqTokoh'), mini=document.getElementById('kqTokohMini'); if(!box||!mini) return;
  mini.innerHTML=box.querySelector('.wajah').outerHTML.replace('class="wajah"','');
  var PESAN=[
@@ -4166,7 +4166,7 @@ document.addEventListener('visibilitychange',function(){ if(!document.hidden) am
  var JADWAL=(function(){ var L=[], d0=Date.parse('2026-12-10T00:00:00+07:00'), m=function(x){ L.push(d0+x*60000); }, i;
   for(i=20*60;i<=21*60;i+=15) m(i);           /* 20.00-21.00 tiap 15 menit */
   m(21*60+10); m(21*60+20);                   /* 21.00-21.30 tiap 10 menit */
-  for(i=21*60+30;i<21*60+40;i+=2) m(i);       /* 21.30-21.40 tiap 2 menit (21.40-21.50 pop-up menetap) */
+  for(i=21*60+30;i<21*60+40;i+=2) m(i);       /* 21.30-21.40 tiap 2 menit (21.40-22.00 pop-up menetap) */
   return L; })();
  var idx=0, aktif=false, tmKecil=null, interaksi=false, antre=null;
  function sudahAktif(){ try{ if(navigator.userActivation) return navigator.userActivation.hasBeenActive || interaksi; }catch(e){} return interaksi; }
