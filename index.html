@@ -3660,7 +3660,7 @@ window.KQ_SIBUK=function(){ var a=$('#ajak'); if(window.KQ_LAPTOP_BUKA&&window.K
  },700);
 }catch(e){} })();
 /* ===== Pembaruan otomatis tanpa kehilangan isian ===== */
-var BUILD_SITUS='20261210-203222';
+var BUILD_SITUS='20261210-203924';
 window.KQ_BUILD=function(){ return BUILD_SITUS; };
 (function(){
  var URLV=(/\/latihan\//.test(location.pathname)?'../':'')+'versi.json', baru=null, gerak=Date.now(), jalan=false;
@@ -3876,15 +3876,17 @@ document.addEventListener('visibilitychange',function(){ if(!document.hidden) am
    n.onclick=function(){ try{ window.focus(); }catch(e){} n.close(); };
   }catch(e){}
  }
+ window.KQ_LAPTOP_NOTIF=function(judul,isi){ try{ if(document.hidden && bolehNotif() && Notification.permission==='granted'){ var n=new Notification(judul,{body:isi, tag:'kq-umum', renotify:true, requireInteraction:true}); n.onclick=function(){ try{ window.focus(); }catch(e){} n.close(); }; bunyi(); } }catch(e){} };
  function tampilPopup(){
   var ms=BATAS-Date.now(), tk=tingkat(ms);
   aturTombolNotif(); if(document.hidden) notifSistem();
+  setTimeout(function(){ try{ if(window.KQ_TOKOH_BICARA) window.KQ_TOKOH_BICARA(); }catch(e){} },400);
   pop.className=tk; 
   document.getElementById('kqLapLbl').textContent= tk==='habis' ? 'Waktu habis' : (tk==='gawat' ? 'Segera bersiap' : 'Pengingat malam terakhir');
   document.getElementById('kqLapJudul').textContent= tk==='habis' ? 'Sudah lewat pukul 21.45!' : 'Laptop dikembalikan ke kantor pukul 21.45';
   document.getElementById('kqLapSisa').textContent= tk==='habis' ? 'Kembalikan sekarang' : 'Sisa '+sisaTeks(ms,false);
   document.getElementById('kqLapKet').innerHTML= tk==='habis' ? 'Matikan laptop dan <b>kembalikan ke kantor sekarang</b>. Malam ini malam terakhir latihan dan memegang laptop.'
-   : 'Malam ini <b>malam terakhir</b> latihan dan memegang laptop. Gunakan sisa waktu sebaik-baiknya, lalu kembalikan laptop tepat waktu.';
+   : '<b>Semangat, kalian pasti bisa! &#128170;</b> Malam ini <b>malam terakhir</b> latihan dan memegang laptop. Gunakan sisa waktu sebaik-baiknya, lalu kembalikan laptop tepat waktu.';
   pop.hidden=false; bunyi();
   var ok=document.getElementById('kqLapOk'); setTimeout(function(){ try{ ok.focus(); }catch(e){} },50);
  }
@@ -3909,7 +3911,7 @@ document.addEventListener('visibilitychange',function(){ if(!document.hidden) am
   JADWAL.forEach(function(t){ if(t<=now) jatuh=t; });
   if(jatuh && sudah.indexOf(jatuh)<0 && now-jatuh<10*60000){ catatSudah(jatuh); tampilPopup(); return; }
   if(!sudahAwal){ sudahAwal=true; var akhir=0; try{ akhir=+localStorage.getItem('kq-lap-akhir')||0; }catch(e){}
-   if(now-akhir>12*60000){ catatSudah('awal-'+Math.floor(now/60000)); setTimeout(tampilPopup,1200); } }
+   if(now-akhir>12*60000){ catatSudah('awal-'+Math.floor(now/60000)); JADWAL.forEach(function(t){ if(t<=now && now-t<10*60000) catatSudah(t); if(t>now && t-now<3*60000) catatSudah(t); }); setTimeout(tampilPopup,1200); } }
  }
  document.getElementById('kqLapOk').addEventListener('click',function(){ pop.hidden=true; tutupT=Date.now(); mintaNotif(); });
  document.getElementById('kqLapNotif').addEventListener('click',function(){ mintaNotif(); });
@@ -3922,10 +3924,11 @@ document.addEventListener('visibilitychange',function(){ if(!document.hidden) am
 </script>
 <!-- ===== Tokoh pengingat berbicara (malam terakhir latihan, 10 Des 2026) ===== -->
 <style>
-#kqTokoh{position:fixed; right:14px; bottom:70px; z-index:9100; width:min(380px,calc(100vw - 28px)); display:flex; gap:10px; align-items:flex-end; font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+#kqTokoh{position:fixed; right:14px; bottom:70px; z-index:9600; width:min(380px,calc(100vw - 28px)); display:flex; gap:10px; align-items:flex-end; font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
 #kqTokoh[hidden]{display:none}
 #kqTokoh .wajah{flex:none; width:92px; height:92px; filter:drop-shadow(0 8px 14px rgba(0,0,0,.28)); animation:kqTkMasuk .6s cubic-bezier(.3,1.5,.5,1)}
 #kqTokoh .gel{position:relative; flex:1; background:#fff; color:#1D2B36; border:3px solid #0E8E55; border-radius:20px 20px 6px 20px; padding:12px 14px 10px; box-shadow:0 14px 34px rgba(0,0,0,.25); animation:kqTkMasuk .5s ease}
+#kqTokoh.umum .gel{border-color:#E0692C; border-width:4px} #kqTokoh.umum .gel b{color:#E0692C}
 #kqTokoh .gel b{display:block; color:#0E8E55; font-size:13px; letter-spacing:.04em; text-transform:uppercase; margin-bottom:3px}
 #kqTokoh .gel p{margin:0 0 8px}
 #kqTokoh .gel .en{display:inline-block; background:#FFD979; color:#173547; font-weight:800; border-radius:8px; padding:1px 7px}
@@ -3946,6 +3949,7 @@ document.addEventListener('visibilitychange',function(){ if(!document.hidden) am
 #kqTokohMini svg{width:100%; height:100%}
 #kqTokohMini::after{content:"!"; position:absolute; top:-4px; right:-4px; width:22px; height:22px; border-radius:50%; background:#D62F2F; color:#fff; font:800 13px/22px system-ui; text-align:center}
 @media (max-width:520px){ #kqTokoh .wajah{width:70px; height:70px} #kqTokoh{font-size:14px} }
+@media (max-width:899px){ #kqTokoh{z-index:9100} #kqTokoh.umum{z-index:9600} }
 </style>
 <div id="kqTokoh" hidden role="status" aria-live="polite">
   <svg class="wajah" viewBox="0 0 120 120" aria-hidden="true">
@@ -3962,7 +3966,7 @@ document.addEventListener('visibilitychange',function(){ if(!document.hidden) am
     <ellipse class="mulut-buka" cx="60" cy="74" rx="9" ry="6.5" fill="#8E3B2B"/>
   </svg>
   <div class="gel"><button type="button" class="tutup" data-tk="kecil" aria-label="Kecilkan">&#10005;</button>
-    <b id="kqTkJudul">Ustadz Kaafi mengingatkan</b>
+    <b id="kqTkJudul">Ustadz Kaafi menyemangati</b>
     <p id="kqTkTeks"></p>
     <div class="tbl"><button type="button" data-tk="dengar">&#128266; Dengar lagi</button><button type="button" class="x" data-tk="kecil">Siap, saya latihan!</button></div>
   </div>
@@ -3974,20 +3978,25 @@ document.addEventListener('visibilitychange',function(){ if(!document.hidden) am
  var box=document.getElementById('kqTokoh'), mini=document.getElementById('kqTokohMini'); if(!box||!mini) return;
  mini.innerHTML=box.querySelector('.wajah').outerHTML.replace('class="wajah"','');
  var PESAN=[
-  {h:'<b>Lancar &amp; hafal</b> malam ini. <span class="en">Slide 1&ndash;4: Bahasa Inggris</span>. Laptop kembali ke kantor <b>21.45</b>.',
-   s:'Malam ini harus lancar dan hafal. Slide satu sampai empat, Bahasa Inggris. Laptop kembali jam sembilan lewat empat puluh lima.'},
-  {h:'Latihan sambil <b>tersenyum</b>, suara jelas, tanpa membaca layar. <span class="en">Slide 1&ndash;4: Bahasa Inggris</span>.',
-   s:'Latihan sambil tersenyum, suara jelas. Slide satu sampai empat, Bahasa Inggris.'},
-  {h:'Harus <b>hafal</b> malam ini. Terlambat kembalikan laptop: <b>disita sampai 5 Januari 2027</b>.',
-   s:'Malam ini harus hafal. Terlambat kembalikan laptop, disita sampai lima Januari.'}
+  {h:'<b>Semangat!</b> Kalian pasti bisa &#128170; Malam ini <b>lancar &amp; hafal</b>, <span class="en">slide 1&ndash;4: Bahasa Inggris</span>.',
+   s:'Semangat! Kalian pasti bisa. Malam ini lancar dan hafal, slide satu sampai empat Bahasa Inggris.'},
+  {h:'<b>MasyaAllah, kalian hebat!</b> Sedikit lagi. Ulangi sekali lagi sambil tersenyum &#128522; Laptop kembali <b>21.45</b>.',
+   s:'MasyaAllah, kalian hebat. Sedikit lagi! Ulangi sekali lagi sambil tersenyum. Laptop kembali jam sembilan lewat empat puluh lima.'},
+  {h:'<b>Percaya diri!</b> Sabtu nanti Ayah dan Bunda pasti bangga melihat kalian tampil. <span class="en">Slide 1&ndash;4: Bahasa Inggris</span>.',
+   s:'Percaya diri ya. Sabtu nanti Ayah dan Bunda pasti bangga melihat kalian tampil. Slide satu sampai empat, Bahasa Inggris.'},
+  {h:'<b>Jangan menyerah!</b> Lancar, jelas, tersenyum. Terlambat kembalikan laptop: <b>disita sampai 5 Januari 2027</b>.',
+   s:'Jangan menyerah! Lancar, jelas, dan tersenyum. Ingat, terlambat kembalikan laptop, disita sampai lima Januari.'},
+  {h:'<b>Barakallahu fiikum!</b> Setiap latihan membuat kalian makin hebat &#127775; Satu kali lagi sampai hafal.',
+   s:'Barakallahu fiikum. Setiap latihan membuat kalian makin hebat. Satu kali lagi, sampai hafal.'}
  ];
  var JADWAL=(function(){ var L=[], d0=Date.parse('2026-12-10T00:00:00+07:00'), m=function(x){ L.push(d0+x*60000); }, i;
   for(i=20*60;i<=21*60;i+=15) m(i);           /* 20.00-21.00 tiap 15 menit */
   m(21*60+10); m(21*60+20); m(21*60+30);      /* 21.00-21.40 tiap 10 menit */
   for(i=21*60+40;i<=21*60+45;i++) m(i);       /* 5 menit terakhir tiap 1 menit */
   return L; })();
- var idx=0, aktif=false, tmKecil=null, interaksi=false;
- ['pointerdown','keydown','touchstart'].forEach(function(ev){ document.addEventListener(ev,function(){ interaksi=true; },{passive:true,capture:true}); });
+ var idx=0, aktif=false, tmKecil=null, interaksi=false, antre=null;
+ function sudahAktif(){ try{ if(navigator.userActivation) return navigator.userActivation.hasBeenActive || interaksi; }catch(e){} return interaksi; }
+ ['pointerdown','keydown','touchstart'].forEach(function(ev){ document.addEventListener(ev,function(){ interaksi=true; if(antre){ var t=antre; antre=null; box.classList.add('bicara'); bicara(t); } },{passive:true,capture:true}); });
  function suaraPria(){
   try{ var v=speechSynthesis.getVoices()||[], id=v.filter(function(x){ return /^id|^in[-_]/i.test(x.lang)||/indones/i.test(x.name); });
    var pria=id.filter(function(x){ return /andika|ardi|male|pria|laki|\bman\b/i.test(x.name); })[0];
@@ -4009,16 +4018,37 @@ document.addEventListener('visibilitychange',function(){ if(!document.hidden) am
   else if(nav && getComputedStyle(nav).position==='fixed') b=nav.offsetHeight+12;
   box.style.bottom=b+'px'; mini.style.bottom=b+'px'; }
  function jadwalKecil(){ clearTimeout(tmKecil); tmKecil=setTimeout(kecil,20000); }
- var AKHIRAN={h:'<b>Waktu hampir habis!</b> Matikan laptop dan <b>kembalikan ke kantor sekarang</b>. Terlambat = disita sampai 5 Januari 2027.',
-   s:'Waktu hampir habis. Matikan laptop, kembalikan ke kantor sekarang.'};
+ var AKHIRAN={h:'<b>Kalian hebat sudah berjuang malam ini!</b> &#128079; Sekarang matikan laptop dan <b>kembalikan ke kantor</b>. Terlambat = disita sampai 5 Januari 2027.',
+   s:'Kalian hebat sudah berjuang malam ini. Sekarang matikan laptop, dan kembalikan ke kantor.'};
  function tampil(n){
   var m=PESAN[n%PESAN.length]; idx=n%PESAN.length;
   if(Date.now()>=Date.parse('2026-12-10T21:40:00+07:00')){ PESAN.push(AKHIRAN); m=AKHIRAN; idx=PESAN.length-1; }
   document.getElementById('kqTkTeks').innerHTML=m.h;
   posisi(); mini.hidden=true; box.hidden=false; box.classList.add('bicara');
   try{ localStorage.setItem('kq-tk-akhir',String(Date.now())); localStorage.setItem('kq-tk-idx',String(idx+1)); }catch(e){}
-  if(interaksi) bicara(m.s); else { setTimeout(function(){ box.classList.remove('bicara'); },2500); jadwalKecil(); }
+  document.getElementById('kqTkJudul').textContent='Ustadz Kaafi menyemangati';
+  ucap(m.s);
  }
+ function ucap(teks){ clearTimeout(tmKecil); tunggu=0; if(sudahAktif()){ antre=null; bicara(teks); } else { antre=teks; setTimeout(function(){ if(antre) box.classList.remove('bicara'); },2500); jadwalKecil(); } }
+ function tandaiSlot(){ try{ var now=Date.now(), j=null; JADWAL.forEach(function(t){ if(t<=now) j=t; }); var sd=JSON.parse(localStorage.getItem('kq-tk-sudah')||'[]'); if(j && sd.indexOf(j)<0){ sd.push(j); localStorage.setItem('kq-tk-sudah',JSON.stringify(sd.slice(-30))); } }catch(e){} }
+ /* dipanggil pop-up laptop: tokoh muncul bersamaan dan langsung bicara */
+ window.KQ_TOKOH_BICARA=function(){ if(Date.now()<MULAI||Date.now()>AKHIR||/#pantau/.test(location.hash)) return; var n=0; try{ n=+localStorage.getItem('kq-tk-idx')||0; }catch(e){} tandaiSlot(); tampil(n); };
+ /* pengumuman dari Ustadz (pengumuman.json di situs) */
+ var URLU=(/\/latihan\//.test(location.pathname)?'../':'')+'pengumuman.json';
+ function cekUmum(){
+  fetch(URLU+'?t='+Date.now(),{cache:'no-store'}).then(function(r){ return r.json(); }).then(function(u){
+   if(!u || !u.id || !u.teks) return; if(u.sampai && Date.now()>Date.parse(u.sampai)) return;
+   var sd=[]; try{ sd=JSON.parse(localStorage.getItem('kq-umum-sudah')||'[]'); }catch(e){}
+   if(sd.indexOf(u.id)>=0) return; sd.push(u.id); try{ localStorage.setItem('kq-umum-sudah',JSON.stringify(sd.slice(-20))); }catch(e){}
+   document.getElementById('kqTkJudul').textContent='📢 Pengumuman dari Ustadz';
+   document.getElementById('kqTkTeks').textContent=u.teks;
+   PESAN.push({h:document.getElementById('kqTkTeks').innerHTML, s:u.suara||u.teks}); idx=PESAN.length-1;
+   posisi(); mini.hidden=true; box.hidden=false; box.classList.add('bicara','umum');
+   try{ if(window.KQ_LAPTOP_NOTIF) window.KQ_LAPTOP_NOTIF('📢 Pengumuman dari Ustadz', u.teks); }catch(e){}
+   ucap(u.suara||u.teks);
+  }).catch(function(){});
+ }
+ setTimeout(cekUmum,4000); setInterval(cekUmum,30000);
  function kecil(){ box.hidden=true; box.classList.remove('bicara'); try{ speechSynthesis.cancel(); }catch(e){} posisi(); mini.hidden=Date.now()>AKHIR; }
  function lapBuka(){ return !!(window.KQ_LAPTOP_BUKA && window.KQ_LAPTOP_BUKA()); }
  var tunggu=null;
@@ -4043,7 +4073,7 @@ document.addEventListener('visibilitychange',function(){ if(!document.hidden) am
   }
  }
  box.addEventListener('click',function(e){ var t=e.target.closest('[data-tk]'); if(!t) return;
-  if(t.dataset.tk==='dengar'){ interaksi=true; box.classList.add('bicara'); clearTimeout(tmKecil); bicara(PESAN[idx].s); }
+  if(t.dataset.tk==='dengar'){ interaksi=true; antre=null; box.classList.add('bicara'); clearTimeout(tmKecil); bicara(PESAN[idx].s); }
   else kecil(); });
  mini.addEventListener('click',function(){ interaksi=true; var n=0; try{ n=+localStorage.getItem('kq-tk-idx')||0; }catch(e){} tampil(n); });
  try{ speechSynthesis.getVoices(); speechSynthesis.onvoiceschanged=function(){}; }catch(e){}
