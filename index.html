@@ -3539,7 +3539,7 @@ window.KQ_SIBUK=function(){ var a=$('#ajak'); if(window.KQ_LAPTOP_BUKA&&window.K
  },700);
 }catch(e){} })();
 /* ===== Pembaruan otomatis tanpa kehilangan isian ===== */
-var BUILD_SITUS='20261210-195710';
+var BUILD_SITUS='20261210-200019';
 window.KQ_BUILD=function(){ return BUILD_SITUS; };
 (function(){
  var URLV=(/\/latihan\//.test(location.pathname)?'../':'')+'versi.json', baru=null, gerak=Date.now(), jalan=false;
@@ -3698,6 +3698,7 @@ document.addEventListener('visibilitychange',function(){ if(!document.hidden) am
 #kqLap h2{margin:10px 0 4px; font-size:24px; line-height:1.2; color:#2A1A10}
 #kqLap .besar{font-size:clamp(30px,8vw,38px); font-weight:900; color:#D62F2F; font-variant-numeric:tabular-nums; margin:4px 0}
 #kqLap .ket{margin:0 0 12px; color:#5A4030}
+#kqLap .sita{margin:0 0 12px; background:#FDE3E1; border:2px solid #D62F2F; color:#8E1515; border-radius:14px; padding:9px 12px; font-size:15px; line-height:1.4}
 #kqLap ul{list-style:none; text-align:left; margin:0 0 16px; padding:12px 14px; background:#fff; border:2px solid #F1D9C4; border-radius:16px}
 #kqLap li{padding:5px 0 5px 30px; position:relative; font-size:15px}
 #kqLap li::before{content:attr(data-i); position:absolute; left:0; top:4px; font-size:18px}
@@ -3710,6 +3711,7 @@ document.addEventListener('visibilitychange',function(){ if(!document.hidden) am
   <h2 id="kqLapJudul"></h2>
   <div class="besar" id="kqLapSisa"></div>
   <p class="ket" id="kqLapKet"></p>
+  <p class="sita">&#9888;&#65039; <b>Yang terlambat mengembalikan, laptopnya disita sampai 5 Januari 2027.</b></p>
   <ul>
     <li data-i="&#128190;">Isian rapor dan latihan tersimpan otomatis. Kalau PPT belum dikirim, kirim sekarang lewat menu <b>Kumpul PPT</b>.</li>
     <li data-i="&#128683;">Tutup semua aplikasi dan tab, lalu <b>matikan laptop</b> (Shut down).</li>
@@ -3749,8 +3751,8 @@ document.addEventListener('visibilitychange',function(){ if(!document.hidden) am
  function gambarBar(){
   var now=Date.now(), ms=BATAS-now, tk=tingkat(ms);
   bar.className=tk; bar.hidden=false;
-  bar.innerHTML= tk==='habis' ? '&#9200; <b>Waktu habis.</b> Matikan laptop dan kembalikan ke kantor sekarang.'
-   : '&#9200; <b>Pukul 21.30 laptop dikembalikan ke kantor</b> <span>malam terakhir latihan</span> <span class="sisa">sisa '+sisaTeks(ms,true)+'</span>';
+  bar.innerHTML= tk==='habis' ? '&#9200; <b>Waktu habis.</b> Kembalikan laptop ke kantor sekarang. Terlambat = disita sampai 5 Januari 2027.'
+   : '&#9200; <b>Pukul 21.30 laptop dikembalikan ke kantor</b> <span>terlambat = disita sampai 5 Jan 2027</span> <span class="sisa">sisa '+sisaTeks(ms,true)+'</span>';
   document.body.style.paddingBottom=(bar.offsetHeight+4)+'px';
   var nav=document.getElementById('nav'); if(nav && getComputedStyle(nav).position==='fixed'){ bar.style.bottom=nav.offsetHeight+'px'; }
   var aj=document.getElementById('ajakSr'); if(aj) aj.style.display='none';
