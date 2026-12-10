@@ -788,6 +788,39 @@ details[open] div{animation:bukaTurun .35s cubic-bezier(.22,1.1,.36,1)}
 @keyframes menuLencana{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-2px) rotate(4deg)}}
 @keyframes chipApung{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
 .link-pantau{font-size:12.5px; font-weight:700; color:var(--redup); text-decoration:underline}
+/* ===== Info program Backpacker + siapa boleh memilih ===== */
+.sr-siapa{display:flex; gap:14px; align-items:flex-start; margin-top:14px; border-color:#F0BD44; background:linear-gradient(135deg,color-mix(in srgb,#F0BD44 16%,var(--surface)),var(--surface))}
+.sr-siapa-ik{flex:none; width:48px; height:48px; border-radius:50%; background:#F0BD44; display:grid; place-items:center; font-size:24px; animation:chipApung 3s ease-in-out infinite}
+.sr-siapa b{display:block; font-family:var(--ff-j); font-size:18px; margin-bottom:2px}
+.sr-siapa p{margin:4px 0 0; color:var(--ink-2); font-size:15px}
+.sr-siapa p.kecil{font-size:14px; color:var(--redup)}
+.sr-siapa p.kecil b{display:inline; font-size:inherit; color:var(--ink)}
+.sr-program{margin-top:34px; padding-top:26px; border-top:3px dashed var(--garis)}
+.sr-program h2{margin:4px 0 6px}
+.sp-data{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin-top:14px}
+@media (min-width:760px){ .sp-data{grid-template-columns:repeat(4,minmax(0,1fr))} }
+.sp-data div{background:var(--surface); border:2px solid var(--garis); border-radius:18px; padding:12px 14px; box-shadow:0 3px 0 var(--garis-2)}
+.sp-data span{font-size:22px}
+.sp-data b{display:block; font-family:var(--ff-j); font-size:15.5px; line-height:1.25; margin:4px 0 2px}
+.sp-data small{display:block; color:var(--redup); font-size:12.5px; line-height:1.35}
+.sp-h{margin:22px 0 8px}
+.sp-banding{display:grid; gap:10px}
+@media (min-width:640px){ .sp-banding{grid-template-columns:1fr 1fr} }
+.sp-kol{border:2px solid var(--garis); border-radius:18px; padding:12px 16px; background:var(--surface)}
+.sp-kol.on{border-color:var(--hijau); background:var(--hijau-soft)}
+.sp-kol b{font-family:var(--ff-j); font-size:16px}
+.sp-kol ul{margin:6px 0 0 18px; padding:0; color:var(--ink-2); font-size:14.5px}
+.sp-chip{display:flex; flex-wrap:wrap; gap:8px}
+.sp-chip span{background:var(--surface); border:2px solid var(--garis); border-radius:999px; padding:6px 13px; font-weight:700; font-size:14px}
+.sp-lipat{margin-top:12px}
+.sp-alur{margin:4px 0 0; padding-left:22px; color:var(--ink-2)}
+.sp-alur li{margin-bottom:8px}
+.sp-alur b, .sp-peran b, .sp-tempat b{display:block; color:var(--ink); font-family:var(--ff-j)}
+.sp-peran, .sp-tempat{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin-top:8px}
+@media (min-width:760px){ .sp-tempat{grid-template-columns:repeat(4,minmax(0,1fr))} .sp-peran{grid-template-columns:repeat(5,minmax(0,1fr))} }
+.sp-peran div, .sp-tempat div{background:var(--surface-2); border-radius:14px; padding:10px 12px; font-size:13.5px; color:var(--ink-2); line-height:1.4}
+
+#srProgram{scroll-margin-top:250px} @media (min-width:900px){ #srProgram{scroll-margin-top:150px} }
 </style>
 </head>
 <body>
@@ -1169,8 +1202,14 @@ details[open] div{animation:bukaTurun .35s cubic-bezier(.22,1.1,.36,1)}
 <section class="view" id="v-seragam">
   <span class="kick">Backpacker Santri 2027</span>
   <h1>Pilih seragam kita! &#128085;</h1>
-  <p class="lead">Ada dua desain jaket varsity hijau-putih. Bagian depannya sama, bedanya ada di <b>punggung</b>. Lihat baik-baik, lalu pilih satu yang paling kamu suka.</p>
+  <p class="lead">Ada dua desain jaket varsity hijau-putih untuk program Santri Backpacker 2027. Bagian depannya sama, bedanya ada di <b>punggung</b>. Lihat baik-baik, lalu pilih satu yang paling kamu suka. Info programnya ada di <a href="#srProgram" data-srprog>bagian bawah halaman ini</a>.</p>
   <div class="sr-status" id="srStatus"></div>
+  <div class="kartu sr-siapa">
+    <span class="sr-siapa-ik">&#128587;</span>
+    <div><b>Siapa boleh memilih? Siapa saja!</b>
+    <p>Tidak harus peserta Backpacker. Santri kelas 7, 8, dan 9, para ustaz, juga wali santri boleh ikut memilih. Seragam ini akan dipakai membawa nama pondok di perjalanan, jadi pendapat semua warga pondok ikut dihitung.</p>
+    <p class="kecil">Aturannya cuma satu: <b>1 orang 1 suara</b>. Kalau berubah pikiran, pilih lagi dengan nama dan kelas yang sama, suara lamamu diganti, bukan ditambah.</p></div>
+  </div>
 
   <div class="sr-grid" id="srGrid"></div>
 
@@ -1183,13 +1222,69 @@ details[open] div{animation:bukaTurun .35s cubic-bezier(.22,1.1,.36,1)}
     <h3 id="srFormJudul">Pilih dulu salah satu desain di atas</h3>
     <div class="sr-isian">
       <div class="field" style="margin:0"><label for="srNama">Nama lengkap</label><input class="inp" id="srNama" autocomplete="off" placeholder="Ahmad Fauzan"></div>
-      <div class="field" style="margin:0"><label for="srKelas">Kelas</label><input class="inp" id="srKelas" autocomplete="off" placeholder="8B" maxlength="10"></div>
+      <div class="field" style="margin:0"><label for="srKelas">Kelas</label><input class="inp" id="srKelas" autocomplete="off" placeholder="8B / USTAZ / WALI" maxlength="10"></div>
     </div>
     <div class="btns" style="margin-top:14px"><button class="btn btn-o" type="button" id="srKirim" disabled>Kirim pilihanku &rarr;</button></div>
-    <p class="sr-catatan">Satu nama satu suara. Kalau berubah pikiran, pilih lagi dengan nama dan kelas yang sama, suaramu yang lama akan diganti.</p>
+    <p class="sr-catatan">Bukan santri? Tulis <b>USTAZ</b> atau <b>WALI</b> di kolom kelas. Satu nama satu suara. Kalau berubah pikiran, pilih lagi dengan nama dan kelas yang sama, suaramu yang lama akan diganti.</p>
   </div>
 
   <div class="kartu sr-hasil" id="srHasil" hidden></div>
+  <section class="sr-program" id="srProgram">
+    <span class="kick">Kenalan dengan programnya</span>
+    <h2>Apa itu Santri Backpacker 2027?</h2>
+    <p class="lead">Perjalanan belajar 7 hari untuk santri kelas 9. Santri <b>merencanakan sendiri</b> perjalanannya dalam kelompok kecil, dan setiap kelompok didampingi satu ustaz. Semboyannya: <i>&ldquo;Explore the World, Discover Yourself&rdquo;</i>. Bawa ransel, pulang bawa pengalaman.</p>
+    <div class="sp-data">
+      <div><span>&#128197;</span><b>11&ndash;17 Januari 2027</b><small>7 hari perjalanan</small></div>
+      <div><span>&#128506;</span><b>Lampung &rarr; Jakarta &rarr; Jogja &rarr; Jakarta &rarr; Lampung</b><small>Rute ditetapkan pondok</small></div>
+      <div><span>&#128101;</span><b>Santri kelas 9</b><small>Kelompok kecil, 1 ustaz pendamping tiap kelompok</small></div>
+      <div><span>&#128176;</span><b>Plafon Rp2.500.000</b><small>per santri, rencana kelompok tidak boleh melebihinya</small></div>
+    </div>
+
+    <h3 class="sp-h">Bedanya dengan studi tour biasa</h3>
+    <div class="sp-banding">
+      <div class="sp-kol"><b>Studi tour biasa</b><ul><li>Disusun panitia atau biro</li><li>Naik bus pariwisata</li><li>Santri mengikuti jadwal dan pemandu</li></ul></div>
+      <div class="sp-kol on"><b>Santri Backpacker</b><ul><li>Disusun kelompok santri, dibimbing ustaz</li><li>Naik transportasi umum: bus, kapal, kereta</li><li>Santri jadi perencana, bendahara, penunjuk jalan, dan mengerjakan misi</li></ul></div>
+    </div>
+
+    <h3 class="sp-h">Enam hal yang dilatih</h3>
+    <div class="sp-chip"><span>&#129517; Kemandirian</span><span>&#128170; Keberanian &amp; percaya diri</span><span>&#127759; Wawasan &amp; pengalaman</span><span>&#129513; Memecahkan masalah</span><span>&#129309; Persahabatan &amp; kerja sama</span><span>&#9968; Jiwa petualang &amp; ketangguhan</span></div>
+
+    <details class="sp-lipat" open><summary>Alur program, 6 tahap</summary><div>
+      <ol class="sp-alur">
+        <li><b>Pembentukan kelompok</b> Santri dibagi ke kelompok kecil, masing-masing dengan satu ustaz.</li>
+        <li><b>Penyusunan rencana</b> Kelompok memilih transportasi, penginapan, dan tempat kunjungan, lalu menyusun jadwal dan RAB.</li>
+        <li><b>Presentasi rencana</b> Rencana dipaparkan ke panitia, diperiksa, diperbaiki, lalu disetujui.</li>
+        <li><b>Pemesanan</b> Santri memesan tiket dan penginapan dengan bimbingan ustaz.</li>
+        <li><b>Perjalanan</b> 7 hari, mengerjakan misi di setiap tempat.</li>
+        <li><b>Laporan</b> Sepulang ke pondok, kelompok menyusun laporan dan mempresentasikannya.</li>
+      </ol></div></details>
+
+    <details class="sp-lipat"><summary>Peran bergilir setiap hari</summary><div>
+      <p>Setiap santri memegang satu peran, dan perannya berganti tiap hari. Semua merasakan memimpin, memegang uang, dan menjaga waktu.</p>
+      <div class="sp-peran"><div><b>Ketua</b>Memimpin dan memastikan anggota lengkap</div><div><b>Bendahara</b>Memegang uang dan mencatat pengeluaran</div><div><b>Penunjuk jalan</b>Membaca rute, jadwal, tempat naik dan turun</div><div><b>Dokumentasi</b>Memotret dan mencatat untuk laporan</div><div><b>Penjaga waktu salat</b>Mengingatkan waktu dan mencari tempat salat</div></div>
+    </div></details>
+
+    <details class="sp-lipat"><summary>Contoh tempat dan misinya</summary><div>
+      <p>Ini <b>contoh simulasi</b> dari buku panduan. Rencana sebenarnya disusun tiap kelompok, jadi bisa berbeda.</p>
+      <div class="sp-tempat">
+        <div><b>Batik Benang Ratu</b>Wawancara perajin, urutkan tahap membatik</div>
+        <div><b>Keraton Yogyakarta</b>Temukan 5 fakta sejarah dan 1 pelajaran adab</div>
+        <div><b>Pondok Krapyak</b>Tanya jadwal harian dan cara menghafal santri di sana</div>
+        <div><b>Lava Tour Merapi</b>Catat cerita erupsi dan 3 cara menyelamatkan diri</div>
+        <div><b>Beringharjo &amp; Malioboro</b>Belanja oleh-oleh dengan uang terbatas</div>
+        <div><b>TMII</b>Pilih 3 anjungan daerah, catat keunikannya</div>
+        <div><b>Masjid Istiqlal</b>Catat sejarahnya, ikut salat Jumat dengan tertib</div>
+        <div><b>Monas &amp; Perpusnas</b>Catat sejarah kemerdekaan, ringkas 1 buku</div>
+      </div>
+    </div></details>
+
+    <details class="sp-lipat"><summary>Bawaan: ringan, perlu, mudah diambil</summary><div>
+      <p>Contoh untuk 7 hari (daftar resmi dari panitia): pakaian secukupnya dan jaket, mushaf kecil dan sarung, alat mandi, obat pribadi dan masker, buku jurnal dan alat tulis, botol minum, jas hujan, serta tanda pengenal santri.</p>
+    </div></details>
+
+    <div class="btns"><a class="btn btn-o" href="backpacker/buku-panduan-santri-backpacker-2027.pdf" target="_blank" rel="noopener">&#128214; Baca buku panduan lengkap (PDF, 53 halaman)</a></div>
+    <p class="sr-catatan">Sumber: Buku Panduan Program Santri Backpacker 2027, Panitia Santri Backpacker 2027.</p>
+  </section>
 </section>
 
 <!-- ============ PEMANTAU (khusus pembimbing, tidak ada di menu) ============ -->
@@ -2380,7 +2475,7 @@ function rBanner(){
  var sudah=SR.kirim;
  e.innerHTML='<div class="kiri"><span class="lbl"><i></i>'+(srAktif()?'Polling dibuka':'Segera dibuka')+'</span>'+
   '<h2>Seragam <em>Backpacker Santri 2027</em>: pilih desain 1 atau 2</h2>'+
-  '<p>'+(sudah? 'Kamu sudah memilih <b>Desain '+sudah.pilihan+'</b> ✓ Ketuk untuk melihat hasil sementara.' : 'Jaket varsity hijau-putih. Ketuk untuk melihat detailnya, lalu pilih yang paling kamu suka.')+'</p>'+
+  '<p>'+(sudah? 'Kamu sudah memilih <b>Desain '+sudah.pilihan+'</b> ✓ Ketuk untuk melihat hasil sementara.' : 'Jaket varsity hijau-putih. Siapa saja boleh memilih, tidak harus peserta. Ketuk untuk melihat detail dan info programnya.')+'</p>'+
   '<button class="btn" type="button" data-go="seragam">'+(sudah?'Lihat hasil &rarr;':'Pilih sekarang &rarr;')+'</button></div>'+
   '<div class="sr-thumb">'+SERAGAM.map(function(d){return '<figure class="'+(sudah&&+sudah.pilihan===d.no?'dipilih':'')+'"><img src="'+d.belakang+'" alt="Desain '+d.no+' tampak belakang" loading="lazy"><figcaption>'+d.no+'</figcaption><span class="pg">tampak belakang</span></figure>';}).join('')+'</div>';
 }
@@ -2520,6 +2615,7 @@ document.addEventListener('click',function(e){
  var t;
  if((t=e.target.closest('[data-srpilih]'))){ SR.pilih=+t.dataset.srpilih; srSimpan(); rSeragam();
    var f=$('#srForm'); if(f&&f.scrollIntoView) setTimeout(function(){ f.scrollIntoView({behavior:'smooth',block:'center'}); },250); return; }
+ if(e.target.closest('[data-srprog]')){ e.preventDefault(); var sp=$('#srProgram'); if(sp) sp.scrollIntoView({behavior:'smooth',block:'start'}); return; }
  if((t=e.target.closest('[data-zoom]'))){ srZoom(+t.dataset.zoom, t.dataset.sisi||'belakang'); return; }
  if(e.target.closest('[data-zoomtutup]')){ zvTutup(); return; }
  if(e.target.closest('[data-zvputar]')){ zvPutar(); return; }
