@@ -2405,7 +2405,7 @@ function gambarPantau(){
 function kunciPantau(){
  return '<div class="cd sec"><span class="eb">Halaman khusus musyrif</span>'+
  '<p class="bwn">Masukkan kata sandi pantauan untuk melihat daftar santri.</p>'+
- '<input id="pKunci" class="bwta" style="font:700 15px var(--ff)" type="password" placeholder="Kata sandi">'+
+ '<input id="pKunci" class="bwta" style="font:700 15px var(--ff)" type="password" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="Kata sandi (huruf kecil)">'+
  '<div class="bwrow"><button class="bwb pri" data-pantau-masuk="1">Masuk</button></div></div>';}
 function panduanPantau(){
  return '<div class="apaini"><div class="aih"><span class="ai1">!</span><b>Belum disiapkan</b></div>'+
@@ -2437,7 +2437,7 @@ document.addEventListener("click",function(e){
   lsSet("pantau-url",v);lsSet("pantau-buka","1");say("Tersimpan. Mencoba mengambil data…");gambarPantau();return;}
  if(b.hasAttribute("data-pantau-masuk")){
   var k=(document.getElementById("pKunci")||{}).value||"";
-  if(k.trim()!==PANTAU_KODE){say("Kata sandi belum cocok");return;}
+  if(k.trim().toLowerCase()!==PANTAU_KODE){say("Kata sandi belum cocok. Tulis huruf kecil semua");return;}
   lsSet("pantau-buka","1");gambarPantau();return;}
  if(b.hasAttribute("data-pantau-reset")){lsSet("pantau-url","");lsSet("pantau-buka","0");gambarPantau();return;}
  if(b.hasAttribute("data-pantau-refresh")){gambarPantau();}});
@@ -2801,7 +2801,7 @@ window.KQ_KABARI=function(m){ try{ say(m); }catch(e){} };
 window.KQ_SIBUK=function(){ return false; };
 })();
 /* ===== Pembaruan otomatis tanpa kehilangan isian ===== */
-var BUILD_SITUS='20261210-165232';
+var BUILD_SITUS='20261210-173310';
 window.KQ_BUILD=function(){ return BUILD_SITUS; };
 (function(){
  var URLV=(/\/latihan\//.test(location.pathname)?'../':'')+'versi.json', baru=null, gerak=Date.now(), jalan=false;

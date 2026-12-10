@@ -1045,6 +1045,9 @@ details[open] div{animation:bukaTurun .35s cubic-bezier(.22,1.1,.36,1)}
 .nr-cara li{counter-increment:c; background:var(--surface); border:2px solid var(--garis); border-radius:16px; padding:10px; font-size:13.5px; line-height:1.3}
 .nr-cara li::before{content:counter(c); display:grid; place-items:center; width:26px; height:26px; border-radius:50%; background:var(--hijau); color:#fff; font-weight:800; margin-bottom:6px}
 @media (prefers-reduced-motion:reduce){.menu .menu-nilai{animation:none}}
+.pt-sandi{position:relative; flex:1; min-width:0} .pt-sandi .inp{width:100%; padding-right:46px; margin:0}
+.pt-lihat{position:absolute; right:6px; top:50%; transform:translateY(-50%); border:0; background:none; font-size:19px; cursor:pointer; padding:6px; opacity:.7}
+#ptPesan.salah{color:var(--merah,#D9534F); font-weight:700}
 </style>
 </head>
 <body>
@@ -1716,7 +1719,7 @@ details[open] div{animation:bukaTurun .35s cubic-bezier(.22,1.1,.36,1)}
   <p class="lead">Siapa yang sedang membuka website (dipisah: yang di Latihan dan di halaman utama), siapa memilih desain seragam apa, dan rekap masuk-keluar per jam yang bisa diberi catatan dan diunduh ke Excel. Diperbarui otomatis tiap 10 detik.</p>
   <div class="kartu pt-masuk" id="ptMasuk">
     <label for="ptSandi"><b>Sandi pemantau</b></label>
-    <div class="pt-baris"><input class="inp" id="ptSandi" type="password" autocomplete="off" placeholder="Sandi pemantau"><button class="btn btn-o" type="button" id="ptBuka">Buka &rarr;</button></div>
+    <div class="pt-baris"><div class="pt-sandi"><input class="inp" id="ptSandi" type="password" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="Sandi pemantau"><button type="button" class="pt-lihat" id="ptLihat" aria-label="Lihat sandi">&#128065;</button></div><button class="btn btn-o" type="button" id="ptBuka">Buka &rarr;</button></div>
     <p class="sr-catatan" id="ptPesan">Sandinya sama dengan sandi pantauan musyrif di halaman Latihan.</p>
   </div>
   <div id="ptIsi" hidden>
@@ -3260,10 +3263,22 @@ function rPantau(){
  clearInterval(PT.timer);
  if(ada){ ptAmbil(); PT.timer=setInterval(function(){ if(kini==='pantau'&&!document.hidden) ptAmbil(); },10000); }
 }
+function ptUrl(k){ return POLL_URL+(POLL_URL.indexOf('?')<0?'?':'&')+'aksi=pantau&kunci='+encodeURIComponent(k)+'&t='+Date.now(); }
+function ptMasuk(){
+ var ketik=($('#ptSandi').value||'').trim(), b=$('#ptBuka'), m=$('#ptPesan'); if(!ketik){ $('#ptSandi').focus(); return; }
+ var coba=[ketik]; if(ketik.toLowerCase()!==ketik) coba.push(ketik.toLowerCase());
+ b.disabled=true; b.textContent='Memeriksa…'; m.textContent='Memeriksa sandi…'; m.classList.remove('salah');
+ (function satu(i){
+  fetch(ptUrl(coba[i])).then(function(r){ return r.json(); }).then(function(r){
+   if(r && r.ok){ PT.kunci=coba[i]; try{ sessionStorage.setItem('kq-pantau',PT.kunci); }catch(e){} $('#ptSandi').value=''; PT.data=r; b.disabled=false; b.innerHTML='Buka &rarr;'; m.textContent=''; rPantau(); return; }
+   if(i+1<coba.length) return satu(i+1);
+   b.disabled=false; b.innerHTML='Buka &rarr;'; m.classList.add('salah'); m.textContent='Sandi salah. Sandi ditulis huruf kecil semua, tanpa spasi. Tekan ikon mata untuk melihat yang kamu ketik.';
+  }).catch(function(){ b.disabled=false; b.innerHTML='Buka &rarr;'; m.classList.add('salah'); m.textContent='Server belum menjawab. Cek internet, lalu tekan Buka lagi.'; });
+ })(0);
+}
 function ptAmbil(){
- var url=POLL_URL+(POLL_URL.indexOf('?')<0?'?':'&')+'aksi=pantau&kunci='+encodeURIComponent(PT.kunci)+'&t='+Date.now();
- fetch(url).then(function(r){ return r.json(); }).then(function(r){
-  if(!r||!r.ok){ PT.kunci=''; try{ sessionStorage.removeItem('kq-pantau'); }catch(e){} rPantau(); $('#ptPesan').textContent='Sandi salah, atau sandi di Apps Script belum diganti.'; return; }
+ fetch(ptUrl(PT.kunci)).then(function(r){ return r.json(); }).then(function(r){
+  if(!r||!r.ok){ if(r && /sandi/i.test(r.pesan||'')){ PT.kunci=''; try{ sessionStorage.removeItem('kq-pantau'); }catch(e){} rPantau(); var m=$('#ptPesan'); m.classList.add('salah'); m.textContent='Sandi pemantau sudah berubah. Masukkan sandi yang baru.'; } return; }
   PT.data=r; ptGambar();
  }).catch(function(){ var w=$('#ptWaktu'); if(w) w.textContent='Gagal memuat. Mencoba lagi sebentar lagi…'; });
 }
@@ -3293,7 +3308,8 @@ function ptGambar(){
 }
 document.addEventListener('click',function(e){
  var t;
- if(e.target.closest('#ptBuka')){ var k=($('#ptSandi').value||'').trim(); if(!k) return; PT.kunci=k; try{ sessionStorage.setItem('kq-pantau',k); }catch(er){} $('#ptSandi').value=''; rPantau(); return; }
+ if(e.target.closest('#ptBuka')){ ptMasuk(); return; }
+ if(e.target.closest('#ptLihat')){ var i=$('#ptSandi'); i.type= i.type==='password'?'text':'password'; i.focus(); return; }
  if(e.target.closest('#ptKeluar')){ PT.kunci=''; try{ sessionStorage.removeItem('kq-pantau'); }catch(er){} rPantau(); return; }
  if((t=e.target.closest('[data-ptf]'))){ PT.filter=t.dataset.ptf; $$('[data-ptf]').forEach(function(b){ b.classList.toggle('on',b===t); }); ptGambar(); return; }
 });
@@ -3522,7 +3538,7 @@ window.KQ_SIBUK=function(){ var a=$('#ajak'); return (a&&!a.hidden) || !!$('.pn.
  },700);
 }catch(e){} })();
 /* ===== Pembaruan otomatis tanpa kehilangan isian ===== */
-var BUILD_SITUS='20261210-165232';
+var BUILD_SITUS='20261210-173310';
 window.KQ_BUILD=function(){ return BUILD_SITUS; };
 (function(){
  var URLV=(/\/latihan\//.test(location.pathname)?'../':'')+'versi.json', baru=null, gerak=Date.now(), jalan=false;
