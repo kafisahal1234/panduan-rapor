@@ -962,7 +962,7 @@ details[open] div{animation:bukaTurun .35s cubic-bezier(.22,1.1,.36,1)}
     <p class="ajak-sub">Tidak harus ikut Backpacker. Pilih jaket yang menurutmu paling keren, cuma 10 detik.</p>
     <div class="ajak-pil" id="ajakPil"></div>
     <div class="ajak-isi">
-      <input class="inp" id="ajakNama" autocomplete="off" placeholder="Nama lengkap" aria-label="Nama lengkap">
+      <input class="inp" id="ajakNama" autocomplete="off" placeholder="Namamu (wajib)" aria-label="Nama, wajib diisi">
       <input class="inp" id="ajakKelas" autocomplete="off" placeholder="Kelas (7A)" maxlength="10" aria-label="Kelas">
     </div>
     <button type="button" class="btn ajak-kirim" id="ajakKirim" disabled>Pilih desain dulu</button>
@@ -1555,7 +1555,7 @@ details[open] div{animation:bukaTurun .35s cubic-bezier(.22,1.1,.36,1)}
   <div class="kartu sr-form" id="srForm">
     <h3 id="srFormJudul">Pilih dulu salah satu desain di atas</h3>
     <div class="sr-isian">
-      <div class="field" style="margin:0"><label for="srNama">Nama lengkap</label><input class="inp" id="srNama" autocomplete="off" placeholder="Ahmad Fauzan"></div>
+      <div class="field" style="margin:0"><label for="srNama">Nama lengkap <small style="color:var(--oranye)">(wajib)</small></label><input class="inp" id="srNama" autocomplete="off" placeholder="Ahmad Fauzan"></div>
       <div class="field" style="margin:0"><label for="srKelas">Kelas</label><input class="inp" id="srKelas" autocomplete="off" placeholder="8B / USTAZ / WALI" maxlength="10"></div>
     </div>
     <div class="btns" style="margin-top:14px"><button class="btn btn-o" type="button" id="srKirim" disabled>Kirim pilihanku &rarr;</button></div>
@@ -2850,8 +2850,8 @@ function ajakTutup(simpan){ var a=$('#ajak'); if(!a||a.hidden) return; a.hidden=
 function ajakCek(){
  var n=$('#ajakNama').value.trim(), k=$('#ajakKelas').value.trim(), b=$('#ajakKirim');
  $$('[data-ajakpilih]').forEach(function(x){ x.classList.toggle('on', +x.dataset.ajakpilih===AJ.pilih); });
- var ok=AJ.pilih && n.length>=3 && k.length>=1; b.disabled=!ok;
- b.innerHTML = !AJ.pilih ? 'Pilih desain dulu' : (n.length<3 ? 'Tulis namamu' : (!k ? 'Tulis kelasmu' : 'Kirim pilihan Desain '+AJ.pilih+' &rarr;'));
+ var okN=n.length>=3 && adaHuruf(n), ok=AJ.pilih && okN && k.length>=1; b.disabled=!ok;
+ b.innerHTML = !AJ.pilih ? 'Pilih desain dulu' : (!okN ? '&#9997; Tulis namamu dulu' : (!k ? 'Tulis kelasmu' : 'Kirim pilihan Desain '+AJ.pilih+' &rarr;'));
 }
 function ajakKirim(){
  var b=$('#ajakKirim'); if(b.disabled) return;
@@ -2922,10 +2922,14 @@ function rSeragam(){
  srCekTombol();
  if(SR.kirim) srAmbilHasil(); else { var h=$('#srHasil'); if(h) h.hidden=true; }
 }
+function adaHuruf(t){ return /[A-Za-z\u00C0-\u024F]/.test(t); }
 function srCekTombol(){
  var b=$('#srKirim'); if(!b) return;
  var nm=($('#srNama').value||'').trim(), kl=($('#srKelas').value||'').trim();
- b.disabled=!(SR.pilih && nm.length>=3 && kl.length>=1);
+ var okNama=nm.length>=3 && adaHuruf(nm);
+ b.disabled=!(SR.pilih && okNama && kl.length>=1);
+ if(/Mengirim/.test(b.textContent)) return;
+ b.innerHTML = !SR.pilih ? 'Pilih desain 1 atau 2 dulu' : (!okNama ? '&#9997; Tulis namamu dulu' : (!kl ? 'Tulis kelasmu dulu' : 'Kirim pilihan Desain '+SR.pilih+' &rarr;'));
 }
 function srFetch(opsi){
  var ctl=('AbortController' in window)? new AbortController() : null;
@@ -2947,7 +2951,7 @@ function srKirim(){
   rBanner();
  }).catch(function(){
   toast('Gagal terkirim. Cek sinyal internet, lalu coba lagi');
- }).then(function(){ b.innerHTML='Kirim pilihanku &rarr;'; srCekTombol(); });
+ }).then(function(){ b.innerHTML=''; srCekTombol(); });
 }
 function srAmbilHasil(){
  var h=$('#srHasil'); if(!h||!SR.kirim) return;

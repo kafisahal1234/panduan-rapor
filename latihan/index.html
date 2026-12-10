@@ -884,6 +884,9 @@ background:linear-gradient(135deg,var(--lav),var(--blu));color:#fff;font:800 12p
 border-radius:14px;padding:14px 16px;color:var(--ink);font:700 16px var(--ff)}
 #gate .gfield input:focus{outline:0;border-color:var(--ylw)}
 #gate .gfield input.err{border-color:var(--cor);animation:gshake .3s}
+#gate .gerr{margin:-6px 0 12px;color:var(--cor);font:700 14px/1.4 var(--ff);text-align:left}
+#gate .gerr[hidden]{display:none}
+#gate .gwajib{font-style:normal;font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;background:var(--cor);color:#fff;border-radius:6px;padding:2px 6px;margin-left:6px;vertical-align:1px}
 @keyframes gshake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
 #gate .gpri{width:100%;border:0;border-radius:999px;padding:14px;font:800 15px var(--ff);
 background:linear-gradient(118deg,#FFC24D,var(--ylw));color:var(--on);box-shadow:var(--sh)}
@@ -2688,7 +2691,9 @@ function pesanSimpan(){
  document.getElementById("wrnx").onclick=function(){b.remove();};}
 function mulaiDengan(n){
  n=String(n||"").trim().replace(/\s+/g," ").slice(0,40);
- if(!n){var i=document.getElementById("gnama");if(i){i.focus();i.classList.add("err");}return;}
+ if(n.length<2||!/[A-Za-z\u00C0-\u024F]/.test(n)){var i=document.getElementById("gnama"),er=document.getElementById("gerr");
+  if(er){er.textContent=n?"Nama minimal 2 huruf ya.":"Tulis namamu dulu, baru bisa masuk. Nama apa saja boleh.";er.hidden=false;}
+  if(i){i.classList.remove("err");void i.offsetWidth;i.focus();i.classList.add("err");}return;}
  var ada=samakan(n),nm=tulisProfil(n,null);
  muatSantri(nm);
  if(!ada&&!(S.isi.nama||"").trim()){S.isi.nama=nm.split(" ")[0];}
@@ -2715,7 +2720,8 @@ function bikinGate(){
   if(L.length){h+='<div class="glist"><span class="eb">Sudah pernah di komputer ini</span><div class="gnms">';
    L.forEach(function(n){h+='<button class="gnm" data-nm="'+esc(n)+'"><s>'+esc(n.charAt(0).toUpperCase())+'</s>'+esc(n)+'</button>';});
    h+='</div></div>';}
-  h+='<label class="gfield"><span>'+(L.length?"Nama baru":"Nama kamu")+'</span><input id="gnama" maxlength="40" placeholder="Contoh: Akmal Ghifary" autocomplete="off" spellcheck="false"></label>'+
+  h+='<label class="gfield"><span>'+(L.length?"Nama baru":"Nama kamu")+' <em class="gwajib">wajib diisi</em></span><input id="gnama" maxlength="40" placeholder="Contoh: Akmal Ghifary" autocomplete="off" spellcheck="false"></label>'+
+     '<p class="gerr" id="gerr" role="alert" hidden></p>'+
      '<button class="gpri" id="gMulai">Mulai latihan</button>'+
      '<p class="gnote">Tersimpan di komputer ini saja, tidak dikirim ke mana pun. Mau dibawa ke komputer lain? Ada menu <b>Bawa naskah</b> di dalam.</p>';
  }
@@ -2723,7 +2729,7 @@ function bikinGate(){
  document.body.appendChild(g);
  var bm=document.getElementById("gMulai"),gn=document.getElementById("gnama");
  if(bm)bm.onclick=function(){mulaiDengan(gn?gn.value:"");};
- if(gn){gn.oninput=function(){gn.classList.remove("err");};
+ if(gn){gn.oninput=function(){gn.classList.remove("err");var er=document.getElementById("gerr");if(er)er.hidden=true;};
   gn.onkeydown=function(e){if(e.key==="Enter"){e.preventDefault();mulaiDengan(gn.value);}};
   setTimeout(function(){try{gn.focus();}catch(e){}},120);}
  g.querySelectorAll(".gnm").forEach(function(b){b.onclick=function(){mulaiDengan(b.getAttribute("data-nm"));};});
