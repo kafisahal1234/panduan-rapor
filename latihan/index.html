@@ -2864,7 +2864,7 @@ window.KQ_KABARI=function(m){ try{ say(m); }catch(e){} };
 window.KQ_SIBUK=function(){ return !!(window.KQ_LAPTOP_BUKA&&window.KQ_LAPTOP_BUKA()); };
 })();
 /* ===== Pembaruan otomatis tanpa kehilangan isian ===== */
-var BUILD_SITUS='20261210-211634';
+var BUILD_SITUS='20261210-212716';
 window.KQ_BUILD=function(){ return BUILD_SITUS; };
 (function(){
  var URLV=(/\/latihan\//.test(location.pathname)?'../':'')+'versi.json', baru=null, gerak=Date.now(), jalan=false;
@@ -2979,14 +2979,14 @@ box-shadow:0 4px 0 #B88A1E,0 10px 24px rgba(0,0,0,.25);animation:ajakSrDenyut 2.
 </div></div>
 <script>
 (function(){
- var BATAS=Date.parse('2026-12-10T21:45:00+07:00'), MULAI=Date.parse('2026-12-10T19:50:00+07:00'), AKHIR=Date.parse('2026-12-10T23:00:00+07:00');
+ var BATAS=Date.parse('2026-12-10T21:45:00+07:00'), MULAI=Date.parse('2026-12-10T19:50:00+07:00'), AKHIR=Date.parse('2026-12-10T21:50:00+07:00');
  var bar=document.getElementById('kqLapBar'), pop=document.getElementById('kqLap'); if(!bar||!pop) return;
  var JADWAL=(function(){ var L=[], d0=Date.parse('2026-12-10T00:00:00+07:00'), m=function(x){ L.push(d0+x*60000); }, i;
   for(i=20*60;i<=21*60;i+=15) m(i);           /* 20.00-21.00 tiap 15 menit */
-  m(21*60+10); m(21*60+20); m(21*60+30);      /* 21.00-21.40 tiap 10 menit */
-  for(i=21*60+40;i<=21*60+45;i++) m(i);       /* 5 menit terakhir tiap 1 menit */
+  m(21*60+10); m(21*60+20);                   /* 21.00-21.30 tiap 10 menit */
+  for(i=21*60+30;i<21*60+40;i+=2) m(i);       /* 21.30-21.40 tiap 2 menit (21.40-21.50 pop-up menetap) */
   return L; })();
- for(var u=BATAS+2*60000; u<=AKHIR; u+=2*60000) JADWAL.push(u);        /* setelah 21.45 tiap 2 menit */
+ /* setelah 21.40 pop-up menetap sampai 21.50 */
  var tutupT=0, NOTIF_SUDAH={}, TERAKHIR_UCAP=0;
  JADWAL.sort(function(a,b){ return a-b; });
  var judulAsli=document.title, kedip=null, sudahAwal=false;
@@ -3041,17 +3041,17 @@ box-shadow:0 4px 0 #B88A1E,0 10px 24px rgba(0,0,0,.25);animation:ajakSrDenyut 2.
  function periksa(){
   var now=Date.now(); if(now<MULAI || now>AKHIR){ bar.hidden=true; pop.hidden=true; document.body.style.paddingBottom=''; return; }
   gambarBar();
-  var paksa = now>=BATAS-5*60000 && now<=AKHIR && !halamanPemantau(), okB=document.getElementById('kqLapOk'), kP=document.getElementById('kqLapPaksa');
+  var paksa = now>=Date.parse('2026-12-10T21:40:00+07:00') && now<=AKHIR && !halamanPemantau(), okB=document.getElementById('kqLapOk'), kP=document.getElementById('kqLapPaksa');
   if(okB) okB.hidden=paksa; if(kP) kP.hidden=!paksa;
   if(paksa){
    if(pop.hidden){ tampilPopup(); TERAKHIR_UCAP=now; return; }
-   var jeda = now<=Date.parse('2026-12-10T22:00:30+07:00') ? 30000 : 120000;
+   var jeda = 30000;
    if(now-TERAKHIR_UCAP>=jeda){ TERAKHIR_UCAP=now; tampilPopup(); }
    return;
   }
   if(document.hidden && !pop.hidden){ var jn=null; JADWAL.forEach(function(t){ if(t<=now) jn=t; }); if(jn && !NOTIF_SUDAH[jn]){ NOTIF_SUDAH[jn]=1; notifSistem(); bunyi(); } }
   if(halamanPemantau() || !pop.hidden) return;
-  if(now>=BATAS-5*60000 && now<=BATAS+15*60000 && now-tutupT>20000){ tampilPopup(); return; }   /* 21.40-22.00: muncul terus */   /* 2 menit terakhir: muncul terus */
+   /* 2 menit terakhir: muncul terus */
   var sudah=bacaSudah(), jatuh=null;
   JADWAL.forEach(function(t){ if(t<=now) jatuh=t; });
   if(jatuh && sudah.indexOf(jatuh)<0 && now-jatuh<10*60000){ catatSudah(jatuh); tampilPopup(); return; }
@@ -3121,7 +3121,7 @@ box-shadow:0 4px 0 #B88A1E,0 10px 24px rgba(0,0,0,.25);animation:ajakSrDenyut 2.
 <button type="button" id="kqTokohMini" hidden aria-label="Buka pengingat"></button>
 <script>
 (function(){
- var MULAI=Date.parse('2026-12-10T19:55:00+07:00'), AKHIR=Date.parse('2026-12-10T23:00:00+07:00');
+ var MULAI=Date.parse('2026-12-10T19:55:00+07:00'), AKHIR=Date.parse('2026-12-10T21:50:30+07:00');
  var box=document.getElementById('kqTokoh'), mini=document.getElementById('kqTokohMini'); if(!box||!mini) return;
  mini.innerHTML=box.querySelector('.wajah').outerHTML.replace('class="wajah"','');
  var PESAN=[
@@ -3138,8 +3138,8 @@ box-shadow:0 4px 0 #B88A1E,0 10px 24px rgba(0,0,0,.25);animation:ajakSrDenyut 2.
  ];
  var JADWAL=(function(){ var L=[], d0=Date.parse('2026-12-10T00:00:00+07:00'), m=function(x){ L.push(d0+x*60000); }, i;
   for(i=20*60;i<=21*60;i+=15) m(i);           /* 20.00-21.00 tiap 15 menit */
-  m(21*60+10); m(21*60+20); m(21*60+30);      /* 21.00-21.40 tiap 10 menit */
-  for(i=21*60+40;i<=21*60+45;i++) m(i);       /* 5 menit terakhir tiap 1 menit */
+  m(21*60+10); m(21*60+20);                   /* 21.00-21.30 tiap 10 menit */
+  for(i=21*60+30;i<21*60+40;i+=2) m(i);       /* 21.30-21.40 tiap 2 menit (21.40-21.50 pop-up menetap) */
   return L; })();
  var idx=0, aktif=false, tmKecil=null, interaksi=false, antre=null;
  function sudahAktif(){ try{ if(navigator.userActivation) return navigator.userActivation.hasBeenActive || interaksi; }catch(e){} return interaksi; }
@@ -3242,7 +3242,7 @@ box-shadow:0 4px 0 #B88A1E,0 10px 24px rgba(0,0,0,.25);animation:ajakSrDenyut 2.
   var jatuh=null; JADWAL.forEach(function(t){ if(t<=now) jatuh=t; });
   var mau=false;
   if(jatuh && sudah.indexOf(jatuh)<0 && now-jatuh<10*60000){ sudah.push(jatuh); mau=true; }
-  if(now>=Date.parse('2026-12-10T21:40:00+07:00') && now<=Date.parse('2026-12-10T22:00:30+07:00')){ var ak2=0; try{ ak2=+localStorage.getItem('kq-tk-akhir')||0; }catch(e){} if(now-ak2>40000) mau=true; }
+  if(false && now>=Date.parse('2026-12-10T21:40:00+07:00')){ var ak2=0; try{ ak2=+localStorage.getItem('kq-tk-akhir')||0; }catch(e){} if(now-ak2>40000) mau=true; }
   else if(tunggu===null){ var ak=0; try{ ak=+localStorage.getItem('kq-tk-akhir')||0; }catch(e){} tunggu = now-ak>12*60000 ? now+8000 : 0; }
   if(tunggu && now>=tunggu){ tunggu=0; mau=true; }
   if(mau){
