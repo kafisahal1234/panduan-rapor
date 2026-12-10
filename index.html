@@ -3457,6 +3457,67 @@ function aman(f){ try{ f(); }catch(e){ if(window.console) console.warn('Bagian g
 var awal=location.hash.slice(1);
 aman(function(){ go(VIEW.indexOf(awal)>=0?awal:'beranda', true); });
 aman(rHitungBerangkat);
+/* simpan & pulihkan isian saat website memperbarui diri */
+var ISI_SEMENTARA=['srNama','srKelas','ajakNama','ajakKelas','ptCari','ptCariPilih','rkTgl','rkDari','rkSampai','rkArea','rkTeks','rkAnon'];
+window.KQ_SIMPAN=function(){
+ try{ clearTimeout(tm); localStorage.setItem(KEY,JSON.stringify(S)); }catch(e){}
+ try{ srSimpan(); }catch(e){}
+ var o={tab:PT.tab||''}; ISI_SEMENTARA.forEach(function(id){ var e=document.getElementById(id); if(e) o[id]= e.type==='checkbox'? e.checked : e.value; });
+ try{ sessionStorage.setItem('kq-isi',JSON.stringify(o)); }catch(e){}
+};
+window.KQ_KABARI=function(m){ toast(m); };
+window.KQ_SIBUK=function(){ var a=$('#ajak'); return (a&&!a.hidden) || !!$('.pn.penuh') || !!$('#srZoom:not([hidden])'); };
+(function(){ try{ var o=JSON.parse(sessionStorage.getItem('kq-isi')||'null'); if(!o) return; sessionStorage.removeItem('kq-isi');
+ setTimeout(function(){
+  ISI_SEMENTARA.forEach(function(id){ var e=document.getElementById(id); if(!e||o[id]===undefined) return; if(e.type==='checkbox') e.checked=!!o[id]; else e.value=o[id]; });
+  try{ srCekTombol(); }catch(e){}
+  if(o.tab && o.tab!=='langsung' && kini==='pantau'){ try{ ptTab(o.tab); }catch(e){} }
+ },700);
+}catch(e){} })();
+/* ===== Pembaruan otomatis tanpa kehilangan isian ===== */
+var BUILD_SITUS='20261210-165232';
+window.KQ_BUILD=function(){ return BUILD_SITUS; };
+(function(){
+ var URLV=(/\/latihan\//.test(location.pathname)?'../':'')+'versi.json', baru=null, gerak=Date.now(), jalan=false;
+ ['keydown','pointerdown','input','wheel','touchstart','scroll'].forEach(function(ev){ document.addEventListener(ev,function(){ gerak=Date.now(); },{passive:true,capture:true}); });
+ function sibuk(){
+  var a=document.activeElement;
+  if(a && (/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) || a.isContentEditable)) return true;
+  try{ if(window.speechSynthesis && speechSynthesis.speaking) return true; }catch(e){}
+  if(document.fullscreenElement) return true;
+  try{ if(window.KQ_SIBUK && window.KQ_SIBUK()) return true; }catch(e){}
+  return false;
+ }
+ function bolehCoba(v){ try{ var c=JSON.parse(sessionStorage.getItem('kq-coba')||'null'); if(c && c.v===v && (c.n>=2 || Date.now()-c.t<120000)) return false; }catch(e){} return true; }
+ function cek(){
+  if(BUILD_SITUS==='dev') return;
+  fetch(URLV+'?t='+Date.now(),{cache:'no-store'}).then(function(r){ return r.json(); }).then(function(j){
+   if(j && j.v && j.v!==BUILD_SITUS && bolehCoba(j.v)){ baru=j.v; coba(); }
+  }).catch(function(){});
+ }
+ function coba(){ if(!baru||jalan) return; if(document.hidden || (Date.now()-gerak>20000 && !sibuk())) muatUlang(); }
+ function muatUlang(){
+  jalan=true;
+  try{ if(window.KQ_SIMPAN) window.KQ_SIMPAN(); }catch(e){}
+  try{ var c=JSON.parse(sessionStorage.getItem('kq-coba')||'null'); c=(c&&c.v===baru)?c:{v:baru,n:0}; c.n++; c.t=Date.now(); sessionStorage.setItem('kq-coba',JSON.stringify(c));
+       sessionStorage.setItem('kq-gulir',JSON.stringify({h:location.hash,y:window.scrollY||0})); sessionStorage.setItem('kq-diperbarui','1'); }catch(e){}
+  fetch(location.pathname+'?segar='+Date.now(),{cache:'reload'}).catch(function(){}).then(function(){ return fetch(location.pathname,{cache:'reload'}).catch(function(){}); }).then(function(){ location.reload(); });
+ }
+ // setelah diperbarui: kembalikan posisi gulir dan beri tahu
+ try{
+  if(sessionStorage.getItem('kq-diperbarui')){
+   sessionStorage.removeItem('kq-diperbarui');
+   var g=JSON.parse(sessionStorage.getItem('kq-gulir')||'null'); sessionStorage.removeItem('kq-gulir');
+   setTimeout(function(){
+    if(g && g.h===location.hash && g.y) window.scrollTo(0,g.y);
+    try{ if(window.KQ_KABARI) window.KQ_KABARI('Website sudah diperbarui. Isianmu tetap aman ✓'); }catch(e){}
+   },900);
+  }
+ }catch(e){}
+ setTimeout(cek,8000); setInterval(cek,60000); setInterval(coba,4000);
+ document.addEventListener('visibilitychange',function(){ if(document.hidden) coba(); else cek(); });
+})();
+
 setTimeout(function(){ aman(ajakMungkin); },3500);
 if(!document.querySelector('.view.on')){ var vb=document.getElementById('v-beranda'); if(vb) vb.classList.add('on'); }
 setTimeout(function(){ aman(amati); },100);
