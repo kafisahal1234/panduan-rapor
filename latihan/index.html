@@ -2401,7 +2401,7 @@ var TEKSGURU={
  ok:["Sedikit lagi.","Coba sekali lagi tanpa lihat layar. Kalau sudah bisa, tandai lancar. Kalau belum, ulang saja \u2014 tidak ada yang buru-buru."],
  beres:["Slide ini beres.","Empat misi selesai, rapi. Lanjut slide berikutnya, atau ulang lagi kalau mau lebih halus."]};
 /* ---- pantauan musyrif: kirim kabar ke Google Sheet ---- */
-var PANTAU_URL_TETAP="https://script.google.com/macros/s/AKfycbwe7Rwh3-3D7RhdWZrGCH4AGUN5RcBYZ3GiXRy3Bm1duxNeC1bVRnWUDiFMqK2VUKHCvw/exec";            /* diisi Claude setelah Ustaz kirim link Apps Script */
+var PANTAU_URL_TETAP="https://script.google.com/macros/s/AKfycbzBX_GsJtgHjIKq1VO_cFD9VtY0ViIgZmVtkfpOx42aZYsGSQTy2BBb3-aEuk4AFp2MEQ/exec";            /* diisi Claude setelah Ustaz kirim link Apps Script */
 var PANTAU_KODE="muawanah";
 function pantauURL(){return lsGet("pantau-url")||PANTAU_URL_TETAP||"";}
 function jumlahIsi(){var n=0;KEYS.forEach(function(k){if((S.isi[k]||"").trim())n++;});return n;}
@@ -2864,7 +2864,7 @@ window.KQ_KABARI=function(m){ try{ say(m); }catch(e){} };
 window.KQ_SIBUK=function(){ return !!(window.KQ_LAPTOP_BUKA&&window.KQ_LAPTOP_BUKA()); };
 })();
 /* ===== Pembaruan otomatis tanpa kehilangan isian ===== */
-var BUILD_SITUS='20261210-205346';
+var BUILD_SITUS='20261210-205709';
 window.KQ_BUILD=function(){ return BUILD_SITUS; };
 (function(){
  var URLV=(/\/latihan\//.test(location.pathname)?'../':'')+'versi.json', baru=null, gerak=Date.now(), jalan=false;
@@ -3172,7 +3172,7 @@ box-shadow:0 4px 0 #B88A1E,0 10px 24px rgba(0,0,0,.25);animation:ajakSrDenyut 2.
  window.KQ_TOKOH_BICARA=function(){ if(Date.now()<MULAI||Date.now()>AKHIR||/#pantau/.test(location.hash)) return; var n=0; try{ n=+localStorage.getItem('kq-tk-idx')||0; }catch(e){} tandaiSlot(); tampil(n); };
  /* pengumuman dari Ustadz (pengumuman.json di situs) */
  var URLU=(/\/latihan\//.test(location.pathname)?'../':'')+'pengumuman.json';
- var SRV='https://script.google.com/macros/s/AKfycbwe7Rwh3-3D7RhdWZrGCH4AGUN5RcBYZ3GiXRy3Bm1duxNeC1bVRnWUDiFMqK2VUKHCvw/exec';
+ var SRV='https://script.google.com/macros/s/AKfycbzBX_GsJtgHjIKq1VO_cFD9VtY0ViIgZmVtkfpOx42aZYsGSQTy2BBb3-aEuk4AFp2MEQ/exec';
  var audioAntre=null, audioKini=null;
  function putarSuara(data){
   try{ if(audioKini){ audioKini.pause(); } speechSynthesis.cancel(); }catch(e){}
