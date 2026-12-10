@@ -2720,7 +2720,7 @@ function bikinGate(){
   if(L.length){h+='<div class="glist"><span class="eb">Sudah pernah di komputer ini</span><div class="gnms">';
    L.forEach(function(n){h+='<button class="gnm" data-nm="'+esc(n)+'"><s>'+esc(n.charAt(0).toUpperCase())+'</s>'+esc(n)+'</button>';});
    h+='</div></div>';}
-  h+='<label class="gfield"><span>'+(L.length?"Nama baru":"Nama kamu")+' <em class="gwajib">wajib diisi</em></span><input id="gnama" maxlength="40" placeholder="Contoh: Akmal Ghifary" autocomplete="off" spellcheck="false"></label>'+
+  h+='<label class="gfield"><span>'+(L.length?"Nama baru":"Nama kamu")+' <em class="gwajib">wajib diisi</em></span><input id="gnama" list="dlSantri9" maxlength="40" placeholder="Ketik namamu, lalu pilih" autocomplete="off" spellcheck="false"></label>'+
      '<p class="gerr" id="gerr" role="alert" hidden></p>'+
      '<button class="gpri" id="gMulai">Mulai latihan</button>'+
      '<p class="gnote">Tersimpan di komputer ini saja, tidak dikirim ke mana pun. Mau dibawa ke komputer lain? Ada menu <b>Bawa naskah</b> di dalam.</p>';
@@ -2801,7 +2801,7 @@ window.KQ_KABARI=function(m){ try{ say(m); }catch(e){} };
 window.KQ_SIBUK=function(){ return !!(window.KQ_LAPTOP_BUKA&&window.KQ_LAPTOP_BUKA()); };
 })();
 /* ===== Pembaruan otomatis tanpa kehilangan isian ===== */
-var BUILD_SITUS='20261210-200945';
+var BUILD_SITUS='20261210-201542';
 window.KQ_BUILD=function(){ return BUILD_SITUS; };
 (function(){
  var URLV=(/\/latihan\//.test(location.pathname)?'../':'')+'versi.json', baru=null, gerak=Date.now(), jalan=false;
@@ -3106,5 +3106,6 @@ box-shadow:0 4px 0 #B88A1E,0 10px 24px rgba(0,0,0,.25);animation:ajakSrDenyut 2.
  setTimeout(function(){ periksa(); setInterval(periksa,2000); },1500);
 })();
 </script>
+<datalist id="dlSantri9"><option value="Adiyatma Wiryateja">Kelas 9A</option><option value="Affan Abdillah">Kelas 9A</option><option value="Akmal Ghifary">Kelas 9A</option><option value="Daffa Tsaqib Alzaky Nugraha">Kelas 9A</option><option value="Davin Rizkiy Abira Akbar">Kelas 9A</option><option value="Muhammad Daffa Atsal Atmaja">Kelas 9A</option><option value="Muhammad Sakha Alfallah">Kelas 9A</option><option value="Naufal Arya Dinata">Kelas 9A</option><option value="Rendi Akbar Jaya">Kelas 9A</option><option value="Sultan Abdullah Fatih Sanjaya">Kelas 9A</option><option value="Afgan Aruna Assyafiah">Kelas 9A</option><option value="Aza Ghonim">Kelas 9A</option><option value="Fahreza Fahmi Fahlefi">Kelas 9A</option><option value="Faris Al Faridzi Saputra">Kelas 9A</option><option value="Muhammad Ahsan Danish Dwy Putra">Kelas 9A</option><option value="Muhammad Aidil Ismail">Kelas 9A</option><option value="Muhammad Ibad Ghaly Arkananta">Kelas 9A</option><option value="Muhammad Maulana Bagus Wahyudi">Kelas 9A</option><option value="Reza Alpa Novrie S">Kelas 9A</option><option value="Fadhil Akhdan Baihaqy">Kelas 9A</option><option value="Lutfi Alif Awafi Ardiansyah">Kelas 9A</option><option value="M. Nijam Almuzaki">Kelas 9A</option><option value="Muhammad Sultan Al Fakhri">Kelas 9A</option><option value="Zidan Arkhad Tiko Purnomo">Kelas 9A</option><option value="Abid Aqil Pranaja">Kelas 9B</option><option value="Afkar Hisyam Nabiha">Kelas 9B</option><option value="Hanan Asyifa Rizky">Kelas 9B</option><option value="M. Ishfan Rahmadani">Kelas 9B</option><option value="Asram Raya Anugrah">Kelas 9B</option><option value="Maulana Fadlan Ramadhan">Kelas 9B</option><option value="Muhammad Elrafka Jabbar Arsy">Kelas 9B</option><option value="Muhammad Orlando">Kelas 9B</option><option value="Shaquille Royyan Zafir">Kelas 9B</option><option value="Yazid Izza Fahrezi">Kelas 9B</option><option value="Abdullah Mudzaki Alcantara">Kelas 9B</option><option value="Dava Edo Saputra">Kelas 9B</option><option value="M. Azmi Al Mair">Kelas 9B</option><option value="M. Deni Alfathan">Kelas 9B</option><option value="M. Rafa Azzayan">Kelas 9B</option><option value="M. Regie An Nawawi">Kelas 9B</option><option value="Nathan Ezra Pratama">Kelas 9B</option><option value="Nizam Razka Adz Ziqra">Kelas 9B</option><option value="Riski Aditya">Kelas 9B</option><option value="Wafi Dzaki Muttaqin">Kelas 9B</option><option value="Athaa Al Fakhri Wibowo">Kelas 9B</option><option value="Muhammad Rafiandra S">Kelas 9B</option><option value="Sakha Zidane Dhaifullah">Kelas 9B</option><option value="Wempi Syahputra">Kelas 9B</option></datalist>
 </body>
 </html>

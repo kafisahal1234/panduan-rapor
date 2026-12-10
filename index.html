@@ -1048,12 +1048,26 @@ details[open] div{animation:bukaTurun .35s cubic-bezier(.22,1.1,.36,1)}
 .pt-sandi{position:relative; flex:1; min-width:0} .pt-sandi .inp{width:100%; padding-right:46px; margin:0}
 .pt-lihat{position:absolute; right:6px; top:50%; transform:translateY(-50%); border:0; background:none; font-size:19px; cursor:pointer; padding:6px; opacity:.7}
 #ptPesan.salah{color:var(--merah,#D9534F); font-weight:700}
+.pt-kls-grid{display:grid; gap:8px; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); margin-bottom:8px; align-items:start}
+.pt-kk summary::after, .pt-kk summary::before{display:none !important; content:none !important}
+.pt-kk[open] summary{padding-bottom:6px}
+.pt-kk{background:var(--surface); border:2px solid var(--garis); border-radius:14px; padding:0}
+.pt-kk summary{list-style:none; cursor:pointer; padding:10px 12px; display:grid; grid-template-columns:1fr auto; gap:4px 10px; align-items:center}
+.pt-kk summary::-webkit-details-marker{display:none}
+.pt-kk summary b{font-family:var(--ff-j); font-size:15.5px} .pt-kk summary span{font-size:13px; font-weight:800; color:var(--ink-2)}
+.pt-kk summary i{grid-column:1/-1; height:8px; border-radius:6px; background:var(--surface-2); overflow:hidden; display:block}
+.pt-kk summary i em{display:block; height:100%; background:var(--oranye); border-radius:6px}
+.pt-kk.beres{border-color:var(--hijau)} .pt-kk.beres summary i em{background:var(--hijau)}
+.pt-kk > div{padding:0 12px 10px; font-size:13.5px} .pt-kk > div small{font-weight:800; color:var(--ink-2)} .pt-kk > div p{margin:3px 0 0; line-height:1.55; color:var(--ink)} .pt-kk > div{animation:none !important; opacity:1 !important}
+.pt-rk-sub small{font-family:var(--ff); font-size:12.5px; font-weight:600; color:var(--redup)}
+em.resmi{font-style:normal; font-size:12px; color:var(--redup)}
 </style>
 </head>
 <body>
 <div class="hias" aria-hidden="true"><span class="b1"></span><span class="b2"></span><span class="b3"></span><span class="b4"></span></div>
 <canvas id="konf"></canvas>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<datalist id="dlSantri9"><option value="Adiyatma Wiryateja">Kelas 9A</option><option value="Affan Abdillah">Kelas 9A</option><option value="Akmal Ghifary">Kelas 9A</option><option value="Daffa Tsaqib Alzaky Nugraha">Kelas 9A</option><option value="Davin Rizkiy Abira Akbar">Kelas 9A</option><option value="Muhammad Daffa Atsal Atmaja">Kelas 9A</option><option value="Muhammad Sakha Alfallah">Kelas 9A</option><option value="Naufal Arya Dinata">Kelas 9A</option><option value="Rendi Akbar Jaya">Kelas 9A</option><option value="Sultan Abdullah Fatih Sanjaya">Kelas 9A</option><option value="Afgan Aruna Assyafiah">Kelas 9A</option><option value="Aza Ghonim">Kelas 9A</option><option value="Fahreza Fahmi Fahlefi">Kelas 9A</option><option value="Faris Al Faridzi Saputra">Kelas 9A</option><option value="Muhammad Ahsan Danish Dwy Putra">Kelas 9A</option><option value="Muhammad Aidil Ismail">Kelas 9A</option><option value="Muhammad Ibad Ghaly Arkananta">Kelas 9A</option><option value="Muhammad Maulana Bagus Wahyudi">Kelas 9A</option><option value="Reza Alpa Novrie S">Kelas 9A</option><option value="Fadhil Akhdan Baihaqy">Kelas 9A</option><option value="Lutfi Alif Awafi Ardiansyah">Kelas 9A</option><option value="M. Nijam Almuzaki">Kelas 9A</option><option value="Muhammad Sultan Al Fakhri">Kelas 9A</option><option value="Zidan Arkhad Tiko Purnomo">Kelas 9A</option><option value="Abid Aqil Pranaja">Kelas 9B</option><option value="Afkar Hisyam Nabiha">Kelas 9B</option><option value="Hanan Asyifa Rizky">Kelas 9B</option><option value="M. Ishfan Rahmadani">Kelas 9B</option><option value="Asram Raya Anugrah">Kelas 9B</option><option value="Maulana Fadlan Ramadhan">Kelas 9B</option><option value="Muhammad Elrafka Jabbar Arsy">Kelas 9B</option><option value="Muhammad Orlando">Kelas 9B</option><option value="Shaquille Royyan Zafir">Kelas 9B</option><option value="Yazid Izza Fahrezi">Kelas 9B</option><option value="Abdullah Mudzaki Alcantara">Kelas 9B</option><option value="Dava Edo Saputra">Kelas 9B</option><option value="M. Azmi Al Mair">Kelas 9B</option><option value="M. Deni Alfathan">Kelas 9B</option><option value="M. Rafa Azzayan">Kelas 9B</option><option value="M. Regie An Nawawi">Kelas 9B</option><option value="Nathan Ezra Pratama">Kelas 9B</option><option value="Nizam Razka Adz Ziqra">Kelas 9B</option><option value="Riski Aditya">Kelas 9B</option><option value="Wafi Dzaki Muttaqin">Kelas 9B</option><option value="Athaa Al Fakhri Wibowo">Kelas 9B</option><option value="Muhammad Rafiandra S">Kelas 9B</option><option value="Sakha Zidane Dhaifullah">Kelas 9B</option><option value="Wempi Syahputra">Kelas 9B</option></datalist>
 <div class="ajak" id="ajak" hidden role="dialog" aria-modal="true" aria-labelledby="ajakJudul">
   <div class="ajak-kotak">
     <button type="button" class="ajak-x" data-ajaktutup aria-label="Tutup">&#10005;</button>
@@ -1062,7 +1076,7 @@ details[open] div{animation:bukaTurun .35s cubic-bezier(.22,1.1,.36,1)}
     <p class="ajak-sub">Tidak harus ikut Backpacker. Pilih jaket yang menurutmu paling keren, cuma 10 detik.</p>
     <div class="ajak-pil" id="ajakPil"></div>
     <div class="ajak-isi">
-      <input class="inp" id="ajakNama" autocomplete="off" placeholder="Namamu (wajib)" aria-label="Nama, wajib diisi">
+      <input class="inp" id="ajakNama" list="dlSantri9" autocomplete="off" placeholder="Namamu (wajib)" aria-label="Nama, wajib diisi">
       <input class="inp" id="ajakKelas" autocomplete="off" placeholder="Kelas (7A)" maxlength="10" aria-label="Kelas">
     </div>
     <button type="button" class="btn ajak-kirim" id="ajakKirim" disabled>Pilih desain dulu</button>
@@ -1697,7 +1711,7 @@ details[open] div{animation:bukaTurun .35s cubic-bezier(.22,1.1,.36,1)}
   <div class="kartu sr-form" id="srForm">
     <h3 id="srFormJudul">Pilih dulu salah satu desain di atas</h3>
     <div class="sr-isian">
-      <div class="field" style="margin:0"><label for="srNama">Nama lengkap <small style="color:var(--oranye)">(wajib)</small></label><input class="inp" id="srNama" autocomplete="off" placeholder="Ahmad Fauzan"></div>
+      <div class="field" style="margin:0"><label for="srNama">Nama lengkap <small style="color:var(--oranye)">(wajib)</small></label><input class="inp" id="srNama" list="dlSantri9" autocomplete="off" placeholder="Ahmad Fauzan"></div>
       <div class="field" style="margin:0"><label for="srKelas">Kelas</label><input class="inp" id="srKelas" autocomplete="off" placeholder="8B / USTAZ / WALI" maxlength="10"></div>
     </div>
     <div class="btns" style="margin-top:14px"><button class="btn btn-o" type="button" id="srKirim" disabled>Kirim pilihanku &rarr;</button></div>
@@ -1745,6 +1759,7 @@ details[open] div{animation:bukaTurun .35s cubic-bezier(.22,1.1,.36,1)}
     <!-- PEMILIH SERAGAM -->
     <div class="pt-panel" id="ptPemilih" hidden>
       <div class="pt-alat"><input class="inp" id="ptCariPilih" placeholder="Cari nama atau kelas pemilih" autocomplete="off"><button class="btn btn-s" type="button" data-unduh="pemilih">&#11015; Unduh daftar pemilih (Excel)</button></div>
+      <div id="ptKelasPilih"></div>
       <div class="pt-pilih" id="ptPilihIsi"></div>
     </div>
 
@@ -3022,6 +3037,75 @@ document.addEventListener('keydown',function(e){
 });
 
 
+/* ===== Daftar santri kelas 9 (dari panitia, 10 Des 2026): nama, kelas, asrama ===== */
+var KELAS9=[["Adiyatma Wiryateja", "9A", "Abdurrohman bin Auf"], ["Affan Abdillah", "9A", "Abdurrohman bin Auf"], ["Akmal Ghifary", "9A", "Abdurrohman bin Auf"], ["Daffa Tsaqib Alzaky Nugraha", "9A", "Abdurrohman bin Auf"], ["Davin Rizkiy Abira Akbar", "9A", "Abdurrohman bin Auf"], ["Muhammad Daffa Atsal Atmaja", "9A", "Abdurrohman bin Auf"], ["Muhammad Sakha Alfallah", "9A", "Abdurrohman bin Auf"], ["Naufal Arya Dinata", "9A", "Abdurrohman bin Auf"], ["Rendi Akbar Jaya", "9A", "Abdurrohman bin Auf"], ["Sultan Abdullah Fatih Sanjaya", "9A", "Abdurrohman bin Auf"], ["Afgan Aruna Assyafiah", "9A", "Umar bin Khatab"], ["Aza Ghonim", "9A", "Umar bin Khatab"], ["Fahreza Fahmi Fahlefi", "9A", "Umar bin Khatab"], ["Faris Al Faridzi Saputra", "9A", "Umar bin Khatab"], ["Muhammad Ahsan Danish Dwy Putra", "9A", "Umar bin Khatab"], ["Muhammad Aidil Ismail", "9A", "Umar bin Khatab"], ["Muhammad Ibad Ghaly Arkananta", "9A", "Umar bin Khatab"], ["Muhammad Maulana Bagus Wahyudi", "9A", "Umar bin Khatab"], ["Reza Alpa Novrie S", "9A", "Umar bin Khatab"], ["Fadhil Akhdan Baihaqy", "9A", "Utsman bin Affan"], ["Lutfi Alif Awafi Ardiansyah", "9A", "Utsman bin Affan"], ["M. Nijam Almuzaki", "9A", "Utsman bin Affan"], ["Muhammad Sultan Al Fakhri", "9A", "Utsman bin Affan"], ["Zidan Arkhad Tiko Purnomo", "9A", "Utsman bin Affan"], ["Abid Aqil Pranaja", "9B", "Saad bin Abi Waqas"], ["Afkar Hisyam Nabiha", "9B", "Saad bin Abi Waqas"], ["Hanan Asyifa Rizky", "9B", "Saad bin Abi Waqas"], ["M. Ishfan Rahmadani", "9B", "Saad bin Abi Waqas"], ["Asram Raya Anugrah", "9B", "Saad bin Abi Waqas"], ["Maulana Fadlan Ramadhan", "9B", "Saad bin Abi Waqas"], ["Muhammad Elrafka Jabbar Arsy", "9B", "Saad bin Abi Waqas"], ["Muhammad Orlando", "9B", "Saad bin Abi Waqas"], ["Shaquille Royyan Zafir", "9B", "Saad bin Abi Waqas"], ["Yazid Izza Fahrezi", "9B", "Saad bin Abi Waqas"], ["Abdullah Mudzaki Alcantara", "9B", "Ali bin Abi Thalib"], ["Dava Edo Saputra", "9B", "Ali bin Abi Thalib"], ["M. Azmi Al Mair", "9B", "Ali bin Abi Thalib"], ["M. Deni Alfathan", "9B", "Ali bin Abi Thalib"], ["M. Rafa Azzayan", "9B", "Ali bin Abi Thalib"], ["M. Regie An Nawawi", "9B", "Ali bin Abi Thalib"], ["Nathan Ezra Pratama", "9B", "Ali bin Abi Thalib"], ["Nizam Razka Adz Ziqra", "9B", "Ali bin Abi Thalib"], ["Riski Aditya", "9B", "Ali bin Abi Thalib"], ["Wafi Dzaki Muttaqin", "9B", "Ali bin Abi Thalib"], ["Athaa Al Fakhri Wibowo", "9B", "Utsman bin Affan"], ["Muhammad Rafiandra S", "9B", "Utsman bin Affan"], ["Sakha Zidane Dhaifullah", "9B", "Utsman bin Affan"], ["Wempi Syahputra", "9B", "Utsman bin Affan"]];
+function normNama(t){ return String(t||'').toLowerCase().replace(/\bmuhammad\b|\bmuh\.?\b|\bmoh\.?\b|\bmhd\.?\b/g,'m').replace(/[^a-z ]+/g,' ').replace(/\s+/g,' ').trim(); }
+function jarak9(a,b){ if(a===b) return 0; if(Math.abs(a.length-b.length)>3) return 9; var p=[],i,j; for(j=0;j<=b.length;j++) p[j]=j;
+ for(i=1;i<=a.length;i++){ var q=[i]; for(j=1;j<=b.length;j++) q[j]=Math.min(p[j]+1,q[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1)); p=q; } return p[b.length]; }
+var K9_INDEKS=null;
+function cariSantri9(nama, kelas){
+ var t=normNama(nama); if(t.length<3) return null;
+ if(kelas && /^\s*[78]/.test(String(kelas))) return null;
+ if(!K9_INDEKS) K9_INDEKS=KELAS9.map(function(x){ var z=normNama(x[0]); return {n:x[0],k:x[1],a:x[2],z:z,t:z.split(' '),r:z.replace(/ /g,'')}; });
+ var L=K9_INDEKS, tk=t.split(' ').filter(function(w){ return w!=='m'; }), rapat=t.replace(/ /g,''), hasil=[];
+ if(!tk.length) return null;
+ L.forEach(function(x){
+  var cocok=0, beda=0;
+  tk.forEach(function(w){ var best=9; x.t.forEach(function(v){ if(v==='m') return; var d= (w.length>=2 && v.indexOf(w)===0) ? 0 : (w[0]===v[0] ? jarak9(w,v) : 9); if(d<best) best=d; });
+   var batas= w.length>=6?2:(w.length>=4?1:0); if(best<=batas){ cocok++; beda+=best; } });
+  var dr=jarak9(rapat,x.r), batasR=Math.max(1,Math.floor(x.r.length/8));
+  var satu=tk[0], depan=(x.t[0]==='m'?x.t[1]:x.t[0])||'';
+  var ok = (tk.length===1) ? ((depan===satu || (satu.length>=5 && x.t.indexOf(satu)>=0) || (satu.length>=5 && depan.slice(0,4)===satu.slice(0,4) && jarak9(satu,depan)<=2)))
+         : (cocok===tk.length || (tk.length>=3 && cocok>=tk.length-1 && cocok>=2));
+  if(ok) hasil.push({x:x, s:beda+(tk.length-cocok)*3});
+  else if(rapat.length>=8 && dr<=batasR) hasil.push({x:x, s:dr});
+ });
+ if(kelas){ var kk=String(kelas).toUpperCase().replace(/\s+/g,''); var sama=hasil.filter(function(h){ return h.x.k===kk; }); if(sama.length) hasil=sama; }
+ if(!hasil.length) return null;
+ hasil.sort(function(a,b){ return a.s-b.s; });
+ if(hasil.length>1 && hasil[1].s===hasil[0].s) return null;
+ return hasil[0].x;
+}
+
+/* panggilan kelas 7/8 (dari MuawanahQu): cocokkan nama ketikan dengan nama panggilan di kelasnya */
+function normKelas(k){ var t=String(k||'').toUpperCase().replace(/KELAS/g,'').replace(/[^0-9A-Z]/g,''); if(/^USTA/.test(t)) return 'USTAZ'; return t; }
+function cariPanggilan(nama, kelas, daftar){
+ var t=normNama(nama); if(!t) return null; var tk=t.split(' '), rapat=t.replace(/ /g,''), kk=normKelas(kelas).replace(/[A-Z]+$/,'');
+ var cand=daftar.filter(function(x){ return !kk || x.k.replace(/[A-Z]+$/,'')===kk; });
+ var hit=cand.filter(function(x){ var p=normNama(x.p).replace(/ /g,''); if(p.length<3) return false;
+  return tk.some(function(w){ return w===p || (p.length>=5 && w[0]===p[0] && jarak9(w,p)<=1); }) || (p.length>=5 && rapat.indexOf(p)>=0); });
+ return hit.length===1 ? hit[0] : null;
+}
+
+/* ===== Daftar kelas: kenali nama ketikan -> kelas + nama resmi ===== */
+var MQ_URL='https://firestore.googleapis.com/v1/projects/muawanahku-15687/databases/(default)/documents/mk_raporPublik?pageSize=400&key=AIzaSyAlbrPGcntByPXrXrT9IYZNs58R3p61bZ8';
+var ROSTER78=[], ROSTER_MUAT=null;
+function muatRoster(){
+ if(ROSTER_MUAT) return ROSTER_MUAT;
+ ROSTER_MUAT=fetch(MQ_URL,{cache:'no-store'}).then(function(r){ return r.json(); }).then(function(j){
+  ROSTER78=(j.documents||[]).map(function(x){ var f=x.fields||{},d={}; try{ d=JSON.parse((f.d||{}).stringValue||'{}'); }catch(e){} return {p:d.p||'', k:(f.k||{}).stringValue||d.k||''}; })
+   .filter(function(x){ return x.p && /^[78]/.test(x.k); });
+ }).catch(function(){ ROSTER_MUAT=null; });
+ return ROSTER_MUAT;
+}
+var KENAL={};
+function kenali(nama, kelas){
+ var key=(nama||'')+'|'+(kelas||''); if(KENAL[key]) return KENAL[key];
+ var s=cariSantri9(nama,kelas), r;
+ if(s) r={kelas:s.k, resmi:s.n, kunci:'9|'+s.n};
+ else { var c=ROSTER78.length? cariPanggilan(nama,kelas,ROSTER78) : null;
+  r= c ? {kelas:c.k, resmi:c.p, kunci:'P|'+c.k+'|'+c.p} : {kelas:normKelas(kelas), resmi:null, kunci:null}; }
+ if(s || ROSTER78.length) KENAL[key]=r;
+ return r;
+}
+function daftarKelas(){   /* {kelas: [nama resmi...]} */
+ var D={}; KELAS9.forEach(function(x){ (D[x[1]]=D[x[1]]||[]).push(x[0]); });
+ ROSTER78.forEach(function(x){ (D[x.k]=D[x.k]||[]).push(x.p); });
+ return D;
+}
+function urutKls(a,b){ var A=a||'~', B=b||'~'; return A.localeCompare(B,'id',{numeric:true}); }
+function namaKelasLabel(k){ return !k ? 'Belum diketahui kelasnya' : (/^\d/.test(k)?'Kelas '+k:k); }
+
 /* ===== Ajakan polling ===== */
 var AJ={pilih:0};
 function ajakBuka(){
@@ -3067,6 +3151,10 @@ document.addEventListener('click',function(e){ var t;
  if(e.target.id==='ajak'){ ajakTutup(true); return; }
 });
 document.addEventListener('input',function(e){ if(e.target.id==='ajakNama'||e.target.id==='ajakKelas') ajakCek(); });
+document.addEventListener('input',function(e){ var t=e.target; if(t.id!=='ajakNama' && t.id!=='srNama') return;
+ var v=normNama(t.value), x=KELAS9.filter(function(r){ return normNama(r[0])===v; })[0]; if(!x) return;
+ var kl=$(t.id==='ajakNama'?'#ajakKelas':'#srKelas'); if(kl && kl.value.toUpperCase()!==x[1]){ kl.value=x[1]; kl.dispatchEvent(new Event('input',{bubbles:true})); }
+ try{ srCekTombol(); }catch(er){} try{ ajakCek(); }catch(er){} });
 document.addEventListener('keydown',function(e){ var a=$('#ajak'); if(!a||a.hidden) return; if(e.key==='Escape') ajakTutup(true); else if(e.key==='Enter'&&(e.target.id==='ajakNama'||e.target.id==='ajakKelas')){ e.preventDefault(); ajakKirim(); } });
 /* hitung mundur berangkat */
 function rHitungBerangkat(){
@@ -3326,28 +3414,44 @@ function ptTab(t){
  if(t==='pemilih') ptPilihGambar();
  if(t==='rekap'){ if(!$('#rkTgl').value) $('#rkTgl').value=tglHariIni(); rkAmbil(); }
 }
+function kunciResmi(k,n){ return /^9/.test(k) ? '9|'+n : 'P|'+k+'|'+n; }
+function ringkasKelas(sudahKunci, kata){
+ var D=daftarKelas(), kls=Object.keys(D).sort(urutKls);
+ return {kls:kls, D:D, baris:kls.map(function(k){ var nama=D[k], belum=nama.filter(function(n){ return !sudahKunci[kunciResmi(k,n)]; }); return {k:k, total:nama.length, sudah:nama.length-belum.length, belum:belum}; })};
+}
+function htmlKelas(R, kata, kataBelum){
+ return '<div class="pt-kls-grid">'+R.baris.map(function(b){ var pct=b.total?Math.round(b.sudah/b.total*100):0;
+  return '<details class="pt-kk'+(b.belum.length?'':' beres')+'"><summary><b>'+esc(namaKelasLabel(b.k))+'</b><span>'+b.sudah+' / '+b.total+' '+kata+'</span><i><em style="width:'+pct+'%"></em></i></summary><div>'+
+   (b.belum.length? '<small>'+kataBelum+' ('+b.belum.length+'):</small><p>'+b.belum.map(esc).join(' · ')+'</p>' : '<p>Semua sudah &#10003;</p>')+'</div></details>'; }).join('')+'</div>';
+}
 function kelompokPemilih(){
  var L=(PT.data&&PT.data.pemilih)||[], g={'1':[], '2':[]};
- L.forEach(function(p){ if(g[p.pilihan]) g[p.pilihan].push(p); });
- Object.keys(g).forEach(function(k){ g[k].sort(function(a,b){ return (a.kelas||'').localeCompare(b.kelas||'','id',{numeric:true}) || a.nama.localeCompare(b.nama,'id'); }); });
+ L.forEach(function(p){ if(!g[p.pilihan]) return; var r=kenali(p.nama,p.kelas); g[p.pilihan].push({t:p.t, nama:p.nama, kelas:r.kelas||normKelas(p.kelas)||p.kelas, resmi:r.resmi, kunci:r.kunci, pilihan:p.pilihan}); });
+ Object.keys(g).forEach(function(k){ g[k].sort(function(a,b){ return urutKls(a.kelas,b.kelas) || a.nama.localeCompare(b.nama,'id'); }); });
  return g;
 }
+
 function ptPilihGambar(){
- var e=$('#ptPilihIsi'); if(!e) return;
+ var e=$('#ptPilihIsi'), ek=$('#ptKelasPilih'); if(!e) return;
  if(PT.data && !PT.data.pemilih){ e.innerHTML='<div class="pt-rk-pesan">Daftar nama pemilih muncul setelah kode Apps Script diperbarui ke versi 2 (lihat tab Rekap &amp; catatan).</div>'; return; }
- var g=kelompokPemilih(), cari=($('#ptCariPilih').value||'').trim().toLowerCase();
+ if(!ROSTER78.length && !ROSTER_MUAT) muatRoster().then(function(){ KENAL={}; if(PT.tab==='pemilih') ptPilihGambar(); if(PT.tab==='rekap') rkGambar(); });
+ var g=kelompokPemilih(), cari=($('#ptCariPilih').value||'').trim().toLowerCase(), sudah={};
+ g['1'].concat(g['2']).forEach(function(p){ if(p.kunci) sudah[p.kunci]=1; });
+ if(ek) ek.innerHTML='<div class="pt-rk-sub">Per kelas: sudah dan belum memilih <small>(ketuk kelas untuk melihat nama yang belum)</small></div>'+htmlKelas(ringkasKelas(sudah),'sudah memilih','Belum memilih')+
+  (ROSTER78.length?'':'<p class="sr-catatan">Daftar kelas 7 dan 8 sedang dimuat dari MuawanahQu&hellip;</p>');
  e.innerHTML=SERAGAM.map(function(d){
-  var L=g[String(d.no)].filter(function(p){ return !cari || (p.nama+' '+p.kelas).toLowerCase().indexOf(cari)>=0; }), isi='', kls=null;
-  L.forEach(function(p,i){
-   if(p.kelas!==kls){ if(kls!==null) isi+='</ol>'; kls=p.kelas; isi+='<div class="pt-pk-kelas">Kelas '+esc(kls||'-')+'</div><ol>'; }
-   isi+='<li><span>'+esc(p.nama)+'</span><small>'+(p.t? new Date(p.t).toLocaleString('id-ID',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'')+'</small></li>';
+  var L=g[String(d.no)].filter(function(p){ return !cari || (p.nama+' '+p.kelas+' '+(p.resmi||'')).toLowerCase().indexOf(cari)>=0; }), isi='', kls=null;
+  L.forEach(function(p){
+   if(p.kelas!==kls){ if(kls!==null) isi+='</ol>'; kls=p.kelas; isi+='<div class="pt-pk-kelas">'+esc(namaKelasLabel(kls))+'</div><ol>'; }
+   var beda=p.resmi && normNama(p.resmi)!==normNama(p.nama);
+   isi+='<li><span>'+esc(p.nama)+(beda?' <em class="resmi">('+esc(p.resmi)+')</em>':'')+'</span><small>'+(p.t? new Date(p.t).toLocaleString('id-ID',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'')+'</small></li>';
   });
   if(kls!==null) isi+='</ol>';
   return '<div class="pt-pk d'+d.no+'"><div class="pt-pk-kepala"><img src="'+d.belakang+'" alt=""><div><b>Desain '+d.no+' &middot; '+esc(d.n)+'</b><span>pemilih</span></div><strong>'+g[String(d.no)].length+'</strong></div>'+
    (isi||'<div class="kosong">'+(cari?'Tidak ada yang cocok.':'Belum ada pemilih.')+'</div>')+'</div>';
  }).join('');
 }
-/* ---------- rekap ---------- */
+
 function rkMenit(s){ var m=/^(\d{1,2}):(\d{2})$/.exec(s||''); return m? (+m[1])*60+(+m[2]) : null; }
 function rkRentang(){
  var t=$('#rkTgl').value||tglHariIni(), p=t.split('-'), dari=rkMenit($('#rkDari').value), sampai=rkMenit($('#rkSampai').value);
@@ -3367,6 +3471,7 @@ function rkAmbil(){
 }
 function rkOlah(){
  var r=PT.rk; if(!r) return null;
+ if(!ROSTER78.length && !ROSTER_MUAT) muatRoster().then(function(){ KENAL={}; if(PT.tab==='rekap') rkGambar(); });
  var R=rkRentang(), anon=$('#rkAnon').checked, namaId={};
  r.kunjungan.forEach(function(k){ if(k.nama) namaId[k.id]={nama:k.nama, kelas:k.kelas}; });
  var cocokArea=function(a){ return !R.area || (R.area==='@utama' ? a!=='Latihan' : a===R.area); };
@@ -3376,24 +3481,28 @@ function rkOlah(){
   if(!cocokArea(k.area) || k.masuk>R.b || k.keluar<R.a) return;
   var nm=k.nama||(namaId[k.id]&&namaId[k.id].nama)||'', kl=k.kelas||(namaId[k.id]&&namaId[k.id].kelas)||'';
   if(!nm && !anon) return;
+  var kn= nm ? kenali(nm,kl) : {kelas:'',resmi:null,kunci:null};
   var menit=Math.max(0,Math.round((Math.min(k.keluar,R.b)-Math.max(k.masuk,R.a))/60000));
-  var d={nama:nm, kelas:kl, area:k.area, masuk:k.masuk, keluar:k.keluar, menit:menit, id:k.id};
+  var d={nama:nm, kelas:kn.kelas||normKelas(kl), resmi:kn.resmi, area:k.area, masuk:k.masuk, keluar:k.keluar, menit:menit, id:k.id};
   detail.push(d);
-  var key= nm? 'n:'+nm.toLowerCase()+'|'+kl.toLowerCase() : 'i:'+k.id;
-  var o=orang[key]||(orang[key]={nama:nm, kelas:kl, area:[], masuk:k.masuk, keluar:k.keluar, menit:0, id:k.id, online:false});
+  var key= kn.kunci ? 'r:'+kn.kunci : (nm? 'n:'+nm.toLowerCase()+'|'+normKelas(kl) : 'i:'+k.id);
+  var o=orang[key]||(orang[key]={nama:nm, kelas:d.kelas, resmi:kn.resmi, kunci:kn.kunci, area:[], masuk:k.masuk, keluar:k.keluar, menit:0, id:k.id, online:false});
+  if(nm.length>o.nama.length) o.nama=nm;
   if(o.area.indexOf(k.area)<0) o.area.push(k.area);
   o.masuk=Math.min(o.masuk,k.masuk); o.keluar=Math.max(o.keluar,k.keluar); o.menit+=menit;
   if(online[k.id] || online['lat-'+nm.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,30)]) o.online=true;
  });
  var L=Object.keys(orang).map(function(k){ return orang[k]; });
- var pil={}; (r.suara||[]).forEach(function(s){ pil[(s.nama+'|'+s.kelas).toLowerCase()]=s; });
- L.forEach(function(o){ var s=pil[(o.nama+'|'+o.kelas).toLowerCase()]; o.pilihan=s?s.pilihan:''; });
- L.sort(function(a,b){ return (!a.nama)-(!b.nama) || (a.kelas||'').localeCompare(b.kelas||'','id',{numeric:true}) || a.nama.localeCompare(b.nama,'id') || a.masuk-b.masuk; });
+ var pil={}; (r.suara||[]).forEach(function(s){ var kn=kenali(s.nama,s.kelas); pil[kn.kunci?'r:'+kn.kunci:(s.nama+'|'+normKelas(s.kelas)).toLowerCase()]=s; });
+ L.forEach(function(o){ var s=pil[o.kunci?'r:'+o.kunci:(o.nama+'|'+o.kelas).toLowerCase()]; o.pilihan=s?s.pilihan:''; });
+ L.sort(function(a,b){ return urutKls(a.kelas,b.kelas) || (!a.nama)-(!b.nama) || (a.resmi||a.nama).localeCompare(b.resmi||b.nama,'id'); });
  detail.sort(function(a,b){ return a.masuk-b.masuk; });
  var suara=(r.suara||[]).filter(function(s){ return s.t>=R.a && s.t<=R.b; }).sort(function(a,b){ return a.t-b.t; });
- var perArea={}; detail.forEach(function(d){ var k=d.nama?'n:'+d.nama.toLowerCase()+'|'+d.kelas.toLowerCase():'i:'+d.id; (perArea[d.area]=perArea[d.area]||{})[k]=1; });
- return {R:R, orang:L, detail:detail, suara:suara, perArea:perArea};
+ var perArea={}; detail.forEach(function(d){ (perArea[d.area]=perArea[d.area]||{})[d.nama?d.nama.toLowerCase():d.id]=1; });
+ var hadirKunci={}; L.forEach(function(o){ if(o.kunci) hadirKunci[o.kunci]=1; });
+ return {R:R, orang:L, detail:detail, suara:suara, perArea:perArea, kelas:ringkasKelas(hadirKunci)};
 }
+
 function rkGambar(){
  var x=rkOlah(), e=$('#rkIsi'); if(!x||!e) return;
  var R=x.R, nArea=Object.keys(x.perArea).sort();
@@ -3401,17 +3510,25 @@ function rkGambar(){
  var h='<div class="pt-rk-ring"><div><b>'+x.orang.length+'</b>orang masuk</div>'+
   nArea.map(function(a){ return '<div><b>'+Object.keys(x.perArea[a]).length+'</b>'+esc(a)+'</div>'; }).join('')+
   '<div><b>'+x.suara.length+'</b>memilih seragam</div></div>';
- h+='<div class="pt-rk-sub">Daftar orang</div>';
- h+= x.orang.length ? '<div class="pt-tabel-wrap"><table class="pt-tabel"><thead><tr><th>#</th><th>Nama</th><th>Kelas</th><th>Area dibuka</th><th>Masuk</th><th>Keluar</th><th>Menit</th><th>Seragam</th></tr></thead><tbody>'+
-  x.orang.map(function(o,i){ return '<tr><td class="n">'+(i+1)+'</td><td>'+(o.nama?esc(o.nama):'<span class="anon">Tanpa nama · '+esc(o.id.slice(-5))+'</span>')+(o.online?' <span class="on">● online</span>':'')+'</td><td>'+esc(o.kelas||'-')+'</td><td>'+
+ h+='<div class="pt-rk-sub">Per kelas: sudah dan belum masuk <small>(ketuk kelas untuk melihat nama yang belum)</small></div>'+htmlKelas(x.kelas,'sudah masuk','Belum masuk')+
+  (ROSTER78.length?'':'<p class="sr-catatan">Daftar kelas 7 dan 8 sedang dimuat dari MuawanahQu&hellip;</p>');
+ if(!x.orang.length) h+='<p class="pt-info">Tidak ada yang masuk pada rentang dan area ini.</p>';
+ var grup={}; x.orang.forEach(function(o){ (grup[o.kelas||'']=grup[o.kelas||'']||[]).push(o); });
+ Object.keys(grup).sort(urutKls).forEach(function(k){
+  var L=grup[k];
+  h+='<div class="pt-rk-sub">'+esc(namaKelasLabel(k))+' <small>('+L.length+' orang)</small></div><div class="pt-tabel-wrap"><table class="pt-tabel"><thead><tr><th>#</th><th>Nama</th><th>Area dibuka</th><th>Masuk</th><th>Keluar</th><th>Menit</th><th>Seragam</th></tr></thead><tbody>'+
+  L.map(function(o,i){ var beda=o.resmi && normNama(o.resmi)!==normNama(o.nama);
+   return '<tr><td class="n">'+(i+1)+'</td><td>'+(o.nama?esc(o.nama)+(beda?' <em class="resmi">('+esc(o.resmi)+')</em>':''):'<span class="anon">Tanpa nama · '+esc(o.id.slice(-5))+'</span>')+(o.online?' <span class="on">● online</span>':'')+'</td><td>'+
    o.area.map(function(a){ return '<span class="ar'+(a==='Latihan'?' lat':'')+'">'+esc(a)+'</span>'; }).join('')+'</td><td>'+hhmm(o.masuk)+'</td><td>'+hhmm(o.keluar)+'</td><td>'+o.menit+'</td><td>'+(o.pilihan?'Desain '+o.pilihan:'-')+'</td></tr>'; }).join('')+
-  '</tbody></table></div>' : '<p class="pt-info">Tidak ada yang masuk pada rentang dan area ini.</p>';
+  '</tbody></table></div>';
+ });
  if(x.suara.length){
   h+='<div class="pt-rk-sub">Yang memilih seragam di rentang ini</div><div class="pt-tabel-wrap"><table class="pt-tabel"><thead><tr><th>#</th><th>Jam</th><th>Nama</th><th>Kelas</th><th>Pilihan</th></tr></thead><tbody>'+
-   x.suara.map(function(s,i){ return '<tr><td class="n">'+(i+1)+'</td><td>'+hhmm(s.t)+'</td><td>'+esc(s.nama)+'</td><td>'+esc(s.kelas)+'</td><td>Desain '+esc(s.pilihan)+'</td></tr>'; }).join('')+'</tbody></table></div>';
+   x.suara.map(function(s,i){ var kn=kenali(s.nama,s.kelas); return '<tr><td class="n">'+(i+1)+'</td><td>'+hhmm(s.t)+'</td><td>'+esc(s.nama)+'</td><td>'+esc(kn.kelas||s.kelas)+'</td><td>Desain '+esc(s.pilihan)+'</td></tr>'; }).join('')+'</tbody></table></div>';
  }
  e.innerHTML=h;
 }
+
 function rkCatatanGambar(){
  var c=(PT.rk&&PT.rk.catatan)||[], e=$('#rkCatatan'); if(!e) return;
  e.innerHTML= c.length ? '<p class="pt-rk-sub" style="font-size:15px">Catatan tersimpan hari itu ('+c.length+')</p>'+c.slice().reverse().map(function(n){
@@ -3434,16 +3551,19 @@ function rkSimpan(){
 var XLSX_URL='https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js';
 function muatXlsx(){ return new Promise(function(ok,gagal){ if(window.XLSX) return ok(window.XLSX); var s=document.createElement('script'); s.src=XLSX_URL; s.onload=function(){ window.XLSX?ok(window.XLSX):gagal(); }; s.onerror=gagal; document.head.appendChild(s); }); }
 function lembarPemilih(){
- var g=kelompokPemilih(), rows=[['DAFTAR PEMILIH SERAGAM BACKPACKER SANTRI 2027'],['Diunduh '+new Date().toLocaleString('id-ID')],[]];
+ var g=kelompokPemilih(), rows=[['DAFTAR PEMILIH SERAGAM BACKPACKER SANTRI 2027'],['Diunduh '+new Date().toLocaleString('id-ID')],[]], sudah={};
  SERAGAM.forEach(function(d){
   var L=g[String(d.no)];
-  rows.push(['DESAIN '+d.no+' · '+d.n.toUpperCase()+' ('+L.length+' orang)']); rows.push(['No','Nama','Kelas','Waktu memilih']);
-  L.forEach(function(p,i){ rows.push([i+1,p.nama,p.kelas,p.t?new Date(p.t).toLocaleString('id-ID'):'']); });
+  rows.push(['DESAIN '+d.no+' · '+d.n.toUpperCase()+' ('+L.length+' orang)']); rows.push(['No','Nama','Kelas','Nama di daftar kelas','Waktu memilih']);
+  L.forEach(function(p,i){ if(p.kunci) sudah[p.kunci]=1; rows.push([i+1,p.nama,p.kelas,p.resmi||'',p.t?new Date(p.t).toLocaleString('id-ID'):'']); });
   rows.push([]);
  });
- rows.push(['Total pemilih', g['1'].length+g['2'].length]);
+ rows.push(['Total pemilih', g['1'].length+g['2'].length]); rows.push([]);
+ rows.push(['BELUM MEMILIH (menurut daftar kelas)']); rows.push(['Kelas','Sudah','Jumlah santri','Nama yang belum memilih']);
+ ringkasKelas(sudah).baris.forEach(function(b){ rows.push([namaKelasLabel(b.k),b.sudah,b.total,b.belum.join(', ')]); });
  return rows;
 }
+
 function rkUnduh(jenis){
  var x= jenis==='rekap' ? rkOlah() : null;
  if(jenis==='rekap' && !x){ toast('Rekap belum termuat'); return; }
@@ -3457,16 +3577,17 @@ function rkUnduh(jenis){
    var rows=[['REKAP KUNJUNGAN WEBSITE PANDUAN RAPOR SANTRI'],['Tanggal',tglT],['Jam',R.dari.replace(':','.')+' – '+R.sampai.replace(':','.')],['Area',ar],['Jumlah orang',x.orang.length],['Memilih seragam',x.suara.length],[]];
    if(draf) rows.push(['Catatan',draf]);
    catatan.forEach(function(n){ rows.push(['Catatan '+(n.dari||'').replace(':','.')+'–'+(n.sampai||'').replace(':','.')+' ('+n.area+')', n.teks]); });
-   rows.push([]); rows.push(['No','Nama','Kelas','Area dibuka','Masuk','Keluar','Menit','Pilihan seragam']);
-   x.orang.forEach(function(o,i){ rows.push([i+1,o.nama||('Tanpa nama · '+o.id.slice(-5)),o.kelas,o.area.join(', '),hhmm(o.masuk),hhmm(o.keluar),o.menit,o.pilihan?'Desain '+o.pilihan:'']); });
-   tambah('Rekap',rows,[6,30,10,34,9,9,8,16]);
+   rows.push([]); rows.push(['No','Kelas','Nama','Nama di daftar kelas','Area dibuka','Masuk','Keluar','Menit','Pilihan seragam']);
+   x.orang.forEach(function(o,i){ rows.push([i+1,o.kelas,o.nama||('Tanpa nama · '+o.id.slice(-5)),o.resmi||'',o.area.join(', '),hhmm(o.masuk),hhmm(o.keluar),o.menit,o.pilihan?'Desain '+o.pilihan:'']); });
+   tambah('Rekap',rows,[6,10,30,28,34,9,9,8,16]);
+   tambah('Per kelas',[['Kelas','Sudah masuk','Jumlah santri','Nama yang belum masuk']].concat(x.kelas.baris.map(function(b){ return [namaKelasLabel(b.k),b.sudah,b.total,b.belum.join(', ')]; })),[22,12,14,90]);
    tambah('Detail per area',[['Nama','Kelas','Area','Masuk','Keluar','Menit','Perangkat']].concat(x.detail.map(function(d){ return [d.nama||'Tanpa nama',d.kelas,d.area,hhmm(d.masuk),hhmm(d.keluar),d.menit,d.id]; })),[30,10,18,9,9,8,22]);
    if(x.suara.length) tambah('Memilih di rentang ini',[['Jam','Nama','Kelas','Pilihan']].concat(x.suara.map(function(s){ return [hhmm(s.t),s.nama,s.kelas,'Desain '+s.pilihan]; })),[9,30,10,12]);
-   if(PT.data&&PT.data.pemilih) tambah('Semua pemilih seragam',lembarPemilih(),[6,30,10,24]);
+   if(PT.data&&PT.data.pemilih) tambah('Semua pemilih seragam',lembarPemilih(),[16,30,10,28,90]);
    nama='Rekap-Website_'+R.tgl+'_'+R.dari.replace(':','.')+'-'+R.sampai.replace(':','.')+(R.area?'_'+ar.replace(/[^\w]+/g,'-').replace(/-+$/,''):'')+'.xlsx';
   } else {
    if(!(PT.data&&PT.data.pemilih)){ toast('Daftar pemilih belum tersedia'); return; }
-   tambah('Pemilih seragam',lembarPemilih(),[6,30,10,24]);
+   tambah('Pemilih seragam',lembarPemilih(),[16,30,10,28,90]);
    nama='Pemilih-Seragam-Backpacker_'+tglHariIni()+'.xlsx';
   }
   X.writeFile(wb,nama); toast('File Excel terunduh');
@@ -3539,7 +3660,7 @@ window.KQ_SIBUK=function(){ var a=$('#ajak'); if(window.KQ_LAPTOP_BUKA&&window.K
  },700);
 }catch(e){} })();
 /* ===== Pembaruan otomatis tanpa kehilangan isian ===== */
-var BUILD_SITUS='20261210-200945';
+var BUILD_SITUS='20261210-201542';
 window.KQ_BUILD=function(){ return BUILD_SITUS; };
 (function(){
  var URLV=(/\/latihan\//.test(location.pathname)?'../':'')+'versi.json', baru=null, gerak=Date.now(), jalan=false;
