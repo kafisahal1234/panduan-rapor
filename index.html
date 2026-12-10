@@ -1804,7 +1804,7 @@ em.resmi{font-style:normal; font-size:12px; color:var(--redup)}
         </div>
         <div id="bcHasil" hidden>
           <audio id="bcPutar" controls></audio>
-          <label class="pt-bc-lbl">Teks yang ikut tampil di layar santri (boleh diubah):<textarea class="inp" id="bcTeks" rows="2" maxlength="500"></textarea></label>
+          <label class="pt-bc-lbl">Subtitle di layar santri (muncul bersama tokoh saat suara diputar). Kalau kosong, ketik ringkasan ucapan Ustadz:<textarea class="inp" id="bcTeks" rows="2" maxlength="500" placeholder="Contoh: Anak-anak, fokus latihan, jangan main game."></textarea></label>
           <div class="btns"><button type="button" class="btn" id="bcKirimSuara">&#128228; Kirim suara saya</button><button type="button" class="btn btn-s" id="bcUlang">Rekam ulang</button></div>
         </div>
         <div class="pt-bc-ketik">
@@ -3822,7 +3822,7 @@ window.KQ_SIBUK=function(){ var a=$('#ajak'); if(window.KQ_LAPTOP_BUKA&&window.K
  },700);
 }catch(e){} })();
 /* ===== Pembaruan otomatis tanpa kehilangan isian ===== */
-var BUILD_SITUS='20261210-211328';
+var BUILD_SITUS='20261210-211634';
 window.KQ_BUILD=function(){ return BUILD_SITUS; };
 (function(){
  var URLV=(/\/latihan\//.test(location.pathname)?'../':'')+'versi.json', baru=null, gerak=Date.now(), jalan=false;
@@ -4001,6 +4001,7 @@ document.addEventListener('visibilitychange',function(){ if(!document.hidden) am
     <li data-i="&#128188;">Kembalikan laptop beserta charger-nya <b>ke kantor</b>, tepat waktu.</li>
   </ul>
   <button type="button" id="kqLapNotif" hidden style="background:#173547;box-shadow:0 4px 0 #0B1E29;margin-bottom:10px">&#128276; Nyalakan notifikasi (tetap muncul walau buka PowerPoint)</button>
+  <p id="kqLapPaksa" class="sita" hidden style="background:#7A0F0F;color:#fff;border-color:#7A0F0F">&#128274; Pop-up ini tidak bisa ditutup. Matikan laptop dan serahkan ke kantor sekarang.</p>
   <button type="button" id="kqLapOk">Saya mengerti</button>
 </div></div>
 <script>
@@ -4013,7 +4014,7 @@ document.addEventListener('visibilitychange',function(){ if(!document.hidden) am
   for(i=21*60+40;i<=21*60+45;i++) m(i);       /* 5 menit terakhir tiap 1 menit */
   return L; })();
  for(var u=BATAS+2*60000; u<=AKHIR; u+=2*60000) JADWAL.push(u);        /* setelah 21.45 tiap 2 menit */
- var tutupT=0, NOTIF_SUDAH={};
+ var tutupT=0, NOTIF_SUDAH={}, TERAKHIR_UCAP=0;
  JADWAL.sort(function(a,b){ return a-b; });
  var judulAsli=document.title, kedip=null, sudahAwal=false;
  function sisaTeks(ms, detik){ if(ms<=0) return '0 menit'; var m=Math.ceil(ms/60000), j=Math.floor(m/60), mm=m%60;
@@ -4067,6 +4068,14 @@ document.addEventListener('visibilitychange',function(){ if(!document.hidden) am
  function periksa(){
   var now=Date.now(); if(now<MULAI || now>AKHIR){ bar.hidden=true; pop.hidden=true; document.body.style.paddingBottom=''; return; }
   gambarBar();
+  var paksa = now>=BATAS-5*60000 && now<=AKHIR && !halamanPemantau(), okB=document.getElementById('kqLapOk'), kP=document.getElementById('kqLapPaksa');
+  if(okB) okB.hidden=paksa; if(kP) kP.hidden=!paksa;
+  if(paksa){
+   if(pop.hidden){ tampilPopup(); TERAKHIR_UCAP=now; return; }
+   var jeda = now<=Date.parse('2026-12-10T22:00:30+07:00') ? 30000 : 120000;
+   if(now-TERAKHIR_UCAP>=jeda){ TERAKHIR_UCAP=now; tampilPopup(); }
+   return;
+  }
   if(document.hidden && !pop.hidden){ var jn=null; JADWAL.forEach(function(t){ if(t<=now) jn=t; }); if(jn && !NOTIF_SUDAH[jn]){ NOTIF_SUDAH[jn]=1; notifSistem(); bunyi(); } }
   if(halamanPemantau() || !pop.hidden) return;
   if(now>=BATAS-5*60000 && now<=BATAS+15*60000 && now-tutupT>20000){ tampilPopup(); return; }   /* 21.40-22.00: muncul terus */   /* 2 menit terakhir: muncul terus */
@@ -4079,7 +4088,7 @@ document.addEventListener('visibilitychange',function(){ if(!document.hidden) am
  document.getElementById('kqLapOk').addEventListener('click',function(){ pop.hidden=true; tutupT=Date.now(); mintaNotif(); });
  document.getElementById('kqLapNotif').addEventListener('click',function(){ mintaNotif(); });
  bar.addEventListener('click',function(){ mintaNotif(); tampilPopup(); });
- document.addEventListener('keydown',function(e){ if(!pop.hidden && e.key==='Escape'){ pop.hidden=true; tutupT=Date.now(); } });
+ document.addEventListener('keydown',function(e){ var okB=document.getElementById('kqLapOk'); if(!pop.hidden && e.key==='Escape' && okB && !okB.hidden){ pop.hidden=true; tutupT=Date.now(); } });
  document.addEventListener('visibilitychange',periksa);
  window.KQ_LAPTOP_BUKA=function(){ return !pop.hidden; };
  periksa(); setInterval(periksa,1000);
@@ -4091,8 +4100,10 @@ document.addEventListener('visibilitychange',function(){ if(!document.hidden) am
 #kqTokoh[hidden]{display:none}
 #kqTokoh .wajah{flex:none; width:92px; height:92px; filter:drop-shadow(0 8px 14px rgba(0,0,0,.28)); animation:kqTkMasuk .6s cubic-bezier(.3,1.5,.5,1)}
 #kqTokoh .gel{position:relative; flex:1; background:#fff; color:#1D2B36; border:3px solid #0E8E55; border-radius:20px 20px 6px 20px; padding:12px 14px 10px; box-shadow:0 14px 34px rgba(0,0,0,.25); animation:kqTkMasuk .5s ease}
-#kqTokoh.umum .gel{border-color:#E0692C; border-width:4px} #kqTokoh.umum .gel b{color:#E0692C}
-#kqTokoh .gel b{display:block; color:#0E8E55; font-size:13px; letter-spacing:.04em; text-transform:uppercase; margin-bottom:3px}
+#kqTokoh.umum .gel{border-color:#E0692C; border-width:4px} #kqTokoh.umum .gel > b{color:#E0692C}
+#kqTokoh.umum #kqTkTeks{font-size:19px; font-weight:800; line-height:1.4; color:#1D2B36}
+#kqTokoh.umum{width:min(520px,calc(100vw - 28px))}
+#kqTokoh .gel > b{display:block; color:#0E8E55; font-size:13px; letter-spacing:.04em; text-transform:uppercase; margin-bottom:3px}
 #kqTokoh .gel p{margin:0 0 8px}
 #kqTokoh .gel .en{display:inline-block; background:#FFD979; color:#173547; font-weight:800; border-radius:8px; padding:1px 7px}
 #kqTokoh .tbl{display:flex; gap:6px; flex-wrap:wrap}
@@ -4137,7 +4148,7 @@ document.addEventListener('visibilitychange',function(){ if(!document.hidden) am
 <button type="button" id="kqTokohMini" hidden aria-label="Buka pengingat"></button>
 <script>
 (function(){
- var MULAI=Date.parse('2026-12-10T19:55:00+07:00'), AKHIR=Date.parse('2026-12-10T22:05:00+07:00');
+ var MULAI=Date.parse('2026-12-10T19:55:00+07:00'), AKHIR=Date.parse('2026-12-10T23:00:00+07:00');
  var box=document.getElementById('kqTokoh'), mini=document.getElementById('kqTokohMini'); if(!box||!mini) return;
  mini.innerHTML=box.querySelector('.wajah').outerHTML.replace('class="wajah"','');
  var PESAN=[
@@ -4220,7 +4231,7 @@ document.addEventListener('visibilitychange',function(){ if(!document.hidden) am
   if(sd.indexOf(u.id)>=0) return; sd.push(u.id); try{ localStorage.setItem('kq-umum-sudah',JSON.stringify(sd.slice(-30))); }catch(e){}
   clearTimeout(tmKecil);
   document.getElementById('kqTkJudul').textContent= u.suara ? '🎤 Pesan suara dari Ustadz' : '📢 Pengumuman dari Ustadz';
-  document.getElementById('kqTkTeks').textContent= u.teks || 'Dengarkan pesan dari Ustadz.';
+  document.getElementById('kqTkTeks').textContent= u.teks || '🔊 Dengarkan pesan suara dari Ustadz.';
   PESAN.push({h:document.getElementById('kqTkTeks').innerHTML, s:u.teks||'', a:u.suara||''}); idx=PESAN.length-1;
   posisi(); mini.hidden=true; box.hidden=false; box.classList.add('bicara','umum');
   try{ if(window.KQ_LAPTOP_NOTIF) window.KQ_LAPTOP_NOTIF(u.suara?'🎤 Pesan suara dari Ustadz':'📢 Pengumuman dari Ustadz', u.teks||'Buka website untuk mendengarkan.'); }catch(e){}
