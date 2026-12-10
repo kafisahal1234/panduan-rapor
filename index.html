@@ -1001,6 +1001,32 @@ details[open] div{animation:bukaTurun .35s cubic-bezier(.22,1.1,.36,1)}
 .pt-ct p{margin:0 0 6px; white-space:pre-wrap; font-size:14.5px}
 .pt-ct button{border:0; background:none; padding:0 10px 0 0; color:var(--oranye); font:inherit; font-size:13px; font-weight:800; text-decoration:underline; cursor:pointer}
 
+
+/* ==== Nilai rapor dari MuawanahQu (hanya membaca ringkasan) ==== */
+.mqr{border-color:var(--hijau)!important;background:linear-gradient(180deg,var(--hijau-soft),var(--surface) 70%)!important}
+.mqr h3{margin:0 0 4px;font-family:var(--ff-j);font-size:20px;color:var(--hijau)}
+.mqr .duo{margin-top:10px}
+.mqr select{appearance:auto}
+.mqr-ket{font-size:13px;color:var(--redup);margin:8px 0 0}
+.mqx{border:2px solid var(--hijau);border-radius:18px;background:var(--surface);padding:14px 15px;margin:0 0 16px}
+.mqx-h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.mqx-h b{font-family:var(--ff-j);font-size:17px;color:var(--hijau)}
+.mqx-h small{font-size:12.5px;color:var(--redup)}
+.mqx-g{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.mqx-n{border:2px solid var(--garis);border-radius:14px;padding:9px 11px}
+.mqx-n span{display:block;font-size:12.5px;color:var(--redup);font-weight:600}
+.mqx-n em{font-style:normal;font-family:var(--ff-j);font-size:25px;font-weight:700;line-height:1.15}
+.mqx-n i{font-style:normal;font-size:12.5px;font-weight:700;margin-left:6px;color:var(--hijau)}
+.mqx-n.lemah{border-color:var(--merah)} .mqx-n.lemah i{color:var(--merah)}
+.mqx-n.kosong em{color:var(--redup);font-size:16px}
+.mqx-l{list-style:none;margin:6px 0 0;padding:0;font-size:14px}
+.mqx-l li{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px dashed var(--garis)}
+.mqx-l li:last-child{border:0}
+.mqx-l b{min-width:26px;text-align:center;border-radius:8px;padding:0 6px;color:#fff;background:var(--hijau)}
+.mqx-l b.C{background:#C99A1E} .mqx-l b.D{background:var(--merah)} .mqx-l b.k{background:var(--garis-2);color:var(--redup)}
+.mqx-t{font-size:13.5px;font-weight:700;margin:12px 0 2px}
+.mqx-kosong{font-size:14px;color:var(--redup)}
+.mqx .btns{margin-top:10px}
 </style>
 </head>
 <body>
@@ -1210,6 +1236,16 @@ details[open] div{animation:bukaTurun .35s cubic-bezier(.22,1.1,.36,1)}
     <span class="kick">Misi 1 &middot; Slide 1 &middot; 30 detik</span>
     <h1>Sampul dan identitas</h1>
     <div class="tugas"><b>Yang muncul di slide ini</b><ul><li>Judul buatanmu, nama, kelas, dan fotomu.</li></ul></div>
+    <div class="kartu mqr" id="mqr">
+      <h3>&#128202; Nilai rapormu dari MuawanahQu</h3>
+      <span class="hint">Pilih kelas dan namamu. Nilai, hafalan, dan mutaba'ahmu muncul di misi berikutnya, selalu yang terbaru.</span>
+      <div class="duo">
+        <div class="field" style="margin:0"><label for="mqrKelas">Kelas</label><select class="inp" id="mqrKelas"><option value="">Memuat&hellip;</option></select></div>
+        <div class="field" style="margin:0"><label for="mqrNama">Nama panggilan</label><select class="inp" id="mqrNama" disabled><option value="">Pilih kelas dulu</option></select></div>
+      </div>
+      <p class="mqr-ket" id="mqrKet"></p>
+    </div>
+    
     <div class="kartu">
       <div class="duo">
         <div class="field"><label for="f-nama">Nama lengkapmu</label><input class="inp" id="f-nama" data-s="nama" placeholder="Ahmad Fauzan Hakim"></div>
@@ -1241,6 +1277,7 @@ details[open] div{animation:bukaTurun .35s cubic-bezier(.22,1.1,.36,1)}
     <span class="kick">Misi 2 &middot; Slide 2 &middot; 1 menit</span>
     <h1>Ringkasan rapor</h1>
     <div class="tugas"><b>Yang muncul di slide ini</b><ul><li>Nilai empat mata pelajaran dan satu hal yang mau kamu perbaiki.</li></ul></div>
+    <div class="mqx" data-mqx="nilai" hidden></div>
     <div class="tip"><b>Nilainya belum keluar?</b> Kosongkan saja semuanya. Nanti slide-nya tetap jadi, tinggal kamu isi angkanya sendiri.</div>
     <div class="kartu">
       <div class="duo">
@@ -1264,6 +1301,7 @@ details[open] div{animation:bukaTurun .35s cubic-bezier(.22,1.1,.36,1)}
     <span class="kick">Misi 3 &middot; Slide 3 &middot; 1,5 menit</span>
     <h1>Perjalanan bersama Al-Qur'an</h1>
     <div class="tugas"><b>Yang muncul di slide ini</b><ul><li>Hafalanmu bertambah berapa, dan apa yang paling berat.</li></ul></div>
+    <div class="mqx" data-mqx="hafalan" hidden></div>
     <div class="kartu">
       <div class="duo">
         <div class="field"><label for="h-awal">Hafalan awal semester</label><input class="inp" id="h-awal" data-s="hafAwal" placeholder="2 juz"></div>
@@ -1284,6 +1322,7 @@ details[open] div{animation:bukaTurun .35s cubic-bezier(.22,1.1,.36,1)}
     <span class="kick">Misi 4 &middot; Slide 4 &middot; 1 menit</span>
     <h1>Perkembangan ibadah</h1>
     <div class="tugas"><b>Yang muncul di slide ini</b><ul><li>Satu kebiasaan yang membaik, satu yang masih bolong.</li></ul></div>
+    <div class="mqx" data-mqx="ibadah" hidden></div>
     <div class="kartu">
       <div class="field"><label for="i-baik">Kebiasaan ibadah yang paling berkembang</label><span class="hint">Salat berjamaah, tilawah, zikir, atau mutabaah harian.</span>
         <textarea class="inp" id="i-baik" data-s="ibadahBaik" placeholder="Sekarang aku udah di masjid sebelum iqamah"></textarea></div>
@@ -3430,6 +3469,85 @@ var H=new Date(2026,11,12,8,0,0),ms=H-new Date();
 if(ms<-43200000){el.style.display="none";return;}
 var d=Math.max(0,Math.ceil(ms/86400000));
 el.querySelector("b").textContent=d;el.querySelector("i").textContent=(d===0?"hari ini \u00b7 bagi rapor!":(d===1?"hari lagi \u00b7 bagi rapor":"hari lagi \u00b7 bagi rapor"));})();
+</script>
+<script>
+/* Nilai rapor dari MuawanahQu: website ini HANYA MEMBACA ringkasan (mk_raporPublik) yang disusun aplikasi pondok. Tanpa data di repo. */
+(function(){
+"use strict";
+var URL='https://firestore.googleapis.com/v1/projects/muawanahku-15687/databases/(default)/documents/mk_raporPublik?pageSize=400&key=AIzaSyAlbrPGcntByPXrXrT9IYZNs58R3p61bZ8';
+var KEY='kq-mqr', L=[], pilih='';
+try{pilih=localStorage.getItem(KEY)||'';}catch(e){}
+function $(q){return document.querySelector(q);} function $$(q){return [].slice.call(document.querySelectorAll(q));}
+function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function urutKelas(a,b){return String(a).localeCompare(String(b),'id',{numeric:true});}
+function ambil(){
+  return fetch(URL,{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).then(function(j){
+    L=(j.documents||[]).map(function(x){var f=x.fields||{},d={};try{d=JSON.parse((f.d||{}).stringValue||'{}');}catch(e){}d.id=x.name.split('/').pop();d.k=(f.k||{}).stringValue||d.k;return d;})
+      .sort(function(a,b){return urutKelas(a.k,b.k)||String(a.p).localeCompare(String(b.p),'id');});
+    isiKelas(); gambar();
+  }).catch(function(){var k=$('#mqrKet'); if(k) k.textContent='Nilai belum bisa dimuat. Periksa internet, lalu buka lagi halaman ini.'; var s=$('#mqrKelas'); if(s) s.innerHTML='<option value="">Belum termuat</option>';});
+}
+function saya(){for(var i=0;i<L.length;i++) if(L[i].id===pilih) return L[i]; return null;}
+function isiKelas(){
+  var sk=$('#mqrKelas'), sn=$('#mqrNama'); if(!sk) return;
+  var ks=[]; L.forEach(function(x){if(ks.indexOf(x.k)<0) ks.push(x.k);});
+  var me=saya(), kSel=me?me.k:(sk.value||'');
+  sk.innerHTML='<option value="">Pilih kelas</option>'+ks.map(function(k){return '<option'+(k===kSel?' selected':'')+' value="'+esc(k)+'">Kelas '+esc(k)+'</option>';}).join('');
+  isiNama(kSel);
+}
+function isiNama(k){
+  var sn=$('#mqrNama'); if(!sn) return;
+  if(!k){sn.disabled=true; sn.innerHTML='<option value="">Pilih kelas dulu</option>'; return;}
+  sn.disabled=false;
+  sn.innerHTML='<option value="">Pilih namamu</option>'+L.filter(function(x){return x.k===k;}).map(function(x){return '<option'+(x.id===pilih?' selected':'')+' value="'+x.id+'">'+esc(x.p)+'</option>';}).join('');
+}
+function angka(v){return v==null||v===''?null:Number(v);}
+function nilaiKotak(nama,v,huruf,lemah){
+  return '<div class="mqx-n'+(v==null?' kosong':'')+(lemah?' lemah':'')+'"><span>'+esc(nama)+'</span><em>'+(v==null?'Belum ada':v)+'</em>'+(huruf?'<i>'+esc(huruf)+'</i>':'')+'</div>';
+}
+function daftar(a){return '<ul class="mqx-l">'+a.map(function(x){var h=x[1]||'';return '<li><span>'+esc(x[0])+'</span><b class="'+(h?h:'k')+'">'+(h||'&ndash;')+'</b></li>';}).join('')+'</ul>';}
+function kepala(d,judul){return '<div class="mqx-h"><b>'+judul+'</b><small>'+esc(d.p)+' &middot; Kelas '+esc(d.k)+'</small></div>';}
+function gambar(){
+  var d=saya(), ket=$('#mqrKet');
+  if(ket) ket.textContent=d?('Tersambung: '+d.p+', kelas '+d.k+'. Lihat nilaimu di Misi 2, 3, dan 4.'):(L.length?'':'');
+  $$('[data-mqx]').forEach(function(el){
+    if(!d){el.hidden=true; el.innerHTML=''; return;}
+    el.hidden=false; var j=el.dataset.mqx, m=d.m||[], ada=m.filter(function(x){return x[1]!=null;});
+    if(j==='nilai'){
+      var min=ada.length?Math.min.apply(null,ada.map(function(x){return x[1];})):null;
+      el.innerHTML=kepala(d,'Nilai rapormu')+(ada.length?'':'<p class="mqx-kosong">Nilai akhir belum keluar. Nanti muncul sendiri di sini.</p>')
+        +'<div class="mqx-g">'+m.map(function(x){return nilaiKotak(x[0],x[1],x[2],ada.length>1&&x[1]===min);}).join('')+'</div>'
+        +'<div class="mqx-g" style="margin-top:8px">'+nilaiKotak('Rata-rata',d.r,'')+nilaiKotak('Kehadiran kelas',d.hk==null?null:d.hk+'%','')+'</div>'
+        +'<div class="btns"><button type="button" class="btn btn-s" data-mqx-isi="nilai">Salin angka ke isian</button></div>';
+    } else if(j==='hafalan'){
+      var t=d.t||{};
+      el.innerHTML=kepala(d,'Hafalanmu')+'<div class="mqx-g">'+nilaiKotak('Awal semester',t.awal,'')+nilaiKotak('Sekarang',t.kini,'')
+        +nilaiKotak('Hafalan baru semester ini',t.baru,'')+nilaiKotak('Target semester',(t.target||2)+' juz',(t.pct!=null?t.pct+'% tercapai':''))
+        +nilaiKotak('Nilai ujian tahfidz',t.nilai,'')+nilaiKotak('Kehadiran halaqah',d.hh==null?null:d.hh+'%','')+'</div>'
+        +(t.tasmi?'<p class="mqx-t">Tasmi\' yang sudah lulus: Juz '+esc(t.tasmi)+'</p>':'')
+        +'<div class="btns"><button type="button" class="btn btn-s" data-mqx-isi="hafalan">Salin angka ke isian</button></div>';
+    } else {
+      el.innerHTML=kepala(d,'Mutaba\'ah ibadah &amp; adab')+'<p class="mqx-kosong" style="margin:0">A Istimewa &middot; B Baik &middot; C Cukup &middot; D Perlu bimbingan</p>'
+        +'<p class="mqx-t">Ibadah</p>'+daftar(d.ib||[])+'<p class="mqx-t">Adab</p>'+daftar(d.ad||[]);
+    }
+  });
+}
+function isi(key,val){ if(val==null||val==='') return; var el=document.querySelector('[data-s="'+key+'"]'); if(!el) return; el.value=String(val); el.dispatchEvent(new Event('input',{bubbles:true})); }
+document.addEventListener('change',function(e){
+  if(e.target.id==='mqrKelas'){ pilih=''; try{localStorage.removeItem(KEY);}catch(er){} isiNama(e.target.value); gambar(); }
+  else if(e.target.id==='mqrNama'){ pilih=e.target.value; try{ if(pilih) localStorage.setItem(KEY,pilih); else localStorage.removeItem(KEY);}catch(er){}
+    var d=saya(); if(d){ var n=$('[data-s="kelas"]'); if(n&&!n.value) isi('kelas',d.k); if(d.sem){var sm=$('[data-s="semester"]'); if(sm&&!sm.value) isi('semester',d.sem);} } gambar(); }
+});
+document.addEventListener('click',function(e){
+  var b=e.target.closest('[data-mqx-isi]'); if(!b) return; var d=saya(); if(!d) return;
+  if(b.dataset.mqxIsi==='nilai'){ var m={}; (d.m||[]).forEach(function(x){m[x[0]]=x[1];});
+    isi('nFiqih',m['Fiqih']); isi('nIT',m['IT']); isi('nIng',m['Bahasa Inggris']); isi('nKar',m['Pendidikan Karakter']); isi('rata',d.r); if(d.hk!=null) isi('hadir','Kehadiran kelas '+d.hk+'%'); }
+  else { var t=d.t||{}; isi('hafAwal',t.awal); isi('hafAkhir',t.kini); isi('hafTarget','Target '+(t.target||2)+' juz, tercapai '+(t.baru||'0 hal')); }
+  b.textContent='Tersalin ✓';
+});
+ambil();
+document.addEventListener('visibilitychange',function(){ if(!document.hidden) ambil(); });
+})();
 </script>
 </body>
 </html>
