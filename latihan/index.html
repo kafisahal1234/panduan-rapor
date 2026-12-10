@@ -2335,7 +2335,7 @@ var TEKSGURU={
  ok:["Sedikit lagi.","Coba sekali lagi tanpa lihat layar. Kalau sudah bisa, tandai lancar. Kalau belum, ulang saja \u2014 tidak ada yang buru-buru."],
  beres:["Slide ini beres.","Empat misi selesai, rapi. Lanjut slide berikutnya, atau ulang lagi kalau mau lebih halus."]};
 /* ---- pantauan musyrif: kirim kabar ke Google Sheet ---- */
-var PANTAU_URL_TETAP="";            /* diisi Claude setelah Ustaz kirim link Apps Script */
+var PANTAU_URL_TETAP="https://script.google.com/macros/s/AKfycbxkY614JrHNx7wdUpx7o64Dvn9LnEucaVkpUlMQBeO5JFT0H8OPglMRn8peYLAEzynfnQ/exec";            /* diisi Claude setelah Ustaz kirim link Apps Script */
 var PANTAU_KODE="muawanah";
 function pantauURL(){return lsGet("pantau-url")||PANTAU_URL_TETAP||"";}
 function jumlahIsi(){var n=0;KEYS.forEach(function(k){if((S.isi[k]||"").trim())n++;});return n;}
