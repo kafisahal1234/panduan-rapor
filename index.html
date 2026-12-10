@@ -3660,7 +3660,7 @@ window.KQ_SIBUK=function(){ var a=$('#ajak'); if(window.KQ_LAPTOP_BUKA&&window.K
  },700);
 }catch(e){} })();
 /* ===== Pembaruan otomatis tanpa kehilangan isian ===== */
-var BUILD_SITUS='20261210-202218';
+var BUILD_SITUS='20261210-203222';
 window.KQ_BUILD=function(){ return BUILD_SITUS; };
 (function(){
  var URLV=(/\/latihan\//.test(location.pathname)?'../':'')+'versi.json', baru=null, gerak=Date.now(), jalan=false;
@@ -3838,6 +3838,7 @@ document.addEventListener('visibilitychange',function(){ if(!document.hidden) am
     <li data-i="&#128683;">Tutup semua aplikasi dan tab, lalu <b>matikan laptop</b> (Shut down).</li>
     <li data-i="&#128188;">Kembalikan laptop beserta charger-nya <b>ke kantor</b>, tepat waktu.</li>
   </ul>
+  <button type="button" id="kqLapNotif" hidden style="background:#173547;box-shadow:0 4px 0 #0B1E29;margin-bottom:10px">&#128276; Nyalakan notifikasi (tetap muncul walau buka PowerPoint)</button>
   <button type="button" id="kqLapOk">Saya mengerti</button>
 </div></div>
 <script>
@@ -3850,20 +3851,34 @@ document.addEventListener('visibilitychange',function(){ if(!document.hidden) am
   for(i=21*60+40;i<=21*60+45;i++) m(i);       /* 5 menit terakhir tiap 1 menit */
   return L; })();
  for(var u=BATAS+2*60000; u<=AKHIR; u+=2*60000) JADWAL.push(u);        /* setelah 21.45 tiap 2 menit */
- var tutupT=0;
+ var tutupT=0, NOTIF_SUDAH={};
  JADWAL.sort(function(a,b){ return a-b; });
  var judulAsli=document.title, kedip=null, sudahAwal=false;
  function sisaTeks(ms, detik){ if(ms<=0) return '0 menit'; var m=Math.ceil(ms/60000), j=Math.floor(m/60), mm=m%60;
   if(detik && ms<10*60000){ var s=Math.floor(ms/1000); return Math.floor(s/60)+':'+('0'+s%60).slice(-2); }
-  return (j? j+' jam ':'')+(mm||!j? mm+' menit':''); }
+  return ((j? j+' jam ':'')+(mm||!j? mm+' menit':'')).trim(); }
  function tingkat(ms){ return ms<=0?'habis':(ms<=30*60000?'gawat':''); }
  function bacaSudah(){ try{ return JSON.parse(localStorage.getItem('kq-lap-sudah')||'[]'); }catch(e){ return []; } }
  function catatSudah(k){ try{ var a=bacaSudah(); if(a.indexOf(k)<0) a.push(k); localStorage.setItem('kq-lap-sudah',JSON.stringify(a.slice(-60))); localStorage.setItem('kq-lap-akhir',String(Date.now())); }catch(e){} }
  function bunyi(){ try{ var C=window.AudioContext||window.webkitAudioContext; if(!C) return; var c=new C(); [0,0.28,0.56].forEach(function(d,i){ var o=c.createOscillator(), g=c.createGain(); o.frequency.value=i===2?1046:880; o.connect(g); g.connect(c.destination);
    g.gain.setValueAtTime(0.0001,c.currentTime+d); g.gain.exponentialRampToValueAtTime(0.25,c.currentTime+d+0.02); g.gain.exponentialRampToValueAtTime(0.0001,c.currentTime+d+0.24); o.start(c.currentTime+d); o.stop(c.currentTime+d+0.26); }); }catch(e){} }
  function halamanPemantau(){ return /#pantau/.test(location.hash); }
+ function bolehNotif(){ return ('Notification' in window); }
+ function mintaNotif(){ try{ if(bolehNotif() && Notification.permission==='default') Notification.requestPermission().then(function(){ aturTombolNotif(); }); }catch(e){} }
+ function aturTombolNotif(){ var b=document.getElementById('kqLapNotif'); if(b) b.hidden=!(bolehNotif() && Notification.permission==='default'); }
+ function notifSistem(){
+  try{
+   if(!bolehNotif() || Notification.permission!=='granted') return;
+   var ms=BATAS-Date.now(), jn=null; JADWAL.forEach(function(t){ if(t<=Date.now()) jn=t; }); if(jn) NOTIF_SUDAH[jn]=1;
+   var n=new Notification(ms>0 ? '⏰ Laptop dikembalikan ke kantor pukul 21.45' : '⏰ Sudah lewat 21.45! Kembalikan laptop sekarang',
+    {body: ms>0 ? 'Sisa '+sisaTeks(ms,false)+'. Malam ini harus lancar dan hafal, slide 1–4 Bahasa Inggris. Terlambat = laptop disita sampai 5 Januari 2027.' : 'Matikan laptop dan kembalikan ke kantor. Terlambat = disita sampai 5 Januari 2027.',
+     tag:'kq-laptop', renotify:true, requireInteraction:true});
+   n.onclick=function(){ try{ window.focus(); }catch(e){} n.close(); };
+  }catch(e){}
+ }
  function tampilPopup(){
   var ms=BATAS-Date.now(), tk=tingkat(ms);
+  aturTombolNotif(); if(document.hidden) notifSistem();
   pop.className=tk; 
   document.getElementById('kqLapLbl').textContent= tk==='habis' ? 'Waktu habis' : (tk==='gawat' ? 'Segera bersiap' : 'Pengingat malam terakhir');
   document.getElementById('kqLapJudul').textContent= tk==='habis' ? 'Sudah lewat pukul 21.45!' : 'Laptop dikembalikan ke kantor pukul 21.45';
@@ -3887,6 +3902,7 @@ document.addEventListener('visibilitychange',function(){ if(!document.hidden) am
  function periksa(){
   var now=Date.now(); if(now<MULAI || now>AKHIR){ bar.hidden=true; pop.hidden=true; document.body.style.paddingBottom=''; return; }
   gambarBar();
+  if(document.hidden && !pop.hidden){ var jn=null; JADWAL.forEach(function(t){ if(t<=now) jn=t; }); if(jn && !NOTIF_SUDAH[jn]){ NOTIF_SUDAH[jn]=1; notifSistem(); bunyi(); } }
   if(halamanPemantau() || !pop.hidden) return;
   if(now>=BATAS-2*60000 && now<=BATAS+60000 && now-tutupT>20000){ tampilPopup(); return; }   /* 2 menit terakhir: muncul terus */
   var sudah=bacaSudah(), jatuh=null;
@@ -3895,8 +3911,9 @@ document.addEventListener('visibilitychange',function(){ if(!document.hidden) am
   if(!sudahAwal){ sudahAwal=true; var akhir=0; try{ akhir=+localStorage.getItem('kq-lap-akhir')||0; }catch(e){}
    if(now-akhir>12*60000){ catatSudah('awal-'+Math.floor(now/60000)); setTimeout(tampilPopup,1200); } }
  }
- document.getElementById('kqLapOk').addEventListener('click',function(){ pop.hidden=true; tutupT=Date.now(); });
- bar.addEventListener('click',function(){ tampilPopup(); });
+ document.getElementById('kqLapOk').addEventListener('click',function(){ pop.hidden=true; tutupT=Date.now(); mintaNotif(); });
+ document.getElementById('kqLapNotif').addEventListener('click',function(){ mintaNotif(); });
+ bar.addEventListener('click',function(){ mintaNotif(); tampilPopup(); });
  document.addEventListener('keydown',function(e){ if(!pop.hidden && e.key==='Escape'){ pop.hidden=true; tutupT=Date.now(); } });
  document.addEventListener('visibilitychange',periksa);
  window.KQ_LAPTOP_BUKA=function(){ return !pop.hidden; };
