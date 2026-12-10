@@ -900,6 +900,20 @@ details[open] div{animation:bukaTurun .35s cubic-bezier(.22,1.1,.36,1)}
 .bp-ajak-ik{flex:none; width:48px; height:48px; border-radius:50%; background:#173547; display:grid; place-items:center; font-size:24px}
 .bp-ajak b{font-family:var(--ff-j); font-size:17px} .bp-ajak p{margin:4px 0 10px; color:var(--ink-2); font-size:15px}
 .sr-banner .btn.bp-tbl{background:transparent; color:#fff; border-color:rgba(255,255,255,.55); box-shadow:none}
+.sr-harga{display:flex; gap:14px; align-items:center; margin-top:14px; border-color:var(--hijau); background:var(--hijau-soft)}
+.sr-harga-ik{flex:none; width:48px; height:48px; border-radius:50%; background:var(--hijau); display:grid; place-items:center; font-size:22px}
+.sr-harga b{display:block; font-family:var(--ff-j); font-size:19px} .sr-harga p{margin:2px 0 0; color:var(--ink-2); font-size:14.5px}
+.bp-harga{background:var(--hijau-soft); border-radius:12px; padding:8px 12px}
+.bp-unduh{border-color:var(--oranye); background:linear-gradient(135deg,color-mix(in srgb,var(--oranye) 12%,var(--surface)),var(--surface))}
+.bp-unduh h2{margin:0 0 6px} .bp-unduh > p{color:var(--ink-2); margin:0}
+.bp-unduh-tbl{display:grid; gap:10px; margin:14px 0 12px}
+@media (min-width:700px){ .bp-unduh-tbl{grid-template-columns:repeat(3,1fr)} }
+.bp-unduh-tbl .btn{justify-content:center; text-align:center; flex-wrap:wrap}
+.bp-unduh-tbl small{display:block; width:100%; font-size:12px; font-weight:700; opacity:.85}
+.bp-langkah{margin:0; padding-left:20px; color:var(--ink-2); font-size:14.5px} .bp-langkah li{margin-bottom:5px}
+.pn-akhir{margin-top:8px; background:#F0BD44; color:#173547; border-radius:14px; padding:10px 14px; font-weight:700; font-size:14.5px}
+.pn-akhir[hidden]{display:none} .pn-akhir a{color:#173547; font-weight:800}
+.pn.penuh .pn-akhir{display:none}
 </style>
 </head>
 <body>
@@ -1284,7 +1298,7 @@ details[open] div{animation:bukaTurun .35s cubic-bezier(.22,1.1,.36,1)}
     <div class="bp-hero-teks">
       <span class="kick">Santri Backpacker 2027</span>
       <h1>Bawa ransel. <em>Pulang bawa pengalaman.</em> &#127890;</h1>
-      <p class="lead">Semua informasi program ada di sini: ringkasan, presentasi sosialisasi, buku panduan lengkap, dan seragamnya. Semboyannya: <i>&ldquo;Explore the World, Discover Yourself&rdquo;</i>.</p>
+      <p class="lead">Semua informasi program ada di sini: ringkasan, presentasi sosialisasi, buku panduan lengkap, dan seragamnya. Baca dulu, lalu <b>unduh filenya</b> untuk disimpan di HP. Semboyannya: <i>&ldquo;Explore the World, Discover Yourself&rdquo;</i>.</p>
     </div>
     <figure class="bp-hero-foto"><img src="backpacker/buku/h-01.jpg" alt="Sampul Buku Panduan Santri Backpacker 2027" loading="lazy"></figure>
   </div>
@@ -1293,6 +1307,7 @@ details[open] div{animation:bukaTurun .35s cubic-bezier(.22,1.1,.36,1)}
     <a href="#bpRingkas" data-lompat="bpRingkas">&#128204; Ringkasan</a>
     <a href="#bpPpt" data-lompat="bpPpt">&#128250; Presentasi</a>
     <a href="#bpBuku" data-lompat="bpBuku">&#128214; Buku Panduan</a>
+    <a href="#bpUnduh" data-lompat="bpUnduh">&#128229; Unduh</a>
     <a href="#bpSeragam" data-lompat="bpSeragam">&#128085; Seragam</a>
     <a href="#bpTanya" data-lompat="bpTanya">&#10067; Tanya Jawab</a>
   </nav>
@@ -1376,7 +1391,7 @@ details[open] div{animation:bukaTurun .35s cubic-bezier(.22,1.1,.36,1)}
         <div><span>Penginapan</span><i style="--w:16%"></i><b>Rp400.000</b></div>
         <div><span>Konsumsi</span><i style="--w:12%"></i><b>Rp300.000</b></div>
       </div>
-      <p><b>Belum termasuk:</b> uang saku pribadi dan oleh-oleh, serta biaya ustaz pendamping (dihitung terpisah oleh pondok).</p>
+      <p><b>Belum termasuk:</b> uang saku pribadi dan oleh-oleh, serta biaya ustaz pendamping (dihitung terpisah oleh pondok). Jaket seragam Rp150.000 juga di luar Rp2.500.000.</p>
       <p><b>Masih perlu dipastikan:</b> sarapan di penginapan, tiket kawasan Ancol di luar tiket Dufan, parkir, tol, dan bensin mobil sewaan di Yogyakarta, serta kontribusi kunjungan ke Pondok Krapyak bila ada.</p>
       <p class="sr-catatan">Ini perkiraan, bukan harga pasti. Harga yang berlaku adalah harga resmi saat pemesanan.</p>
     </div></details>
@@ -1411,7 +1426,7 @@ details[open] div{animation:bukaTurun .35s cubic-bezier(.22,1.1,.36,1)}
     <p>Slide dari Zoom sosialisasi untuk wali santri dan santri kelas 9 (Sabtu, 21 November 2026). Geser atau ketuk panah untuk pindah slide. Penjelasan dari pemateri ada di bawah setiap slide.</p>
     <div class="pn pn-ppt" id="pnPpt" data-pn="ppt"></div>
     <p class="pn-tip">&#128241; Tulisan kecil? Tekan <b>Layar penuh</b>, lalu putar HP ke posisi tidur.</p>
-    <div class="btns"><a class="btn btn-s" href="backpacker/presentasi-sosialisasi-santri-backpacker-2027.pdf" target="_blank" rel="noopener">&#11015; Unduh slide (PDF)</a></div>
+    <div class="btns"><a class="btn btn-s" href="backpacker/presentasi-sosialisasi-santri-backpacker-2027.pptx" download="Presentasi-Sosialisasi-Santri-Backpacker-2027.pptx">&#11015; Unduh PPT</a><a class="btn btn-s" href="backpacker/presentasi-sosialisasi-santri-backpacker-2027.pdf" download="Presentasi-Sosialisasi-Santri-Backpacker-2027.pdf">&#11015; Unduh versi PDF</a></div>
   </section>
 
   <!-- BUKU -->
@@ -1419,7 +1434,25 @@ details[open] div{animation:bukaTurun .35s cubic-bezier(.22,1.1,.36,1)}
     <h2>&#128214; Buku panduan lengkap</h2>
     <p>53 halaman. Baca langsung di sini per halaman, atau loncat ke bab yang kamu perlukan lewat daftar isi.</p>
     <div class="pn pn-buku" id="pnBuku" data-pn="buku"></div>
-    <div class="btns"><a class="btn btn-o btn-s" href="backpacker/buku-panduan-santri-backpacker-2027.pdf" target="_blank" rel="noopener">&#11015; Unduh buku panduan (PDF, 4 MB)</a></div>
+    <div class="btns"><a class="btn btn-o btn-s" href="backpacker/buku-panduan-santri-backpacker-2027.pdf" download="Buku-Panduan-Santri-Backpacker-2027.pdf">&#11015; Unduh buku panduan (PDF)</a></div>
+  </section>
+
+  <!-- UNDUH -->
+  <section class="bp-bag" id="bpUnduh">
+    <div class="kartu bp-unduh">
+      <h2>&#128229; Sudah selesai membaca? Unduh dan simpan</h2>
+      <p>Setelah membaca presentasi dan buku panduan di atas, <b>wajib unduh</b> filenya dan simpan di HP. Jadi bisa dibaca lagi kapan saja, juga saat tidak ada internet.</p>
+      <div class="bp-unduh-tbl">
+      <a class="btn btn-o" href="backpacker/buku-panduan-santri-backpacker-2027.pdf" download="Buku-Panduan-Santri-Backpacker-2027.pdf">&#128214; Buku panduan <small>PDF &middot; 4,2 MB</small></a>
+      <a class="btn" href="backpacker/presentasi-sosialisasi-santri-backpacker-2027.pptx" download="Presentasi-Sosialisasi-Santri-Backpacker-2027.pptx">&#128250; Presentasi <small>PPT &middot; 6,9 MB</small></a>
+      <a class="btn btn-s" href="backpacker/presentasi-sosialisasi-santri-backpacker-2027.pdf" download="Presentasi-Sosialisasi-Santri-Backpacker-2027.pdf">&#128196; Presentasi <small>PDF &middot; 2,8 MB</small></a>
+    </div>
+      <ol class="bp-langkah">
+        <li>Tekan tombol di atas. Tunggu sampai unduhan selesai.</li>
+        <li>Filenya masuk ke folder <b>Download</b> (atau <b>Unduhan</b>) di HP.</li>
+        <li>Buka PDF dengan aplikasi pembaca PDF. Buka PPT dengan <b>WPS Office</b> atau <b>PowerPoint</b>. Kalau HP belum punya aplikasi PPT, unduh versi PDF-nya saja.</li>
+      </ol>
+    </div>
   </section>
 
   <!-- SERAGAM -->
@@ -1433,7 +1466,8 @@ details[open] div{animation:bukaTurun .35s cubic-bezier(.22,1.1,.36,1)}
     <h2>&#10067; Tanya jawab</h2>
     <details><summary>Siapa yang ikut perjalanan?</summary><div><p>Santri kelas 9. Mereka berjalan dalam kelompok kecil, dan setiap kelompok didampingi satu ustaz. Jumlah dan susunan kelompok ditetapkan panitia.</p></div></details>
     <details><summary>Saya bukan kelas 9. Boleh ikut memilih seragam?</summary><div><p>Boleh. Polling seragam terbuka untuk siapa saja: santri kelas 7, 8, dan 9, ustaz, dan wali santri. Satu orang satu suara.</p></div></details>
-    <details><summary>Berapa biayanya, dan apa yang belum termasuk?</summary><div><p>Plafonnya Rp2.500.000 per santri. Belum termasuk uang saku pribadi, oleh-oleh, dan biaya ustaz pendamping. Cara dan batas waktu pembayaran diumumkan panitia.</p></div></details>
+    <details><summary>Berapa biayanya, dan apa yang belum termasuk?</summary><div><p>Plafonnya Rp2.500.000 per santri. Belum termasuk uang saku pribadi, oleh-oleh, biaya ustaz pendamping, dan jaket seragam (Rp150.000). Cara dan batas waktu pembayaran diumumkan panitia.</p></div></details>
+    <details><summary>Berapa harga jaket seragamnya?</summary><div><p>Rp150.000 per jaket. Harga ini di luar biaya program Backpacker Rp2.500.000, jadi dibayar terpisah.</p></div></details>
     <details><summary>Siapa yang memegang uang perjalanan?</summary><div><p>Kelompok. Bendahara kelompok mencatat setiap pengeluaran, dan catatannya masuk ke laporan. Mengelola uang termasuk bagian dari pelajarannya.</p></div></details>
     <details><summary>Bagaimana orang tua mendapat kabar?</summary><div><p>Lewat dua grup WhatsApp: grup umum untuk pengumuman panitia, dan grup per kelompok untuk kabar dari ustaz pendamping.</p></div></details>
     <details><summary>Bagaimana kalau santri punya kondisi kesehatan khusus?</summary><div><p>Obat pribadi dibawa sendiri. Wali diminta memberi tahu ustaz pendamping jika putranya punya kondisi khusus atau obat yang harus diminum teratur.</p></div></details>
@@ -1449,6 +1483,7 @@ details[open] div{animation:bukaTurun .35s cubic-bezier(.22,1.1,.36,1)}
   <h1>Pilih seragam kita! &#128085;</h1>
   <p class="lead">Ada dua desain jaket varsity hijau-putih untuk program Santri Backpacker 2027. Bagian depannya sama, bedanya ada di <b>punggung</b>. Lihat baik-baik, lalu pilih satu yang paling kamu suka. Info lengkap programnya ada di menu <a href="#backpacker" data-go="backpacker">Info Backpacker</a>.</p>
   <div class="sr-status" id="srStatus"></div>
+  <div class="kartu sr-harga"><span class="sr-harga-ik">&#127991;</span><div><b>Harga jaket Rp150.000</b><p>Di luar biaya program Backpacker Rp2.500.000. Jadi jaket dibayar terpisah.</p></div></div>
   <div class="kartu sr-siapa">
     <span class="sr-siapa-ik">&#128587;</span>
     <div><b>Siapa boleh memilih? Siapa saja!</b>
@@ -2683,7 +2718,8 @@ function pnBangun(k){
   '<button type="button" class="pn-layar" data-pnlayar><span class="pn-buka">&#x26F6; Layar penuh</span><span class="pn-tutup">&#10005; Tutup</span></button>'+
   '<button type="button" class="pn-pan ki" data-pngeser="-1" aria-label="Sebelumnya">&#8249;</button><button type="button" class="pn-pan ka" data-pngeser="1" aria-label="Berikutnya">&#8250;</button></div>'+
   '<div class="pn-bab">'+bab.map(function(b){ return '<button type="button" data-pnke="'+b[1]+'">'+esc(b[0])+'</button>'; }).join('')+'</div>'+
-  (k==='ppt'?'<div class="pn-ket"></div>':'');
+  (k==='ppt'?'<div class="pn-ket"></div>':'')+
+  '<div class="pn-akhir" hidden>&#127881; Kamu sudah sampai '+(k==='ppt'?'slide':'halaman')+' terakhir. Sekarang <a href="#bpUnduh" data-lompat="bpUnduh">unduh filenya &darr;</a></div>';
  var bg=el.querySelector('.pn-bingkai'), x0=null;
  bg.querySelector('img').addEventListener('load',function(){ bg.classList.remove('muat'); });
  bg.addEventListener('pointerdown',function(e){ x0=e.clientX; });
@@ -2697,6 +2733,7 @@ function pnTampil(k){
  img.alt = k==='ppt' ? 'Slide '+(i+1)+': '+BP_SLIDE[i].j : 'Buku panduan halaman '+(i+1);
  el.querySelector('.pn-nomor').textContent=(k==='ppt'?'Slide ':'Hal. ')+(i+1)+' / '+s.n;
  el.querySelector('.ki').disabled = i===0; el.querySelector('.ka').disabled = i===s.n-1;
+ el.querySelector('.pn-akhir').hidden = i!==s.n-1;
  var bag=pnBagian(k,i), bb=el.querySelectorAll('.pn-bab button');
  for(var j=0;j<bb.length;j++){ var on=bb[j].textContent===bag; bb[j].classList.toggle('on',on); if(on&&bb[j].parentNode.scrollTo){ try{ bb[j].parentNode.scrollTo({left:bb[j].offsetLeft-20,behavior:'smooth'}); }catch(e){} } }
  if(k==='ppt'){ var d=BP_SLIDE[i];
@@ -2717,6 +2754,7 @@ function rBackpacker(){
  var e=$('#bpSr'); if(!e) return; var sudah=SR.kirim;
  e.innerHTML='<div class="bp-sr-img">'+SERAGAM.map(function(d){ return '<figure><img src="'+d.belakang+'" alt="Desain '+d.no+' tampak belakang" loading="lazy">Desain '+d.no+' &middot; '+esc(d.n)+'</figure>'; }).join('')+'</div>'+
   '<div><h3>Jaket varsity hijau-putih</h3><p>Dua desain untuk seragam Santri Backpacker 2027. Bagian depannya sama, bedanya di punggung.</p>'+
+  '<p class="bp-harga">&#127991; <b>Harga jaket Rp150.000</b>, di luar biaya Backpacker Rp2.500.000.</p>'+
   '<p><b>Siapa saja boleh memilih</b>, tidak harus peserta: santri kelas 7, 8, 9, ustaz, dan wali santri. Satu orang satu suara, pilihan boleh diganti selama polling dibuka.</p>'+
   (sudah?'<p>Kamu sudah memilih <b>Desain '+sudah.pilihan+'</b> &#10003;</p>':'')+
   '<div class="btns"><button class="btn" type="button" data-go="seragam">'+(sudah?'Lihat hasil sementara &rarr;':'&#128085; Pilih seragam sekarang &rarr;')+'</button></div></div>';
@@ -2739,7 +2777,7 @@ function rBanner(){
  var sudah=SR.kirim;
  e.innerHTML='<div class="kiri"><span class="lbl"><i></i>'+(srAktif()?'Polling dibuka':'Segera dibuka')+'</span>'+
   '<h2>Seragam <em>Backpacker Santri 2027</em>: pilih desain 1 atau 2</h2>'+
-  '<p>'+(sudah? 'Kamu sudah memilih <b>Desain '+sudah.pilihan+'</b> ✓ Ketuk untuk melihat hasil sementara.' : 'Jaket varsity hijau-putih. Siapa saja boleh memilih, tidak harus peserta. Ketuk untuk melihat detailnya.')+'</p>'+
+  '<p>'+(sudah? 'Kamu sudah memilih <b>Desain '+sudah.pilihan+'</b> ✓ Ketuk untuk melihat hasil sementara.' : 'Jaket varsity hijau-putih, harga Rp150.000 (di luar biaya Backpacker). Siapa saja boleh memilih, tidak harus peserta.')+'</p>'+
   '<div class="btns" style="margin-top:10px"><button class="btn" type="button" data-go="seragam">'+(sudah?'Lihat hasil &rarr;':'Pilih sekarang &rarr;')+'</button><button class="btn btn-s bp-tbl" type="button" data-go="backpacker">&#127890; Info program</button></div></div>'+
   '<div class="sr-thumb">'+SERAGAM.map(function(d){return '<figure class="'+(sudah&&+sudah.pilihan===d.no?'dipilih':'')+'"><img src="'+d.belakang+'" alt="Desain '+d.no+' tampak belakang" loading="lazy"><figcaption>'+d.no+'</figcaption><span class="pg">tampak belakang</span></figure>';}).join('')+'</div>';
 }
