@@ -2792,5 +2792,30 @@ if(!SANTRI||KODE_MASUK)bikinGate();
 else{if(!turSudah())setTimeout(bukaTur,650);setTimeout(function(){lsSet("rapor-cek","1");pesanSimpan();},300);}
 })();
 </script>
+<!-- ajakan polling seragam Backpacker -->
+<style>
+#ajakSr{position:fixed;right:12px;z-index:35;display:flex;align-items:center;gap:9px;max-width:calc(100vw - 24px);padding:9px 10px 9px 13px;border-radius:999px;
+background:linear-gradient(135deg,#F0BD44,#FFD979 60%,#F0BD44);color:#173547;text-decoration:none;font:700 13px/1.2 system-ui,sans-serif;
+box-shadow:0 4px 0 #B88A1E,0 10px 24px rgba(0,0,0,.25);animation:ajakSrDenyut 2.4s ease-in-out infinite}
+#ajakSr[hidden]{display:none}
+#ajakSr .i{font-size:22px;line-height:1}
+#ajakSr b{display:block;font-size:14px}
+#ajakSr small{display:block;font-size:11.5px;font-weight:700;opacity:.85}
+#ajakSr .x{border:0;background:rgba(23,53,71,.15);color:#173547;width:26px;height:26px;border-radius:50%;font-size:13px;cursor:pointer;flex:none}
+@keyframes ajakSrDenyut{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+</style>
+<a id="ajakSr" href="../#seragam" hidden><span class="i">&#128085;</span><span><b>Pilih seragam Backpacker!</b><small>Kelas 7, 8, 9 semua boleh &middot; 10 detik</small></span><button type="button" class="x" aria-label="Tutup ajakan">&#10005;</button></a>
+<script>
+(function(){
+ var a=document.getElementById("ajakSr"); if(!a) return;
+ try{ var sr=JSON.parse(localStorage.getItem("kq-seragam-v1")||"null"); if(sr&&sr.kirim) return; if(sessionStorage.getItem("kq-ajak-lat")) return; }catch(e){}
+ function atur(){ var n=document.getElementById("nav"), f=document.getElementById("fxOut"), h=12;
+  [n,f].forEach(function(x){ if(x&&x.offsetHeight&&getComputedStyle(x).display!=="none") h=Math.max(h,x.offsetHeight+12); });
+  a.style.bottom="calc("+h+"px + env(safe-area-inset-bottom))"; }
+ atur(); window.addEventListener("resize",atur); setInterval(atur,2000);
+ setTimeout(function(){ a.hidden=false; },2500);
+ a.querySelector(".x").addEventListener("click",function(e){ e.preventDefault(); e.stopPropagation(); a.hidden=true; try{ sessionStorage.setItem("kq-ajak-lat","1"); }catch(er){} });
+})();
+</script>
 </body>
 </html>
