@@ -2864,7 +2864,7 @@ window.KQ_KABARI=function(m){ try{ say(m); }catch(e){} };
 window.KQ_SIBUK=function(){ return !!(window.KQ_LAPTOP_BUKA&&window.KQ_LAPTOP_BUKA()); };
 })();
 /* ===== Pembaruan otomatis tanpa kehilangan isian ===== */
-var BUILD_SITUS='20261210-204527';
+var BUILD_SITUS='20261210-205346';
 window.KQ_BUILD=function(){ return BUILD_SITUS; };
 (function(){
  var URLV=(/\/latihan\//.test(location.pathname)?'../':'')+'versi.json', baru=null, gerak=Date.now(), jalan=false;
@@ -3157,6 +3157,7 @@ box-shadow:0 4px 0 #B88A1E,0 10px 24px rgba(0,0,0,.25);animation:ajakSrDenyut 2.
  var AKHIRAN={h:'<b>Kalian hebat sudah berjuang malam ini!</b> &#128079; Sekarang matikan laptop dan <b>kembalikan ke kantor</b>. Terlambat = disita sampai 5 Januari 2027.',
    s:'Kalian hebat sudah berjuang malam ini. Sekarang matikan laptop, dan kembalikan ke kantor.'};
  function tampil(n){
+  box.classList.remove('umum');
   var m=PESAN[n%PESAN.length]; idx=n%PESAN.length;
   if(Date.now()>=Date.parse('2026-12-10T21:40:00+07:00')){ PESAN.push(AKHIRAN); m=AKHIRAN; idx=PESAN.length-1; }
   document.getElementById('kqTkTeks').innerHTML=m.h;
@@ -3171,26 +3172,45 @@ box-shadow:0 4px 0 #B88A1E,0 10px 24px rgba(0,0,0,.25);animation:ajakSrDenyut 2.
  window.KQ_TOKOH_BICARA=function(){ if(Date.now()<MULAI||Date.now()>AKHIR||/#pantau/.test(location.hash)) return; var n=0; try{ n=+localStorage.getItem('kq-tk-idx')||0; }catch(e){} tandaiSlot(); tampil(n); };
  /* pengumuman dari Ustadz (pengumuman.json di situs) */
  var URLU=(/\/latihan\//.test(location.pathname)?'../':'')+'pengumuman.json';
- function cekUmum(){
-  fetch(URLU+'?t='+Date.now(),{cache:'no-store'}).then(function(r){ return r.json(); }).then(function(u){
-   if(!u || !u.id || !u.teks) return; if(u.sampai && Date.now()>Date.parse(u.sampai)) return;
-   var sd=[]; try{ sd=JSON.parse(localStorage.getItem('kq-umum-sudah')||'[]'); }catch(e){}
-   if(sd.indexOf(u.id)>=0) return; sd.push(u.id); try{ localStorage.setItem('kq-umum-sudah',JSON.stringify(sd.slice(-20))); }catch(e){}
-   document.getElementById('kqTkJudul').textContent='📢 Pengumuman dari Ustadz';
-   document.getElementById('kqTkTeks').textContent=u.teks;
-   PESAN.push({h:document.getElementById('kqTkTeks').innerHTML, s:u.suara||u.teks}); idx=PESAN.length-1;
-   posisi(); mini.hidden=true; box.hidden=false; box.classList.add('bicara','umum');
-   try{ if(window.KQ_LAPTOP_NOTIF) window.KQ_LAPTOP_NOTIF('📢 Pengumuman dari Ustadz', u.teks); }catch(e){}
-   ucap(u.suara||u.teks);
-  }).catch(function(){});
+ var SRV='https://script.google.com/macros/s/AKfycbwe7Rwh3-3D7RhdWZrGCH4AGUN5RcBYZ3GiXRy3Bm1duxNeC1bVRnWUDiFMqK2VUKHCvw/exec';
+ var audioAntre=null, audioKini=null;
+ function putarSuara(data){
+  try{ if(audioKini){ audioKini.pause(); } speechSynthesis.cancel(); }catch(e){}
+  var a=new Audio(data); audioKini=a;
+  a.onplay=function(){ box.classList.add('bicara'); }; a.onended=a.onpause=function(){ box.classList.remove('bicara'); jadwalKecil(); };
+  var pr=a.play(); if(pr && pr.catch) pr.catch(function(){ audioAntre=a; box.classList.remove('bicara'); });
  }
- setTimeout(cekUmum,4000); setInterval(cekUmum,30000);
- function kecil(){ box.hidden=true; box.classList.remove('bicara'); try{ speechSynthesis.cancel(); }catch(e){} posisi(); mini.hidden=Date.now()>AKHIR; }
+ ['pointerdown','keydown','touchstart'].forEach(function(ev){ document.addEventListener(ev,function(){ if(audioAntre){ var a=audioAntre; audioAntre=null; try{ a.play(); }catch(e){} } },{passive:true,capture:true}); });
+ function tampilUmum(u, dariServer){
+  if(!u || !u.id || (!u.teks && !u.suara)) return;
+  if(/#pantau/.test(location.hash)) return;
+  if(u.sampai && Date.now()>Date.parse(u.sampai)) return;
+  if(dariServer && u.t && Date.now()-u.t>10*60000) return;          /* pengumuman lama tidak diputar lagi */
+  var sd=[]; try{ sd=JSON.parse(localStorage.getItem('kq-umum-sudah')||'[]'); }catch(e){}
+  if(sd.indexOf(u.id)>=0) return; sd.push(u.id); try{ localStorage.setItem('kq-umum-sudah',JSON.stringify(sd.slice(-30))); }catch(e){}
+  clearTimeout(tmKecil);
+  document.getElementById('kqTkJudul').textContent= u.suara ? '🎤 Pesan suara dari Ustadz' : '📢 Pengumuman dari Ustadz';
+  document.getElementById('kqTkTeks').textContent= u.teks || 'Dengarkan pesan dari Ustadz.';
+  PESAN.push({h:document.getElementById('kqTkTeks').innerHTML, s:u.teks||'', a:u.suara||''}); idx=PESAN.length-1;
+  posisi(); mini.hidden=true; box.hidden=false; box.classList.add('bicara','umum');
+  try{ if(window.KQ_LAPTOP_NOTIF) window.KQ_LAPTOP_NOTIF(u.suara?'🎤 Pesan suara dari Ustadz':'📢 Pengumuman dari Ustadz', u.teks||'Buka website untuk mendengarkan.'); }catch(e){}
+  if(u.suara) putarSuara(u.suara); else ucap(u.suara||u.teks);
+ }
+ function cekUmum(){
+  fetch(URLU+'?t='+Date.now(),{cache:'no-store'}).then(function(r){ return r.json(); }).then(function(u){ tampilUmum(u,false); }).catch(function(){});
+  var cb='kqUmum'+Date.now(), sc=document.createElement('script'), sel=false;
+  window[cb]=function(u){ sel=true; try{ delete window[cb]; }catch(e){ window[cb]=undefined; } sc.remove(); if(u && u.ok!==false) tampilUmum(u,true); };
+  sc.onerror=function(){ try{ delete window[cb]; }catch(e){} sc.remove(); };
+  sc.src=SRV+'?aksi=umum&callback='+cb+'&t='+Date.now(); document.head.appendChild(sc);
+  setTimeout(function(){ if(!sel){ try{ delete window[cb]; }catch(e){} if(sc.parentNode) sc.remove(); } },15000);
+ }
+ setTimeout(cekUmum,4000); setInterval(cekUmum,15000);
+ function kecil(){ box.classList.remove('umum'); box.hidden=true; box.classList.remove('bicara'); try{ speechSynthesis.cancel(); }catch(e){} posisi(); mini.hidden=Date.now()>AKHIR; }
  function lapBuka(){ return !!(window.KQ_LAPTOP_BUKA && window.KQ_LAPTOP_BUKA()); }
  var tunggu=null;
  function periksa(){
   var now=Date.now();
-  if(now<MULAI || now>AKHIR){ box.hidden=true; mini.hidden=true; return; }
+  if(now<MULAI || now>AKHIR){ if(!box.classList.contains('umum')) box.hidden=true; mini.hidden=true; return; }
   posisi();
   if(/#pantau/.test(location.hash) || !box.hidden) return;
   if(mini.hidden && box.hidden){ mini.hidden=false; }
@@ -3209,7 +3229,7 @@ box-shadow:0 4px 0 #B88A1E,0 10px 24px rgba(0,0,0,.25);animation:ajakSrDenyut 2.
   }
  }
  box.addEventListener('click',function(e){ var t=e.target.closest('[data-tk]'); if(!t) return;
-  if(t.dataset.tk==='dengar'){ interaksi=true; antre=null; box.classList.add('bicara'); clearTimeout(tmKecil); bicara(PESAN[idx].s); }
+  if(t.dataset.tk==='dengar'){ interaksi=true; antre=null; clearTimeout(tmKecil); if(PESAN[idx].a){ putarSuara(PESAN[idx].a); } else { box.classList.add('bicara'); bicara(PESAN[idx].s); } }
   else kecil(); });
  mini.addEventListener('click',function(){ interaksi=true; var n=0; try{ n=+localStorage.getItem('kq-tk-idx')||0; }catch(e){} tampil(n); });
  try{ speechSynthesis.getVoices(); speechSynthesis.onvoiceschanged=function(){}; }catch(e){}
