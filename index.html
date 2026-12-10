@@ -3056,6 +3056,7 @@ function ajakKirim(){
 }
 function ajakMungkin(){
  try{ if(sessionStorage.getItem('kq-ajak')) return; }catch(e){}
+ if(window.KQ_LAPTOP_BUKA && window.KQ_LAPTOP_BUKA()){ setTimeout(ajakMungkin,20000); return; }
  if(!srAktif() || SR.kirim || kini==='seragam' || kini==='pantau' || $('.pn.penuh') || $('#srZoom:not([hidden])')) return;
  ajakBuka();
 }
@@ -3529,7 +3530,7 @@ window.KQ_SIMPAN=function(){
  try{ sessionStorage.setItem('kq-isi',JSON.stringify(o)); }catch(e){}
 };
 window.KQ_KABARI=function(m){ toast(m); };
-window.KQ_SIBUK=function(){ var a=$('#ajak'); return (a&&!a.hidden) || !!$('.pn.penuh') || !!$('#srZoom:not([hidden])'); };
+window.KQ_SIBUK=function(){ var a=$('#ajak'); if(window.KQ_LAPTOP_BUKA&&window.KQ_LAPTOP_BUKA()) return true; return (a&&!a.hidden) || !!$('.pn.penuh') || !!$('#srZoom:not([hidden])'); };
 (function(){ try{ var o=JSON.parse(sessionStorage.getItem('kq-isi')||'null'); if(!o) return; sessionStorage.removeItem('kq-isi');
  setTimeout(function(){
   ISI_SEMENTARA.forEach(function(id){ var e=document.getElementById(id); if(!e||o[id]===undefined) return; if(e.type==='checkbox') e.checked=!!o[id]; else e.value=o[id]; });
@@ -3538,7 +3539,7 @@ window.KQ_SIBUK=function(){ var a=$('#ajak'); return (a&&!a.hidden) || !!$('.pn.
  },700);
 }catch(e){} })();
 /* ===== Pembaruan otomatis tanpa kehilangan isian ===== */
-var BUILD_SITUS='20261210-173310';
+var BUILD_SITUS='20261210-195710';
 window.KQ_BUILD=function(){ return BUILD_SITUS; };
 (function(){
  var URLV=(/\/latihan\//.test(location.pathname)?'../':'')+'versi.json', baru=null, gerak=Date.now(), jalan=false;
@@ -3673,6 +3674,105 @@ document.addEventListener('click',function(e){
 });
 gambarPilih(); ambil();
 document.addEventListener('visibilitychange',function(){ if(!document.hidden) ambil(); });
+})();
+</script>
+<!-- ===== Pengingat: laptop dikembalikan ke kantor pukul 21.30 (malam terakhir, 10 Des 2026) ===== -->
+<style>
+#kqLapBar{position:fixed; left:0; right:0; bottom:0; z-index:9000; display:flex; align-items:center; justify-content:center; gap:10px; flex-wrap:wrap;
+  padding:9px 14px calc(9px + env(safe-area-inset-bottom)); background:linear-gradient(90deg,#B4441E,#E0692C); color:#fff; font:700 14px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;
+  box-shadow:0 -6px 22px rgba(0,0,0,.25); cursor:pointer; text-align:center}
+#kqLapBar b{font-size:15.5px} #kqLapBar .sisa{background:rgba(0,0,0,.22); border-radius:999px; padding:3px 11px; font-variant-numeric:tabular-nums; white-space:nowrap}
+#kqLapBar.gawat{background:linear-gradient(90deg,#9E1B1B,#D62F2F); animation:kqLapKedip 1.2s ease-in-out infinite}
+#kqLapBar.habis{background:#7A0F0F; animation:kqLapKedip .8s ease-in-out infinite}
+@keyframes kqLapKedip{0%,100%{filter:brightness(1)}50%{filter:brightness(1.25)}}
+#kqLap{position:fixed; inset:0; z-index:9500; background:rgba(20,6,2,.72); display:grid; place-items:center; padding:14px}
+#kqLap[hidden]{display:none}
+#kqLap .kotak{width:min(460px,100%); max-height:94vh; overflow:auto; background:#FFF8EF; color:#2A1A10; border-radius:26px; border:4px solid #E0692C; padding:22px 20px 18px;
+  box-shadow:0 26px 70px rgba(0,0,0,.45); font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif; text-align:center; animation:kqLapMasuk .45s cubic-bezier(.3,1.5,.5,1)}
+#kqLap.gawat .kotak, #kqLap.habis .kotak{border-color:#D62F2F}
+@keyframes kqLapMasuk{from{transform:scale(.8) translateY(30px); opacity:0}to{transform:none; opacity:1}}
+#kqLap .jam{font-size:58px; line-height:1; display:inline-block; animation:kqLapGoyang 1s ease-in-out 3}
+@keyframes kqLapGoyang{0%,100%{transform:rotate(0)}25%{transform:rotate(-14deg)}75%{transform:rotate(14deg)}}
+#kqLap .lbl{display:inline-block; margin-top:8px; background:#E0692C; color:#fff; font-weight:800; font-size:12.5px; letter-spacing:.06em; text-transform:uppercase; border-radius:999px; padding:5px 12px}
+#kqLap.gawat .lbl, #kqLap.habis .lbl{background:#D62F2F}
+#kqLap h2{margin:10px 0 4px; font-size:24px; line-height:1.2; color:#2A1A10}
+#kqLap .besar{font-size:clamp(30px,8vw,38px); font-weight:900; color:#D62F2F; font-variant-numeric:tabular-nums; margin:4px 0}
+#kqLap .ket{margin:0 0 12px; color:#5A4030}
+#kqLap ul{list-style:none; text-align:left; margin:0 0 16px; padding:12px 14px; background:#fff; border:2px solid #F1D9C4; border-radius:16px}
+#kqLap li{padding:5px 0 5px 30px; position:relative; font-size:15px}
+#kqLap li::before{content:attr(data-i); position:absolute; left:0; top:4px; font-size:18px}
+#kqLap button{width:100%; border:0; border-radius:16px; padding:14px; font:800 17px system-ui,sans-serif; color:#fff; background:#E0692C; box-shadow:0 4px 0 #9E4417; cursor:pointer}
+#kqLap.gawat button, #kqLap.habis button{background:#D62F2F; box-shadow:0 4px 0 #8E1515}
+</style>
+<div id="kqLapBar" hidden role="status" aria-live="polite"></div>
+<div id="kqLap" hidden role="alertdialog" aria-modal="true" aria-labelledby="kqLapJudul"><div class="kotak">
+  <div class="jam">&#9200;</div><br><span class="lbl" id="kqLapLbl">Pengingat</span>
+  <h2 id="kqLapJudul"></h2>
+  <div class="besar" id="kqLapSisa"></div>
+  <p class="ket" id="kqLapKet"></p>
+  <ul>
+    <li data-i="&#128190;">Isian rapor dan latihan tersimpan otomatis. Kalau PPT belum dikirim, kirim sekarang lewat menu <b>Kumpul PPT</b>.</li>
+    <li data-i="&#128683;">Tutup semua aplikasi dan tab, lalu <b>matikan laptop</b> (Shut down).</li>
+    <li data-i="&#128188;">Kembalikan laptop beserta charger-nya <b>ke kantor</b>, tepat waktu.</li>
+  </ul>
+  <button type="button" id="kqLapOk">Saya mengerti</button>
+</div></div>
+<script>
+(function(){
+ var BATAS=Date.parse('2026-12-10T21:30:00+07:00'), MULAI=Date.parse('2026-12-10T19:50:00+07:00'), AKHIR=Date.parse('2026-12-10T23:00:00+07:00');
+ var bar=document.getElementById('kqLapBar'), pop=document.getElementById('kqLap'); if(!bar||!pop) return;
+ var JADWAL=[]; for(var t=Date.parse('2026-12-10T20:00:00+07:00'); t<=BATAS; t+=15*60000) JADWAL.push(t);
+ [21*60+20, 21*60+25].forEach(function(m){ JADWAL.push(Date.parse('2026-12-10T00:00:00+07:00')+m*60000); });
+ for(var u=BATAS+3*60000; u<=AKHIR; u+=3*60000) JADWAL.push(u);
+ JADWAL.sort(function(a,b){ return a-b; });
+ var judulAsli=document.title, kedip=null, sudahAwal=false;
+ function sisaTeks(ms, detik){ if(ms<=0) return '0 menit'; var m=Math.ceil(ms/60000), j=Math.floor(m/60), mm=m%60;
+  if(detik && ms<10*60000){ var s=Math.floor(ms/1000); return Math.floor(s/60)+':'+('0'+s%60).slice(-2); }
+  return (j? j+' jam ':'')+(mm||!j? mm+' menit':''); }
+ function tingkat(ms){ return ms<=0?'habis':(ms<=30*60000?'gawat':''); }
+ function bacaSudah(){ try{ return JSON.parse(localStorage.getItem('kq-lap-sudah')||'[]'); }catch(e){ return []; } }
+ function catatSudah(k){ try{ var a=bacaSudah(); if(a.indexOf(k)<0) a.push(k); localStorage.setItem('kq-lap-sudah',JSON.stringify(a.slice(-60))); localStorage.setItem('kq-lap-akhir',String(Date.now())); }catch(e){} }
+ function bunyi(){ try{ var C=window.AudioContext||window.webkitAudioContext; if(!C) return; var c=new C(); [0,0.28,0.56].forEach(function(d,i){ var o=c.createOscillator(), g=c.createGain(); o.frequency.value=i===2?1046:880; o.connect(g); g.connect(c.destination);
+   g.gain.setValueAtTime(0.0001,c.currentTime+d); g.gain.exponentialRampToValueAtTime(0.25,c.currentTime+d+0.02); g.gain.exponentialRampToValueAtTime(0.0001,c.currentTime+d+0.24); o.start(c.currentTime+d); o.stop(c.currentTime+d+0.26); }); }catch(e){} }
+ function halamanPemantau(){ return /#pantau/.test(location.hash); }
+ function tampilPopup(){
+  var ms=BATAS-Date.now(), tk=tingkat(ms);
+  pop.className=tk; 
+  document.getElementById('kqLapLbl').textContent= tk==='habis' ? 'Waktu habis' : (tk==='gawat' ? 'Segera bersiap' : 'Pengingat malam terakhir');
+  document.getElementById('kqLapJudul').textContent= tk==='habis' ? 'Sudah lewat pukul 21.30!' : 'Laptop dikembalikan ke kantor pukul 21.30';
+  document.getElementById('kqLapSisa').textContent= tk==='habis' ? 'Kembalikan sekarang' : 'Sisa '+sisaTeks(ms,false);
+  document.getElementById('kqLapKet').innerHTML= tk==='habis' ? 'Matikan laptop dan <b>kembalikan ke kantor sekarang</b>. Malam ini malam terakhir latihan dan memegang laptop.'
+   : 'Malam ini <b>malam terakhir</b> latihan dan memegang laptop. Gunakan sisa waktu sebaik-baiknya, lalu kembalikan laptop tepat waktu.';
+  pop.hidden=false; bunyi();
+  var ok=document.getElementById('kqLapOk'); setTimeout(function(){ try{ ok.focus(); }catch(e){} },50);
+ }
+ function gambarBar(){
+  var now=Date.now(), ms=BATAS-now, tk=tingkat(ms);
+  bar.className=tk; bar.hidden=false;
+  bar.innerHTML= tk==='habis' ? '&#9200; <b>Waktu habis.</b> Matikan laptop dan kembalikan ke kantor sekarang.'
+   : '&#9200; <b>Pukul 21.30 laptop dikembalikan ke kantor</b> <span>malam terakhir latihan</span> <span class="sisa">sisa '+sisaTeks(ms,true)+'</span>';
+  document.body.style.paddingBottom=(bar.offsetHeight+4)+'px';
+  var nav=document.getElementById('nav'); if(nav && getComputedStyle(nav).position==='fixed'){ bar.style.bottom=nav.offsetHeight+'px'; }
+  var aj=document.getElementById('ajakSr'); if(aj) aj.style.display='none';
+  if(document.hidden){ if(!kedip) kedip=setInterval(function(){ document.title= document.title.indexOf('⏰')===0 ? judulAsli : '⏰ 21.30 kembalikan laptop'; },1200); }
+  else if(kedip){ clearInterval(kedip); kedip=null; document.title=judulAsli; }
+ }
+ function periksa(){
+  var now=Date.now(); if(now<MULAI || now>AKHIR){ bar.hidden=true; pop.hidden=true; document.body.style.paddingBottom=''; return; }
+  gambarBar();
+  if(halamanPemantau() || !pop.hidden) return;
+  var sudah=bacaSudah(), jatuh=null;
+  JADWAL.forEach(function(t){ if(t<=now) jatuh=t; });
+  if(jatuh && sudah.indexOf(jatuh)<0 && now-jatuh<10*60000){ catatSudah(jatuh); tampilPopup(); return; }
+  if(!sudahAwal){ sudahAwal=true; var akhir=0; try{ akhir=+localStorage.getItem('kq-lap-akhir')||0; }catch(e){}
+   if(now-akhir>12*60000){ catatSudah('awal-'+Math.floor(now/60000)); setTimeout(tampilPopup,1200); } }
+ }
+ document.getElementById('kqLapOk').addEventListener('click',function(){ pop.hidden=true; });
+ bar.addEventListener('click',function(){ tampilPopup(); });
+ document.addEventListener('keydown',function(e){ if(!pop.hidden && e.key==='Escape') pop.hidden=true; });
+ document.addEventListener('visibilitychange',periksa);
+ window.KQ_LAPTOP_BUKA=function(){ return !pop.hidden; };
+ periksa(); setInterval(periksa,1000);
 })();
 </script>
 </body>
