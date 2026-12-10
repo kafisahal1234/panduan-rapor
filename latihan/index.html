@@ -2864,7 +2864,7 @@ window.KQ_KABARI=function(m){ try{ say(m); }catch(e){} };
 window.KQ_SIBUK=function(){ return !!(window.KQ_LAPTOP_BUKA&&window.KQ_LAPTOP_BUKA()); };
 })();
 /* ===== Pembaruan otomatis tanpa kehilangan isian ===== */
-var BUILD_SITUS='20261210-205709';
+var BUILD_SITUS='20261210-210404';
 window.KQ_BUILD=function(){ return BUILD_SITUS; };
 (function(){
  var URLV=(/\/latihan\//.test(location.pathname)?'../':'')+'versi.json', baru=null, gerak=Date.now(), jalan=false;
@@ -3199,7 +3199,17 @@ box-shadow:0 4px 0 #B88A1E,0 10px 24px rgba(0,0,0,.25);animation:ajakSrDenyut 2.
  function cekUmum(){
   fetch(URLU+'?t='+Date.now(),{cache:'no-store'}).then(function(r){ return r.json(); }).then(function(u){ tampilUmum(u,false); }).catch(function(){});
   var cb='kqUmum'+Date.now(), sc=document.createElement('script'), sel=false;
-  window[cb]=function(u){ sel=true; try{ delete window[cb]; }catch(e){ window[cb]=undefined; } sc.remove(); if(u && u.ok!==false) tampilUmum(u,true); };
+  window[cb]=function(u){ sel=true; try{ delete window[cb]; }catch(e){ window[cb]=undefined; } sc.remove(); if(!u || u.ok===false) return;
+   if(u.punyaSuara && !u.suara && u.id){   /* rekaman panjang: ambil terpisah, sekali saja */
+    var sd=[]; try{ sd=JSON.parse(localStorage.getItem('kq-umum-sudah')||'[]'); }catch(e){}
+    if(sd.indexOf(u.id)>=0 || (u.t && Date.now()-u.t>10*60000) || /#pantau/.test(location.hash) || window.__kqAmbil===u.id) return;
+    window.__kqAmbil=u.id;
+    var cb2='kqSuara'+Date.now(), sc2=document.createElement('script');
+    window[cb2]=function(r){ try{ delete window[cb2]; }catch(e){} sc2.remove(); window.__kqAmbil=null; if(r && r.ok && r.suara){ u.suara=r.suara; tampilUmum(u,true); } else { tampilUmum(u,true); } };
+    sc2.onerror=function(){ try{ delete window[cb2]; }catch(e){} sc2.remove(); window.__kqAmbil=null; };
+    sc2.src=SRV+'?aksi=umumSuara&id='+encodeURIComponent(u.id)+'&callback='+cb2+'&t='+Date.now(); document.head.appendChild(sc2);
+    return; }
+   tampilUmum(u,true); };
   sc.onerror=function(){ try{ delete window[cb]; }catch(e){} sc.remove(); };
   sc.src=SRV+'?aksi=umum&callback='+cb+'&t='+Date.now(); document.head.appendChild(sc);
   setTimeout(function(){ if(!sel){ try{ delete window[cb]; }catch(e){} if(sc.parentNode) sc.remove(); } },15000);

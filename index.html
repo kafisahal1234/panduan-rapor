@@ -3600,12 +3600,12 @@ function rkSimpan(){
 }
 
 /* ===== Bicara ke santri (pengumuman suara/teks) ===== */
-var BC={rek:null, potong:[], blob:null, data:'', mulai:0, tm:null, sr:null, teks:''};
+var BC={rek:null, potong:[], blob:null, data:'', mulai:0, tm:null, sr:null, teks:'', versi:0}; window.__kqBC=BC;
 function bcSiap(){
  var on=((PT.data&&PT.data.daftar)||[]).filter(function(p){ return p.online; }).length;
  $('#bcOnline').textContent= on+' laptop online sekarang';
  fetch(POLL_URL+(POLL_URL.indexOf('?')<0?'?':'&')+'aksi=umum&t='+Date.now()).then(function(r){ return r.json(); }).then(function(u){
-  var m=$('#bcLama'); if(u && u.versi>=3){ m.hidden=true; return; }
+  var m=$('#bcLama'); BC.versi=(u&&u.versi)||0; if(u && u.versi>=3){ m.hidden=true; return; }
   m.hidden=false; m.innerHTML='<b>Fitur ini butuh Apps Script versi 3.</b> Perbarui sekali saja:<ol><li>Buka Google Sheet data website &rarr; Ekstensi &rarr; Apps Script.</li><li>Hapus semua kode, tempel kode versi 3 yang dikirim Claude, lalu Simpan.</li><li>Terapkan &rarr; Kelola deployment &rarr; ikon pensil &rarr; Versi: <b>Versi baru</b> &rarr; Terapkan.</li></ol>';
  }).catch(function(){});
 }
@@ -3617,7 +3617,7 @@ function bcKirim(o){
   if(!r||!r.ok) throw new Error((r&&r.pesan)||'Gagal');
   bcStatus('&#10003; Terkirim pukul '+hhmm(Date.now())+'. Muncul di laptop santri dalam &plusmn;20 detik'+(r.online?' (sekitar '+r.online+' laptop online)':'')+'.',true);
   return r;
- }).catch(function(e){ bcStatus('Gagal mengirim: '+esc(e.message||'cek internet')+(/Sandi|versi|aksi/i.test(e.message||'')?'':' . Pastikan Apps Script sudah versi 3.'),false); throw e; });
+ }).catch(function(e){ var m=(e&&e.message)||''; bcStatus('Gagal mengirim: '+esc(/fetch|network|Load failed/i.test(m)?'internet terputus atau server sibuk, coba lagi':(m||'coba lagi'))+(/belum lengkap|Data/i.test(m)?' (halaman ini masih tersambung ke server lama: tekan F5 lalu coba lagi)':''),false); throw e; });
 }
 function bcBerhenti(){
  try{ if(BC.rek && BC.rek.state!=='inactive') BC.rek.stop(); }catch(e){}
@@ -3626,7 +3626,7 @@ function bcBerhenti(){
 }
 function bcMulai(){
  if(!navigator.mediaDevices || !window.MediaRecorder){ toast('Browser ini belum bisa merekam. Pakai Chrome.'); return; }
- navigator.mediaDevices.getUserMedia({audio:true}).then(function(st){
+ navigator.mediaDevices.getUserMedia({audio:{channelCount:1, echoCancellation:true, noiseSuppression:true, autoGainControl:true}}).catch(function(){ return navigator.mediaDevices.getUserMedia({audio:true}); }).then(function(st){
   BC.potong=[]; BC.teks=''; $('#bcTeksLive').textContent=''; $('#bcHasil').hidden=true;
   var opsi={audioBitsPerSecond:16000}; try{ if(MediaRecorder.isTypeSupported('audio/webm;codecs=opus')) opsi.mimeType='audio/webm;codecs=opus'; }catch(e){}
   var r; try{ r=new MediaRecorder(st,opsi); }catch(e){ r=new MediaRecorder(st); }
@@ -3646,7 +3646,9 @@ function bcMulai(){
 document.addEventListener('click',function(e){ var t;
  if(e.target.closest('#bcMic')){ if(BC.rek && BC.rek.state==='recording') bcBerhenti(); else bcMulai(); return; }
  if(e.target.closest('#bcUlang')){ $('#bcHasil').hidden=true; bcMulai(); return; }
- if(e.target.closest('#bcKirimSuara')){ if(!BC.data){ toast('Rekam dulu'); return; } if(BC.data.length>95000){ toast('Rekaman terlalu panjang, rekam ulang lebih singkat'); return; }
+ if(e.target.closest('#bcKirimSuara')){ if(!BC.data){ toast('Rekam dulu'); return; }
+  var batas= BC.versi>=4 ? 1700000 : 95000;
+  if(BC.data.length>batas){ bcStatus(BC.versi>=4 ? 'Rekaman terlalu panjang. Rekam ulang lebih singkat (maksimal sekitar 20 detik).' : 'Rekaman ini '+Math.round(BC.data.length/1024)+' KB, server versi 3 hanya menerima sampai sekitar 90 KB (rekaman HP biasanya lebih besar). Perbarui Apps Script ke versi 4, atau rekam lebih singkat (5&ndash;8 detik), atau ketik pesan di bawah.',false); return; }
   var b=$('#bcKirimSuara'); b.disabled=true; bcKirim({aksi:'umumKirim', teks:($('#bcTeks').value||'').trim(), suara:BC.data}).then(function(){ toast('Suara terkirim ke laptop santri'); }).catch(function(){}).then(function(){ b.disabled=false; }); return; }
  if((t=e.target.closest('[data-bccepat]'))){ $('#bcKetik').value=t.dataset.bccepat; $('#bcKetik').focus(); return; }
  if(e.target.closest('#bcKirimTeks')){ var v=($('#bcKetik').value||'').trim(); if(!v){ toast('Tulis pesannya dulu'); return; }
@@ -3766,7 +3768,7 @@ window.KQ_SIBUK=function(){ var a=$('#ajak'); if(window.KQ_LAPTOP_BUKA&&window.K
  },700);
 }catch(e){} })();
 /* ===== Pembaruan otomatis tanpa kehilangan isian ===== */
-var BUILD_SITUS='20261210-205709';
+var BUILD_SITUS='20261210-210404';
 window.KQ_BUILD=function(){ return BUILD_SITUS; };
 (function(){
  var URLV=(/\/latihan\//.test(location.pathname)?'../':'')+'versi.json', baru=null, gerak=Date.now(), jalan=false;
@@ -4170,7 +4172,17 @@ document.addEventListener('visibilitychange',function(){ if(!document.hidden) am
  function cekUmum(){
   fetch(URLU+'?t='+Date.now(),{cache:'no-store'}).then(function(r){ return r.json(); }).then(function(u){ tampilUmum(u,false); }).catch(function(){});
   var cb='kqUmum'+Date.now(), sc=document.createElement('script'), sel=false;
-  window[cb]=function(u){ sel=true; try{ delete window[cb]; }catch(e){ window[cb]=undefined; } sc.remove(); if(u && u.ok!==false) tampilUmum(u,true); };
+  window[cb]=function(u){ sel=true; try{ delete window[cb]; }catch(e){ window[cb]=undefined; } sc.remove(); if(!u || u.ok===false) return;
+   if(u.punyaSuara && !u.suara && u.id){   /* rekaman panjang: ambil terpisah, sekali saja */
+    var sd=[]; try{ sd=JSON.parse(localStorage.getItem('kq-umum-sudah')||'[]'); }catch(e){}
+    if(sd.indexOf(u.id)>=0 || (u.t && Date.now()-u.t>10*60000) || /#pantau/.test(location.hash) || window.__kqAmbil===u.id) return;
+    window.__kqAmbil=u.id;
+    var cb2='kqSuara'+Date.now(), sc2=document.createElement('script');
+    window[cb2]=function(r){ try{ delete window[cb2]; }catch(e){} sc2.remove(); window.__kqAmbil=null; if(r && r.ok && r.suara){ u.suara=r.suara; tampilUmum(u,true); } else { tampilUmum(u,true); } };
+    sc2.onerror=function(){ try{ delete window[cb2]; }catch(e){} sc2.remove(); window.__kqAmbil=null; };
+    sc2.src=SRV+'?aksi=umumSuara&id='+encodeURIComponent(u.id)+'&callback='+cb2+'&t='+Date.now(); document.head.appendChild(sc2);
+    return; }
+   tampilUmum(u,true); };
   sc.onerror=function(){ try{ delete window[cb]; }catch(e){} sc.remove(); };
   sc.src=SRV+'?aksi=umum&callback='+cb+'&t='+Date.now(); document.head.appendChild(sc);
   setTimeout(function(){ if(!sel){ try{ delete window[cb]; }catch(e){} if(sc.parentNode) sc.remove(); } },15000);
