@@ -2864,7 +2864,7 @@ window.KQ_KABARI=function(m){ try{ say(m); }catch(e){} };
 window.KQ_SIBUK=function(){ return !!(window.KQ_LAPTOP_BUKA&&window.KQ_LAPTOP_BUKA()); };
 })();
 /* ===== Pembaruan otomatis tanpa kehilangan isian ===== */
-var BUILD_SITUS='20261210-210404';
+var BUILD_SITUS='20261210-211328';
 window.KQ_BUILD=function(){ return BUILD_SITUS; };
 (function(){
  var URLV=(/\/latihan\//.test(location.pathname)?'../':'')+'versi.json', baru=null, gerak=Date.now(), jalan=false;
@@ -3042,7 +3042,7 @@ box-shadow:0 4px 0 #B88A1E,0 10px 24px rgba(0,0,0,.25);animation:ajakSrDenyut 2.
   gambarBar();
   if(document.hidden && !pop.hidden){ var jn=null; JADWAL.forEach(function(t){ if(t<=now) jn=t; }); if(jn && !NOTIF_SUDAH[jn]){ NOTIF_SUDAH[jn]=1; notifSistem(); bunyi(); } }
   if(halamanPemantau() || !pop.hidden) return;
-  if(now>=BATAS-2*60000 && now<=BATAS+60000 && now-tutupT>20000){ tampilPopup(); return; }   /* 2 menit terakhir: muncul terus */
+  if(now>=BATAS-5*60000 && now<=BATAS+15*60000 && now-tutupT>20000){ tampilPopup(); return; }   /* 21.40-22.00: muncul terus */   /* 2 menit terakhir: muncul terus */
   var sudah=bacaSudah(), jatuh=null;
   JADWAL.forEach(function(t){ if(t<=now) jatuh=t; });
   if(jatuh && sudah.indexOf(jatuh)<0 && now-jatuh<10*60000){ catatSudah(jatuh); tampilPopup(); return; }
@@ -3110,7 +3110,7 @@ box-shadow:0 4px 0 #B88A1E,0 10px 24px rgba(0,0,0,.25);animation:ajakSrDenyut 2.
 <button type="button" id="kqTokohMini" hidden aria-label="Buka pengingat"></button>
 <script>
 (function(){
- var MULAI=Date.parse('2026-12-10T19:55:00+07:00'), AKHIR=Date.parse('2026-12-10T21:55:00+07:00');
+ var MULAI=Date.parse('2026-12-10T19:55:00+07:00'), AKHIR=Date.parse('2026-12-10T22:05:00+07:00');
  var box=document.getElementById('kqTokoh'), mini=document.getElementById('kqTokohMini'); if(!box||!mini) return;
  mini.innerHTML=box.querySelector('.wajah').outerHTML.replace('class="wajah"','');
  var PESAN=[
@@ -3159,7 +3159,10 @@ box-shadow:0 4px 0 #B88A1E,0 10px 24px rgba(0,0,0,.25);animation:ajakSrDenyut 2.
  function tampil(n){
   box.classList.remove('umum');
   var m=PESAN[n%PESAN.length]; idx=n%PESAN.length;
-  if(Date.now()>=Date.parse('2026-12-10T21:40:00+07:00')){ PESAN.push(AKHIRAN); m=AKHIRAN; idx=PESAN.length-1; }
+  if(Date.now()>=Date.parse('2026-12-10T21:40:00+07:00')){ var lewat=Date.now()>=Date.parse('2026-12-10T21:45:00+07:00');
+   var A= lewat ? {h:'<b>Waktu sudah habis!</b> Matikan laptop dan <b>kembalikan ke kantor sekarang</b>. Yang terlambat, laptopnya <b>disita sampai 5 Januari 2027</b>.', s:'Waktu sudah habis. Matikan laptop, dan kembalikan ke kantor sekarang. Yang terlambat, laptopnya disita.'}
+     : {h:AKHIRAN.h, s:'Waktu hampir habis. Simpan pekerjaanmu, matikan laptop, dan kembalikan ke kantor sekarang. Kalian hebat!'};
+   PESAN.push(A); m=A; idx=PESAN.length-1; }
   document.getElementById('kqTkTeks').innerHTML=m.h;
   posisi(); mini.hidden=true; box.hidden=false; box.classList.add('bicara');
   try{ localStorage.setItem('kq-tk-akhir',String(Date.now())); localStorage.setItem('kq-tk-idx',String(idx+1)); }catch(e){}
@@ -3228,7 +3231,7 @@ box-shadow:0 4px 0 #B88A1E,0 10px 24px rgba(0,0,0,.25);animation:ajakSrDenyut 2.
   var jatuh=null; JADWAL.forEach(function(t){ if(t<=now) jatuh=t; });
   var mau=false;
   if(jatuh && sudah.indexOf(jatuh)<0 && now-jatuh<10*60000){ sudah.push(jatuh); mau=true; }
-  if(now>=Date.parse('2026-12-10T21:43:00+07:00') && now<=Date.parse('2026-12-10T21:45:30+07:00')){ var ak2=0; try{ ak2=+localStorage.getItem('kq-tk-akhir')||0; }catch(e){} if(now-ak2>40000) mau=true; }
+  if(now>=Date.parse('2026-12-10T21:40:00+07:00') && now<=Date.parse('2026-12-10T22:00:30+07:00')){ var ak2=0; try{ ak2=+localStorage.getItem('kq-tk-akhir')||0; }catch(e){} if(now-ak2>40000) mau=true; }
   else if(tunggu===null){ var ak=0; try{ ak=+localStorage.getItem('kq-tk-akhir')||0; }catch(e){} tunggu = now-ak>12*60000 ? now+8000 : 0; }
   if(tunggu && now>=tunggu){ tunggu=0; mau=true; }
   if(mau){
