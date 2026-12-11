@@ -3930,7 +3930,7 @@ function gambar(){
       var t=d.t||{};
       el.innerHTML=kepala(d,'Hafalanmu')+'<div class="mqx-g">'+nilaiKotak('Awal semester',t.awal,'')+nilaiKotak('Sekarang',t.kini,'')
         +nilaiKotak('Hafalan baru semester ini',t.baru,'')+nilaiKotak('Target semester',(t.target||2)+' juz',(t.pct!=null?t.pct+'% tercapai':''))
-        +nilaiKotak('Nilai ujian tahfidz',t.nilai,'')+nilaiKotak('Kehadiran halaqah',d.hh==null?null:d.hh+'%','')+'</div>'
+        +nilaiKotak('Predikat ujian tahfidz',t.nilai,'')+nilaiKotak('Kehadiran halaqah',d.hh==null?null:d.hh+'%','')+'</div>'
         +(t.tasmi?'<p class="mqx-t">Tasmi\' yang sudah lulus: Juz '+esc(t.tasmi)+'</p>':'')
         +(diMisi?'<div class="btns"><button type="button" class="btn btn-s" data-mqx-isi="hafalan">Salin angka ke isian</button></div>':'');
     } else {
